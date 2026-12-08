@@ -20,7 +20,7 @@ Chế độ Nói cần Chrome/Edge và micro.
 ## Ghi chú kỹ thuật
 
 - File hiện tại: 2.306 dòng, khoảng 1 MB, không cần build, không cần cài thêm thư viện.
-- Mã tham chiếu 36 file âm thanh tại `assets/audio/g*.mp3`. Thư mục âm thanh chưa có trong bản gửi này, nên tính năng nghe sẽ cần bổ sung thư mục `assets/audio/` để chạy đầy đủ.
+- Âm thanh: đã có 18/36 file tại `assets/audio/g01.mp3`–`g18.mp3`, tách từ bản English Quest (âm thanh nhúng dạng base64 trong file HTML). 18 câu còn lại (các câu mở rộng và Boss: g19, g20, g28, g29, g37, g38, g46, g47, g55, g56, g64, g65, g73–g78) chưa có file nghe.
 - Phiên bản trong file: English Farm v5 (08/12/2026), kèm các lớp giao diện tới v17 cho điện thoại.
 
 ## Trạng thái
