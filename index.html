@@ -1190,8 +1190,17 @@ function applyPlayBoost(){
     catch(e){ try{ _bufGain.gain.value = playBoost; }catch(e2){} }
   }
 }
-function forcePlaybackSession(){ /* iOS 17+: ghim phiên âm thanh ở chế độ PHÁT — không ghim thì sau khi micro mở, máy tự chuyển sang chế độ thoại và bóp tiếng các câu sau nhỏ dần */
-  try{ if(navigator.audioSession) navigator.audioSession.type = "playback"; }catch(e){}
+var _micActive = false;   /* micro đang thu thì KHÔNG được ghim phiên về chế độ phát */
+function setAudioSession(t){
+  try{ if(navigator.audioSession) navigator.audioSession.type = t; }catch(e){}
+}
+function forcePlaybackSession(){ /* iOS 17+: ghim phiên âm thanh ở chế độ PHÁT — không ghim thì sau khi micro mở, máy tự chuyển sang chế độ thoại và bóp tiếng các câu sau nhỏ dần.
+   NHƯNG chế độ "playback" KHÔNG cho thu âm: ghim cứng chế độ này (listener chạm/click chạy ở mọi cú chạm, kể cả cú bấm nút Nói) là nguyên nhân bản sửa tiếng f77f72d làm micro không hỏi quyền nữa — máy chặn micro ngay ở tầng phiên. Vì vậy: đang thu thì không ghim, và trước khi mở micro phải chuyển phiên sang "play-and-record" (xem startRec). */
+  if(_micActive) return;
+  setAudioSession("playback");
+}
+function forceRecordSession(){ /* chuyển phiên sang vừa phát vừa thu TRƯỚC khi xin micro */
+  setAudioSession("play-and-record");
 }
 function ensureBufCtx(){
   if(_bufCtx){
@@ -1832,11 +1841,12 @@ function renderSpeak(item){
     if(msg) status.textContent = msg;
   }
   function startRec(){
+    forceRecordSession(); /* phiên phải ở chế độ vừa phát vừa thu thì micro mới hỏi quyền được */
     try{
       rec = new Rec(); rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 1;
-      rec.onstart = function(){ listening = true; micBtn.classList.add("rec"); micBtn.textContent = "🔴 Đang nghe… bấm để dừng"; status.textContent = "Đang nghe — nói câu tiếng Anh ở trên ngay bây giờ…"; };
-      rec.onend = function(){ listening = false; micBtn.classList.remove("rec"); micBtn.textContent = "🎙️ Nói lại lần nữa"; ensurePlayRoute(); }; /* micro vừa đóng: ghim lại chế độ phát + mở lại context ngay, để câu kế tiếp không bị nhỏ tiếng */
-      rec.onerror = function(e){ listening=false; micBtn.classList.remove("rec"); micBtn.textContent="🎙️ Bấm để nói";
+      rec.onstart = function(){ _micActive = true; listening = true; micBtn.classList.add("rec"); micBtn.textContent = "🔴 Đang nghe… bấm để dừng"; status.textContent = "Đang nghe — nói câu tiếng Anh ở trên ngay bây giờ…"; };
+      rec.onend = function(){ _micActive = false; listening = false; micBtn.classList.remove("rec"); micBtn.textContent = "🎙️ Nói lại lần nữa"; ensurePlayRoute(); }; /* micro vừa đóng: ghim lại chế độ phát + mở lại context ngay, để câu kế tiếp không bị nhỏ tiếng */
+      rec.onerror = function(e){ _micActive = false; listening=false; micBtn.classList.remove("rec"); micBtn.textContent="🎙️ Bấm để nói"; ensurePlayRoute();
         if(e.error==="not-allowed" || e.error==="service-not-allowed" || e.error==="audio-capture"){
           showSpeakFallback("Micro đang bị chặn. Hãy bấm biểu tượng ổ khóa/micro trên thanh địa chỉ, cho phép micro rồi bấm nói lại — hoặc luyện bằng 2 cách bên dưới, vẫn tính điểm như thường.");
         } else {
@@ -1855,6 +1865,7 @@ function renderSpeak(item){
        Trước đây gọi thẳng SpeechRecognition — máy nào đã từng từ chối hoặc mở trong ứng dụng chat
        thì lỗi not-allowed trả về im lặng, không hộp thoại nào hiện, nút trông như bấm không được. */
     status.textContent = "Đang mở micro… nếu máy hỏi cho phép micro, hãy bấm Cho phép nhé.";
+    forceRecordSession(); /* chuyển phiên TRƯỚC khi xin quyền — listener chạm toàn trang vừa ghim "playback" ở cú bấm này, không chuyển lại là micro bị chặn im lặng */
     if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
       var gp = null;
       try{ gp = navigator.mediaDevices.getUserMedia({ audio:true }); }catch(e){ gp = null; }
