@@ -513,7 +513,7 @@ html.eq-phone #stage .instruction{scroll-margin-top:205px}
     <div class="lib" id="wrongList"></div>
   </section>
 
-  <footer>English Farm — Nông Trại Tiếng Anh Lớp 6 — Global Success • Giọng Mỹ đọc chậm • Chế độ Nói cần Chrome/Edge + micro • Tiến trình được lưu tự động trên máy này • Bản A5<br>
+  <footer>English Farm — Nông Trại Tiếng Anh Lớp 6 — Global Success • Giọng Mỹ đọc chậm • Chế độ Nói cần Chrome/Edge + micro • Tiến trình được lưu tự động trên máy này • Bản A6<br>
   <button id="howToBtn" aria-expanded="false" style="margin-top:10px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:12.5px;min-height:38px">❓ Cách chơi</button>
   <div id="howToPanel" hidden style="max-width:560px;margin:10px auto 0;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13.5px;color:var(--ink)">
     <p style="margin:0 0 6px"><b>Mỗi chặng đi 6 bước:</b> 1️⃣ Làm quen — 🎧 Nghe &amp; Chọn • 2️⃣ Ghi nhớ — 🧩 Nghe &amp; Xếp thẻ từ • 3️⃣ Phản xạ — 🎙️ Nói to câu mẫu • 4️⃣ Câu nói thêm — 🎙️ Nói tiếp một câu mới • 5️⃣ Câu nói thêm 2 — 🎙️ Nói thêm một câu mới nữa • ⭐ 6️⃣ Câu nói khó — 🎙️ Nói câu dài và khó nhất của chặng.</p>
@@ -1197,6 +1197,14 @@ function applyPlayBoost(){
   }
 }
 var _micActive = false;   /* micro đang thu thì KHÔNG được ghim phiên về chế độ phát */
+var _activeRec = null;    /* phiên nhận diện giọng nói đang chạy — phải tắt TAY, đừng chờ nó tự kết thúc (xem killActiveRec) */
+function killActiveRec(){ /* Tắt hẳn phiên nghe còn sót lại + khôi phục đường phát.
+   BÀI HỌC 2026-12-08 (lỗi "câu 5–6 nhỏ xíu" dai dẳng): code cũ KHÔNG hề gọi rec.stop() sau khi có kết quả nói — trên nhiều máy (điển hình Chrome Android) phiên nhận diện KHÔNG tự kết thúc sau khi trả kết quả, micro cứ mở và máy giữ chế độ thoại, BÓP NHỎ MỌI TIẾNG PHÁT RA sau đó. Mọi bản sửa trước đều trông chờ rec.onend chạy để khôi phục tiếng — mà onend không bao giờ tới vì phiên nghe chưa đóng. Từ nay: có kết quả là stop() ngay tại onresult, và mỗi câu hỏi mới hiện ra là killActiveRec() dọn sạch phiên cũ trước. */
+  if(!_activeRec) return;
+  var r = _activeRec; _activeRec = null; _micActive = false;
+  try{ if(r.abort) r.abort(); else if(r.stop) r.stop(); }catch(e){}
+  resetAudioOutput();
+}
 function setAudioSession(t){
   try{ if(navigator.audioSession) navigator.audioSession.type = t; }catch(e){}
 }
@@ -1455,6 +1463,7 @@ function playerHTML(item){
     '<div class="speeds"><button data-speed="0.5" class="'+(state.speed===0.5?"active":"")+'">0.5× 🐢</button><button data-speed="0.75" class="'+(state.speed===0.75?"active":"")+'">0.75×</button><button data-speed="1" class="'+(state.speed===1?"active":"")+'">1×</button></div></div>';
 }
 function bindPlayer(item){
+  killActiveRec(); /* câu hỏi mới hiện ra: dọn sạch phiên nghe còn sót của câu trước, khôi phục tiếng đầy đủ trước khi phát câu này */
   listenCount = 0;
   prefetchAudio(item); /* tải trước + giải mã file của câu này ngay khi câu hỏi hiện ra */
   var b = document.getElementById("playBtn");
@@ -1876,9 +1885,10 @@ function renderSpeak(item){
     forceRecordSession(); /* phiên phải ở chế độ vừa phát vừa thu thì micro mới hỏi quyền được */
     try{
       rec = new Rec(); rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 1;
+      _activeRec = rec;
       rec.onstart = function(){ _micActive = true; listening = true; micBtn.classList.add("rec"); micBtn.textContent = "🔴 Đang nghe… bấm để dừng"; status.textContent = "Đang nghe — nói câu tiếng Anh ở trên ngay bây giờ…"; };
-      rec.onend = function(){ _micActive = false; listening = false; micBtn.classList.remove("rec"); micBtn.textContent = "🎙️ Nói lại lần nữa"; resetAudioOutput(); }; /* micro vừa đóng: dựng lại đường phát (context mới dưới phiên phát) để câu kế tiếp không bị nhỏ tiếng */
-      rec.onerror = function(e){ _micActive = false; listening=false; micBtn.classList.remove("rec"); micBtn.textContent="🎙️ Bấm để nói"; resetAudioOutput();
+      rec.onend = function(){ _activeRec = null; _micActive = false; listening = false; micBtn.classList.remove("rec"); micBtn.textContent = "🎙️ Nói lại lần nữa"; resetAudioOutput(); }; /* micro vừa đóng: dựng lại đường phát (context mới dưới phiên phát) để câu kế tiếp không bị nhỏ tiếng */
+      rec.onerror = function(e){ _activeRec = null; _micActive = false; listening=false; micBtn.classList.remove("rec"); micBtn.textContent="🎙️ Bấm để nói"; resetAudioOutput();
         if(e.error==="not-allowed" || e.error==="service-not-allowed" || e.error==="audio-capture"){
           showSpeakFallback("Micro đang bị chặn. Hãy bấm biểu tượng ổ khóa/micro trên thanh địa chỉ, cho phép micro rồi bấm nói lại — hoặc luyện bằng 2 cách bên dưới, vẫn tính điểm như thường.");
         } else {
@@ -1886,6 +1896,7 @@ function renderSpeak(item){
         } };
       rec.onresult = function(ev){
         var said = ev.results[0][0].transcript || "";
+        try{ rec.stop(); }catch(e){} /* ĐÓNG phiên nghe NGAY khi có kết quả: không đóng là micro cứ mở, máy giữ chế độ thoại và bóp nhỏ mọi câu phát sau (nguyên nhân "câu 5–6 nhỏ xíu") */
         scoreSpeech(item, said);
       };
       rec.start();
@@ -2081,7 +2092,7 @@ function fillChkInfo(){
   var el = document.getElementById("chkInfo"); if(!el) return;
   var ses = "máy không cho biết";
   try{ if(navigator.audioSession) ses = navigator.audioSession.type; }catch(e){}
-  el.textContent = "📱 Máy đang dùng: " + navigator.userAgent + " • Chế độ âm thanh: " + ses + " • Bản game: A5";
+  el.textContent = "📱 Máy đang dùng: " + navigator.userAgent + " • Chế độ âm thanh: " + ses + " • Bản game: A6";
 }
 var _cs1 = document.getElementById("chkSnd1"), _cs6 = document.getElementById("chkSnd6");
 if(_cs1) _cs1.addEventListener("click", function(){ fillChkInfo(); playLibraryElement("assets/audio/g01.mp3"); });
