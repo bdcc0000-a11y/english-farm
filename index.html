@@ -1169,8 +1169,8 @@ var listenCount = 0;    /* số lần đã nghe của câu hiện tại */
    Thuốc ĐỢT NÀY — ĐỔI HẲN ĐƯỜNG PHÁT (không tăng bù nữa): tiếng câu mẫu KHÔNG
    đi qua thẻ <audio> nữa. Mỗi file được fetch → decodeAudioData → AudioBuffer
    (cache theo URL, mỗi file giải mã đúng 1 lần) rồi phát bằng
-   AudioBufferSourceNode → GainNode (giữ thang playBoost 1.8 → 2.5 → 4.0, trần
-   5.0 như cũ) → DynamicsCompressor → loa. Đường buffer không qua pipeline
+   AudioBufferSourceNode → GainNode (playBoost CỐ ĐỊNH 1.25 ở mọi câu — thang leo
+   cũ 1.8 → 2.5 → 4.0 đã bỏ vì làm tiếng lúc to lúc nhỏ) → DynamicsCompressor → loa. Đường buffer không qua pipeline
    media của thẻ <audio> nên không bị iOS bóp. Tải trước: vào chặng là tải +
    giải mã sẵn CẢ 6 file của chặng ở nền theo hàng đợi TUẦN TỰ (xem khối
    PREFETCH bên dưới), cộng thêm tải trước file câu kế tiếp khi đang ở một
@@ -1178,7 +1178,7 @@ var listenCount = 0;    /* số lần đã nghe của câu hiện tại */
    tiếng khi boost cao.
    Fallback: file nào fetch/decode lỗi, hoặc WebAudio không khả dụng
    (_bufFailed), thì phát qua thẻ <audio> như trước — không mất tiếng hoàn toàn. */
-var playBoost = 1.0;        /* hệ số khuếch đại hiện tại cho tiếng bài tập */
+var playBoost = 1.25;       /* hệ số khuếch đại CỐ ĐỊNH cho tiếng bài tập — cố định để mọi câu to như nhau */
 var _speakScored = 0;       /* số câu Nói đã chấm xong trong chặng/vòng này */
 var _bufCtx = null, _bufGain = null, _bufComp = null, _bufFailed = false;
 var _bufCache = {}, _bufPending = {}, _bufBad = {};   /* url -> AudioBuffer / Promise / cờ lỗi (đi đường dự phòng) */
@@ -1267,11 +1267,19 @@ function decodeBuf(ab){
     decodeViaMain(ab, ok, bad);
   });
 }
+/* Nguồn phát tiếng RIÊNG trên CDN (jsDelivr phân phối từ chính repo GitHub, ghim ở commit f77f72d — commit chứa bản MP3 đã chuẩn hoá): máy chủ riêng, có biên toàn cầu + CORS *, tiếng tải nhanh và ổn định hơn để chung với trang. CDN lỗi thì tự lùi về file ngay trên trang như cũ, không bao giờ mất tiếng vì CDN. Ghim commit nên nội dung không bao giờ bị thay giữa chừng; khi nào thay bộ file tiếng thì cập nhật mã ghim này. */
+var AUDIO_CDN = "https://cdn.jsdelivr.net/gh/bdcc0000-a11y/english-farm@f77f72d/";
+function fetchAudioAB(url){
+  return fetch(AUDIO_CDN + url).then(function(r){ if(!r.ok) throw new Error("CDN HTTP " + r.status); return r.arrayBuffer(); })
+    .catch(function(){
+      return fetch(url).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); });
+    });
+}
 function loadBuffer(url){
   if(_bufCache[url]) return Promise.resolve(_bufCache[url]);
   if(_bufPending[url]) return _bufPending[url];
   if(_bufFailed) return Promise.reject(new Error("WebAudio unavailable"));
-  var p = fetch(url).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
+  var p = fetchAudioAB(url)
     .then(function(ab){ return decodeBuf(ab); })
     .then(function(buf){ _bufCache[url] = buf; _bufReady[url] = true; delete _bufPending[url]; return buf; })
     .catch(function(e){ delete _bufPending[url]; throw e; });
@@ -1301,9 +1309,14 @@ function pumpPrefetch(){
   });
 }
 function prefetchAudio(item){ if(item && item.audio) queuePrefetch(item.audio); }
-function prefetchMissionAudio(){ /* vào chặng: xếp hàng tải trước + giải mã sẵn cả 6 file của chặng */
+function prefetchMissionAudio(){ /* vào chặng: xếp hàng tải trước + giải mã sẵn cả 6 file của chặng, RỒI tải sẵn luôn 6 file của chặng KẾ TIẾP ở cuối hàng đợi (hàng đợi chạy tuần tự nên chặng hiện tại luôn được ưu tiên xong trước) — học sinh qua chặng mới là tiếng đã nằm sẵn trong máy, bấm nghe phát ngay */
   if(!G.inMission || !G.plan) return;
   for(var i=0;i<G.plan.length;i++){ if(G.plan[i] && G.plan[i].item) queuePrefetch(G.plan[i].item.audio); }
+  var nm = MISSIONS[G.missionIdx + 1];
+  if(nm){
+    var nItems = DATA.filter(function(d){ return d.topic === nm.topic; });
+    for(var j=0;j<nItems.length;j++) queuePrefetch(nItems[j].audio);
+  }
 }
 function prefetchNextAudio(){ /* đang ở một câu: tải trước luôn file của câu kế tiếp */
   var item = null;
@@ -1347,14 +1360,13 @@ function stopAllPlayback(){
 document.addEventListener("pointerdown", ensurePlayRoute, true);
 document.addEventListener("touchend", ensurePlayRoute, true);
 document.addEventListener("click", ensurePlayRoute, true);
-function bumpPlayBoostAfterSpeak(){ /* gọi khi một câu Nói vừa được chấm xong */
+function bumpPlayBoostAfterSpeak(){ /* gọi khi một câu Nói vừa được chấm xong.
+   Trước đây chỗ này leo thang bù 1.8 → 2.5 → 4.0 → 5.0 sau mỗi câu Nói: máy nào bị bóp tiếng thì vừa, máy nào không bị thì tiếng TO DẦN, nghe lúc to lúc nhỏ không đều — user báo 2026-12-08. Nay file tiếng đã chuẩn hoá cùng một mức và phiên phát đã được xử lý đúng ở tầng audioSession, nên gain GIỮ CỐ ĐỊNH 1.25 ở mọi câu cho đều. */
   _speakScored++;
-  var ladder = [1.8, 2.5, 4.0, 5.0];
-  playBoost = ladder[Math.min(_speakScored - 1, ladder.length - 1)];
-  if(playBoost > 5.0) playBoost = 5.0;
+  playBoost = 1.25;
   applyPlayBoost();
 }
-function resetPlayBoost(){ playBoost = 1.0; _speakScored = 0; applyPlayBoost(); }
+function resetPlayBoost(){ playBoost = 1.25; _speakScored = 0; applyPlayBoost(); }
 function syncPlayUI(){
   var playing = audioIsPlaying();
   var b = document.getElementById("playBtn");
@@ -1486,7 +1498,7 @@ function loadMission(i, scroll){
   var gc0 = document.getElementById("gameCard"); if(gc0) gc0.style.display = "";
   G.inMission = true; G.missionIdx = i; G.plan = buildPlan(MISSIONS[i]);
   G.q = 0; G.mCorrect = 0; G.mAnswered = 0; G.mPct = 0; state.locked = false;
-  resetPlayBoost(); /* vào chặng mới: âm lượng phát trở về mức gốc ×1.0 */
+  resetPlayBoost(); /* vào chặng mới: gain phát về mức cố định 1.25 */
   prefetchMissionAudio(); /* tải trước + giải mã sẵn cả 6 file của chặng ở nền (tuần tự) — vào câu nào bấm nghe cũng phát ngay */
   renderBriefing();
   if(scroll) scrollToExercise();
@@ -1574,7 +1586,7 @@ function startRound(){
   var p = pool();
   state.queue = shuffle(p).slice(0, Math.min(10, p.length));
   state.idx = 0; state.locked = false;
-  resetPlayBoost(); /* vòng luyện mới: âm lượng phát trở về mức gốc ×1.0 */
+  resetPlayBoost(); /* vòng luyện mới: gain phát về mức cố định 1.25 */
   for(var qi=0; qi<state.queue.length; qi++) queuePrefetch(state.queue[qi].audio); /* tải trước tuần tự cả vòng luyện ở nền */
   mascotSay("Vào sân tập nào! Nghe bằng tai, xếp từ bằng tay, nói thật to. Sai cũng không sao đâu — cứ thử hết mình nhé!");
   renderQuestion();
@@ -1623,8 +1635,8 @@ function advance(){
 var pendingFb = null, fbpIv = null;
 function bindNext(){
   /* Một câu vừa chấm xong (bindNext được gọi ngay sau scoreQuestion ở cả 3 mode).
-     Nếu đó là câu Nói — tức micro vừa mở, iOS bắt đầu bóp tiếng — tăng playBoost
-     lũy tiến để các lần phát SAU to dần bù lại (1.8 → 2.5 → 4.0 → trần 5.0). */
+     Câu Nói vừa dùng micro xong: bumpPlayBoostAfterSpeak giữ gain ở mức cố định
+     1.25 như mọi câu khác (không leo thang nữa — xem hàm đó). */
   if(G.curMode === "speak") bumpPlayBoostAfterSpeak();
   var fb = document.getElementById("fb"), nb = document.getElementById("nextBtn");
   var rawLabel = nb ? nb.textContent : "";
