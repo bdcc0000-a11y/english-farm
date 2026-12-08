@@ -25,4 +25,4 @@ Chế độ Nói cần Chrome/Edge và micro.
 
 ## Trạng thái
 
-Bản chuẩn bị sẵn để đưa lên GitHub. Sau khi đăng nhập GitHub, tạo repo và push thư mục này lên là xong.
+Đã chạy thật trên GitHub Pages: https://bdcc0000-a11y.github.io/english-farm/ — repo public tại https://github.com/bdcc0000-a11y/english-farm (branch `main`). Kiểm tra 2026-12-08: trang trả 200, cả 36 file nghe đều trả 200 `audio/mp3`.
