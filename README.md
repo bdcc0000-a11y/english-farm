@@ -1,0 +1,28 @@
+# English Farm — Nông Trại Tiếng Anh Lớp 6
+
+Tài liệu nghiên cứu phục vụ học Tiếng Anh lớp 6.
+
+## Nội dung
+
+- Game học tập một file HTML duy nhất: `index.html`
+- Chủ đề: Global Success, Học kỳ 1, Unit 1–6
+- 36 câu mẫu (mỗi Unit 6 câu, câu cuối là Boss)
+- Chế độ: Nghe & Chọn, Nghe & Xếp từ, Nói & Chấm điểm
+- Phần phụ: bản đồ 6 chặng, nhiệm vụ, huy hiệu, thư viện 36 câu, nông trại thư giãn
+- Tiến trình lưu tự động trên trình duyệt của người học (local)
+
+## Cách mở
+
+Mở trực tiếp `index.html` trên trình duyệt, hoặc bật GitHub Pages cho repo này rồi mở link Pages.
+
+Chế độ Nói cần Chrome/Edge và micro.
+
+## Ghi chú kỹ thuật
+
+- File hiện tại: 2.306 dòng, khoảng 1 MB, không cần build, không cần cài thêm thư viện.
+- Mã tham chiếu 36 file âm thanh tại `assets/audio/g*.mp3`. Thư mục âm thanh chưa có trong bản gửi này, nên tính năng nghe sẽ cần bổ sung thư mục `assets/audio/` để chạy đầy đủ.
+- Phiên bản trong file: English Farm v5 (08/12/2026), kèm các lớp giao diện tới v17 cho điện thoại.
+
+## Trạng thái
+
+Bản chuẩn bị sẵn để đưa lên GitHub. Sau khi đăng nhập GitHub, tạo repo và push thư mục này lên là xong.
