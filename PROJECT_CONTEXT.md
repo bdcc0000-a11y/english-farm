@@ -18,14 +18,18 @@ Cập nhật: 2026-12-08. Nguồn duy nhất: repo local + kiểm tra trực ti�
 - HTML/CSS/JavaScript. Không thư viện ngoài, không dependency cài thêm.
 
 ## 4. Kiến trúc
-- `index.html` (~2.306 dòng, ~1 MB): dữ liệu + giao diện + logic trong một file.
+- `index.html` (~2.445 dòng, ~1 MB): dữ liệu + giao diện + logic trong một file.
 - Mảng `DATA`: 36 câu, mỗi câu có `id`, `topic`, `audio`, `voice`, `en`, `vi`, `vocab`, `focus`.
 - Âm thanh: file MP3 rời tại `assets/audio/gXX.mp3`, trang tham chiếu đúng 36/36 đường dẫn (đã kiểm tra bằng script, 2026-12-08).
 - `<audio id="player">` phát file nghe của câu đang học.
+- Chấm điểm tập trung tại `scoreQuestion(pct)` (đúng khi pct ≥ 70). Sổ câu sai móc tại đây qua `trackWrong(correct)`: biến toàn cục `W` (id -> {n, last, ok}), lưu trong save qua khóa `wrong`. Phiên ôn `startReview()` tái dùng flow sân tập tự do (state.queue + state.review=true).
+- Tiến trình: `SAVE_KEY = "englishQuestLop6SaveV1"` (localStorage). Xuất/nhập = base64 của JSON save, có kiểm tra hợp lệ (parse + có khóa `xp`) trước khi ghi.
+- Offline: `sw.js` (precache core, cache-first cho MP3, network-first cho HTML) + `manifest.webmanifest` + `icon.svg`, đăng ký bằng đường dẫn tương đối `sw.js`.
 
 ## 5. Cấu trúc thư mục
 - `index.html` — toàn bộ game.
 - `assets/audio/` — 36 file MP3: g01–g20, g28, g29, g37, g38, g46, g47, g55, g56, g64, g65, g73–g78.
+- `sw.js`, `manifest.webmanifest`, `icon.svg` — lớp PWA/offline.
 - `README.md`, `.gitignore`, `PROJECT_CONTEXT.md` (file này).
 
 ## 6. Hệ thống đã hoàn thành
@@ -34,6 +38,10 @@ Cập nhật: 2026-12-08. Nguồn duy nhất: repo local + kiểm tra trực ti�
   - g01–g18: tách từ file English Quest (âm thanh nhúng base64), khớp 18/18 câu đầu. Commit `2d078d7`.
   - g19, g20, g28, g29, g37, g38, g46, g47, g55, g56, g64, g65, g73–g78: tạo bằng TTS giọng Mỹ nữ Aria / nam Helio, tốc độ 85, cho học sinh lớp 6 nghe chậm rõ. Commit `267ad76`.
 - Kiểm tra 2026-12-08 ~10:55 (+07:00): trang trả 200; cả 36 file MP3 trên Pages đều trả 200 `audio/mp3`; hash MD5 36 file đều khác nhau, không trùng lặp.
+- 2026-12-08 — 3 nâng cấp (user duyệt cả 3, làm theo thứ tự):
+  1. Đồng bộ giọng: tạo lại cả 36 MP3 bằng đúng 1 cặp giọng Aria (nữ) / Helio (nam), speed 85. ffprobe: 36/36 hợp lệ, duration 2,03–5,42 giây. Commit `d280227`.
+  2. 📕 Sổ câu sai + ôn tập: tab/panel mới, hook tại `scoreQuestion`, phiên ôn tái dùng flow sân tập. JS qua `node --check`, trang local 200. Commit `ad45998`.
+  3. Giữ tiến trình + offline: xuất/nhập mã tiến trình ở footer (mã sai bị từ chối, không ghi đè), PWA `sw.js`/`manifest.webmanifest`/`icon.svg`. Commit bước 3 cùng ngày.
 
 ## 7. Class / module quan trọng
 - Không có class/module tách riêng — logic nằm trong `index.html` (mảng `DATA`, `#player`, các hàm xử lý chế độ chơi). Muốn sửa một chế độ thì sửa đúng đoạn liên quan, không quét lại toàn bộ file.
@@ -52,9 +60,8 @@ Cập nhật: 2026-12-08. Nguồn duy nhất: repo local + kiểm tra trực ti�
 
 ## 11. Current milestone
 - Milestone "đủ 36/36 âm thanh + chạy thật trên Pages": HOÀN THÀNH 2026-12-08.
-- Việc còn dở: `PROJECT_CONTEXT.md` mới tạo local (file này) và README sửa mục Trạng thái cho đúng thực tế — chưa push lên repo.
+- Milestone "3 nâng cấp: đồng bộ giọng + Sổ câu sai + tiến trình/offline": HOÀN THÀNH 2026-12-08 (commits `d280227`, `ad45998` và commit bước 3).
 
 ## 12. Next tasks
-- [ ] Push `PROJECT_CONTEXT.md` + README đã sửa lên `main` (chờ TINA đồng ý).
-- [ ] TINA / bé nghe thử các câu Boss g73–g78 trên trang thật, báo lại câu nào nghe chưa rõ để chỉnh.
-- [ ] Chưa có task tiếp theo — chờ TINA giao (ví dụ: thêm Unit mới, sửa chế độ Nói, thêm câu).
+- [ ] Học kỳ 2: Unit 7–12 (Television, Sports and Games, Cities of the World, Our Houses in the Future, Our Greener World, Robots) — thêm 36 câu + audio cùng cặp giọng Aria/Helio, mở khóa dần các chặng 7–12 (dữ liệu Unit 7–12 đã có sẵn trong mảng `UNITS`, đang đánh dấu "sắp có").
+- [ ] Nghe thử thực tế trên điện thoại: kiểm tra Sổ câu sai, xuất/nhập tiến trình và chế độ offline sau khi Pages cập nhật.
