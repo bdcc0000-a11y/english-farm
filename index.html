@@ -1788,20 +1788,23 @@ function renderSpeak(item){
   h += playerHTML(item);
   h += '<p class="target" id="targetTxt">'+item.en+'</p><p class="vi">🇻🇳 '+item.vi+'</p>';
   h += vocabHTML(item);
+  var fallbackHTML =
+    '<div style="margin-top:12px"><b>🪞 Cách 1 — Tự nghe lại &amp; Tự chấm:</b><p class="sub" style="margin:4px 0 8px">Bấm ▶ nghe mẫu (nút 🔁 Nghe lại bao nhiêu lần cũng được), nói to theo mẫu vài lần, tự so với câu mẫu ở trên rồi chọn đúng mức của mình — cô tin em chấm thật nhé!</p><div class="actions" style="margin-top:0"><button class="btn btn-primary" id="self100">😄 Em nói đúng hết!</button><button class="btn btn-amber" id="self50">🙂 Em nói được một nửa</button><button class="btn btn-ghost" id="self0">🌱 Em chưa thuộc — tính chưa đạt</button></div></div>' +
+    '<div style="margin-top:14px"><b>🧩 Cách 2 — Chuyển sang Xếp từ:</b><p class="sub" style="margin:4px 0 8px">Luyện đúng câu này bằng cách chạm xếp thẻ từ — vẫn chấm điểm như thường!</p><div class="actions" style="margin-top:0"><button class="btn btn-primary" id="toTilesBtn">🧩 Luyện câu này bằng Xếp từ</button></div></div>';
   if(sup){
     h += '<div class="actions"><button class="btn btn-mic" id="micBtn">🎙️ Bấm để nói</button><button class="btn btn-ghost" id="skipBtn">Bỏ qua câu này' + "" + '</button></div>';
     h += '<p class="sub" id="micStatus" style="margin-top:10px">Nhờ bố mẹ hoặc thầy cô cho phép dùng micro khi trình duyệt hỏi nhé. Nói to và rõ từng từ.</p>';
+    h += '<div id="speakFallback" style="display:none"><div class="feedback show" style="background:var(--amber-bg);border:1.5px solid #F59E0B">🎙️ Micro chưa mở được nên cô chưa nghe được. Em cứ luyện tiếp bằng 2 cách bên dưới — <b>vẫn chấm điểm như thường</b>, không bị kẹt ở câu này đâu.</div>' + fallbackHTML + '</div>';
   } else {
     h += '<div class="feedback show" style="background:var(--amber-bg);border:1.5px solid #F59E0B">🎙️ Trình duyệt này <b>không hỗ trợ chấm nói bằng micro</b> (thường gặp trên Safari iPhone/iPad, Firefox hoặc khi mở link trong Zalo). Đừng lo — em vẫn luyện nói được bằng 2 cách bên dưới, hoặc mở game bằng <b>Chrome / Edge</b> để dùng micro chấm điểm tự động.</div>';
-    h += '<div style="margin-top:12px"><b>🪞 Cách 1 — Tự nghe lại &amp; Tự chấm:</b><p class="sub" style="margin:4px 0 8px">Bấm ▶ nghe mẫu (nút 🔁 Nghe lại bao nhiêu lần cũng được), nói to theo mẫu vài lần, tự so với câu mẫu ở trên rồi chọn đúng mức của mình — cô tin em chấm thật nhé!</p><div class="actions" style="margin-top:0"><button class="btn btn-primary" id="self100">😄 Em nói đúng hết!</button><button class="btn btn-amber" id="self50">🙂 Em nói được một nửa</button><button class="btn btn-ghost" id="self0">🌱 Em chưa thuộc — tính chưa đạt</button></div></div>';
-    h += '<div style="margin-top:14px"><b>🧩 Cách 2 — Chuyển sang Xếp từ:</b><p class="sub" style="margin:4px 0 8px">Luyện đúng câu này bằng cách chạm xếp thẻ từ — vẫn chấm điểm như thường!</p><div class="actions" style="margin-top:0"><button class="btn btn-primary" id="toTilesBtn">🧩 Luyện câu này bằng Xếp từ</button><button class="btn btn-ghost" id="skipBtn">Bỏ qua câu này →</button></div></div>';
+    h += '<div id="speakFallback">' + fallbackHTML + '<div class="actions" style="margin-top:10px"><button class="btn btn-ghost" id="skipBtn">Bỏ qua câu này →</button></div></div>';
   }
   h += '<div class="tip"><b>💡 Mẹo phát âm:</b> '+item.focus+'</div>';
   h += '<div class="feedback" id="fb"></div><div id="nextSlot"></div>';
   stage.innerHTML = h; bindPlayer(item);
   var skip = document.getElementById("skipBtn");
   if(skip) skip.addEventListener("click", function(){ if(state.locked) return; state.locked=true; scoreQuestion(0); bumpPlayBoostAfterSpeak(); advance(); });
-  if(!sup){
+  {
     var selfScore = function(pct){
       if(state.locked) return; state.locked = true;
       if(pct===100) unlockAch("voice");
@@ -1819,24 +1822,53 @@ function renderSpeak(item){
     if(s0) s0.addEventListener("click", function(){ selfScore(0); });
     var tt2 = document.getElementById("toTilesBtn");
     if(tt2) tt2.addEventListener("click", function(){ if(state.locked) return; renderTiles(item); mascotSay("Chuyển sang Xếp từ rồi! Nghe mẫu rồi chạm các thẻ từ theo đúng thứ tự nhé — vẫn tính điểm bình thường!"); });
-    return;
+    if(!sup) return;
   }
   var micBtn = document.getElementById("micBtn"), status = document.getElementById("micStatus");
   var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   var rec = null, listening = false;
-  micBtn.addEventListener("click", function(){
-    if(listening){ try{ rec.stop(); }catch(e){} return; }
+  function showSpeakFallback(msg){ /* micro hỏng/chặn: mở ngay 2 cách luyện dự phòng, không để bé kẹt ở câu Nói */
+    var f = document.getElementById("speakFallback"); if(f) f.style.display = "";
+    if(msg) status.textContent = msg;
+  }
+  function startRec(){
     try{
       rec = new Rec(); rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 1;
       rec.onstart = function(){ listening = true; micBtn.classList.add("rec"); micBtn.textContent = "🔴 Đang nghe… bấm để dừng"; status.textContent = "Đang nghe — nói câu tiếng Anh ở trên ngay bây giờ…"; };
       rec.onend = function(){ listening = false; micBtn.classList.remove("rec"); micBtn.textContent = "🎙️ Nói lại lần nữa"; ensurePlayRoute(); }; /* micro vừa đóng: ghim lại chế độ phát + mở lại context ngay, để câu kế tiếp không bị nhỏ tiếng */
-      rec.onerror = function(e){ listening=false; micBtn.classList.remove("rec"); micBtn.textContent="🎙️ Bấm để nói"; status.textContent = (e.error==="not-allowed") ? "Micro bị chặn — hãy bấm biểu tượng micro/ổ khóa trên thanh địa chỉ và cho phép micro, rồi thử lại." : "Chưa nghe rõ (lỗi: "+e.error+"). Hãy thử lại, nói to và rõ hơn."; };
+      rec.onerror = function(e){ listening=false; micBtn.classList.remove("rec"); micBtn.textContent="🎙️ Bấm để nói";
+        if(e.error==="not-allowed" || e.error==="service-not-allowed" || e.error==="audio-capture"){
+          showSpeakFallback("Micro đang bị chặn. Hãy bấm biểu tượng ổ khóa/micro trên thanh địa chỉ, cho phép micro rồi bấm nói lại — hoặc luyện bằng 2 cách bên dưới, vẫn tính điểm như thường.");
+        } else {
+          status.textContent = "Chưa nghe rõ (lỗi: "+e.error+"). Hãy thử lại, nói to và rõ hơn.";
+        } };
       rec.onresult = function(ev){
         var said = ev.results[0][0].transcript || "";
         scoreSpeech(item, said);
       };
       rec.start();
-    }catch(e){ status.textContent = "Không khởi động được micro trên thiết bị này. Hãy thử Chrome trên Android/máy tính."; }
+    }catch(e){ showSpeakFallback("Không khởi động được micro trên thiết bị này. Em luyện bằng 2 cách bên dưới nhé — vẫn tính điểm như thường."); }
+  }
+  micBtn.addEventListener("click", function(){
+    if(listening){ try{ rec.stop(); }catch(e){} return; }
+    /* Xin quyền micro qua getUserMedia TRƯỚC: cách này buộc trình duyệt hiện hộp thoại cho phép.
+       Trước đây gọi thẳng SpeechRecognition — máy nào đã từng từ chối hoặc mở trong ứng dụng chat
+       thì lỗi not-allowed trả về im lặng, không hộp thoại nào hiện, nút trông như bấm không được. */
+    status.textContent = "Đang mở micro… nếu máy hỏi cho phép micro, hãy bấm Cho phép nhé.";
+    if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+      var gp = null;
+      try{ gp = navigator.mediaDevices.getUserMedia({ audio:true }); }catch(e){ gp = null; }
+      if(gp && gp.then){
+        gp.then(function(stream){
+          try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+          startRec();
+        }, function(){
+          showSpeakFallback("Micro đang bị chặn. Hãy bấm biểu tượng ổ khóa/micro trên thanh địa chỉ, cho phép micro rồi bấm nói lại — hoặc luyện bằng 2 cách bên dưới, vẫn tính điểm như thường.");
+        });
+        return;
+      }
+    }
+    startRec();
   });
 }
 function scoreSpeech(item, said){
