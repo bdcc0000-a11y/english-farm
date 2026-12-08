@@ -71,6 +71,8 @@ Cập nhật: 2026-12-08. Nguồn duy nhất: repo local + kiểm tra trực ti�
 
 - 2026-12-08: màn “Chặng hoàn thành” có thêm nút 🌻 Ra nông trại (theo yêu cầu user, tạo hứng thú sau mỗi bài): nút hiện số hạt giống đang có, bấm vào mở thẳng tab Nông trại + cuộn xuống + renderFarm. Commit `2038ec1`, test jsdom 27/27.
 
+- 2026-12-08: gọn bản đồ chặng trên phone theo ảnh user gạch đỏ: bỏ đoạn chữ giới thiệu dưới tiêu đề “Chọn chặng”, bỏ dòng trạng thái dài trong thẻ chặng (`.sreward`: “ĐÃ CHINH PHỤC • 6 câu • 6 bước… • xu & sao”), nút chặng chưa xong đổi “Vào chặng N” → “▶ Học bài”, chặng đã xong “Chơi lại săn sao” → “🔁 Học lại” (nút chơi lại ở màn hoàn thành cũng rút thành “🔁 Học lại”).
+
 ## 12. Next tasks
 - [ ] Học kỳ 2: Unit 7–12 (Television, Sports and Games, Cities of the World, Our Houses in the Future, Our Greener World, Robots) — thêm 36 câu + audio cùng cặp giọng Aria/Helio, mở khóa dần các chặng 7–12 (dữ liệu Unit 7–12 đã có sẵn trong mảng `UNITS`, đang đánh dấu "sắp có").
 - [ ] Nghe thử thực tế trên điện thoại: kiểm tra Sổ câu sai, xuất/nhập tiến trình và chế độ offline sau khi Pages cập nhật.

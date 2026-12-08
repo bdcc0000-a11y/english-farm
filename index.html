@@ -417,7 +417,6 @@ html.eq-phone #stage .instruction{scroll-margin-top:205px}
   <!-- JOURNEY MAP -->
   <section aria-label="Bản đồ hành trình">
     <h2 style="font-size:20px">🗺️ Chọn chặng — 6 Unit lớp 6</h2>
-    <p style="color:var(--muted);margin:4px 0 12px;font-size:14px">Qua chặng trước để mở chặng sau — bấm vào chặng là bắt đầu làm bài ở phía trên, trả lời xong mỗi câu sẽ đọc nhận xét của cô (3 giây) rồi qua câu tiếp ngay!</p>
     <div class="journey" id="journey"></div>
   </section>
 
@@ -1466,13 +1465,13 @@ function renderMap(){
     var un = missionUnlocked(i), done = !!G.done[i];
     var cls = "stop" + (!un ? " locked" : "") + (i===cur ? " current" : "");
     var stars = G.stars[i] || 0;
-    var status, btn;
-    if(done){ status = "✔ ĐÃ CHINH PHỤC"; btn = '<button class="btn btn-ghost" data-mi="'+i+'">🔁 Chơi lại săn sao</button>'; }
-    else if(un){ status = (i===cur ? "📍 CHẶNG HIỆN TẠI" : "🔓 ĐÃ MỞ KHÓA"); btn = '<button class="btn btn-amber" data-mi="'+i+'">▶ Vào chặng '+(i+1)+'</button>'; }
-    else { status = "🔒 CHƯA MỞ KHÓA"; btn = '<button class="btn btn-ghost" data-locked="'+i+'">🔒 Qua chặng '+(i)+' để mở</button>'; }
+    var btn;
+    if(done){ btn = '<button class="btn btn-ghost" data-mi="'+i+'">🔁 Học lại</button>'; }
+    else if(un){ btn = '<button class="btn btn-amber" data-mi="'+i+'">▶ Học bài</button>'; }
+    else { btn = '<button class="btn btn-ghost" data-locked="'+i+'">🔒 Qua chặng '+(i)+' để mở</button>'; }
     return '<div class="'+cls+'"><div class="node">'+m.icon+(done?'<span class="chk">✓</span>':'')+'</div>' +
       '<div class="scard"><div class="place">Chặng '+(i+1)+' • '+m.place+'</div><h3>'+m.name+'</h3><p>'+m.desc+'</p>' +
-      '<div class="sfoot"><span class="sstars">'+starStr(stars)+'</span><span class="sreward">'+status+' • 6 câu • 6 bước: Làm quen → Ghi nhớ → Phản xạ → Câu nói thêm → Câu nói thêm 2 → ⭐ Câu nói khó • 🎁 xu &amp; sao khi qua chặng</span>'+btn+'</div></div></div>';
+      '<div class="sfoot"><span class="sstars">'+starStr(stars)+'</span>'+btn+'</div></div></div>';
   }).join("");
   var j = document.getElementById("journey");
   j.querySelectorAll("[data-mi]").forEach(function(b){
@@ -1554,7 +1553,7 @@ function renderMissionComplete(){
     '<div class="actions" style="justify-content:center">' +
     (hasNext ? '<button class="btn btn-amber" id="nextMissionBtn">➡️ Chặng ' + (next+1) + ': ' + MISSIONS[next].name + '</button>' : '') +
     '<button class="btn btn-primary" id="farmBtn">🌻 Ra nông trại trồng cây — 🌱 đang có ' + F.seeds + ' hạt giống</button>' +
-    '<button class="btn btn-primary" id="replayBtn">🔁 Chơi lại chặng này</button>' +
+    '<button class="btn btn-primary" id="replayBtn">🔁 Học lại</button>' +
     '<button class="btn btn-ghost" id="mapBtn">🗺️ Về bản đồ</button></div></div>';
   if(hasNext) document.getElementById("nextMissionBtn").addEventListener("click", function(){ loadMission(next, false); });
   document.getElementById("farmBtn").addEventListener("click", function(){ /* mở thẳng tab Nông trại (giống bấm tab 🌻 ở mục phụ) rồi cuộn xuống tận nơi */
