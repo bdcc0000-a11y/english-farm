@@ -85,6 +85,8 @@ Cập nhật: 2026-12-08. Nguồn duy nhất: repo local + kiểm tra trực ti�
 
 - 2026-12-08: thêm Bước 7 🧠 Ôn ngữ pháp (user duyệt): mỗi chặng +3 câu trắc nghiệm nhanh đúng điểm ngữ pháp của unit (GRAMMAR u1–u6, có giải thích tiếng Việt), điểm/sao tính chung (mAnswered thành 9). Kiến trúc: STEP_INFO thêm mode "grammar", buildPlan gắn entry item=null + cờ `hard` chuyển về bước 6 (q_hard không tính theo vị trí cuối nữa), advance/nextBtnHTML xử lý tiểu bước gIdx, renderGrammar dùng lại popup nhận xét 3 giây. Nhãn bản A7. Test 37/37 + 14/14. ⚠️ Bài học: KHÔNG dùng `sed -i` sửa index.html (một lần sed đã làm file mất 1.314 dòng, phải khôi phục từ git) — chỉ dùng edit tool.
 
+- 2026-12-08: tăng thời gian chờ thu hoạch nông trại theo yêu cầu user (mốc thấp nhất 1 giờ): corn 1 giờ (10 xu) • tomato/sunflower 2 giờ (12 xu) • pumpkin/pineapple 4 giờ (15 xu) • grapes 8 giờ (18 xu). Thêm `fmtDur()` hiển thị giờ/phút ở nút chọn hạt, đếm ngược, lời mascot và dòng giới thiệu farm. Cây đang trồng dở giữ nguyên mốc readyAt cũ. Nhãn bản A8.
+
 ## 12. Next tasks
 - [ ] Học kỳ 2: Unit 7–12 (Television, Sports and Games, Cities of the World, Our Houses in the Future, Our Greener World, Robots) — thêm 36 câu + audio cùng cặp giọng Aria/Helio, mở khóa dần các chặng 7–12 (dữ liệu Unit 7–12 đã có sẵn trong mảng `UNITS`, đang đánh dấu "sắp có").
 - [ ] Nghe thử thực tế trên điện thoại: kiểm tra Sổ câu sai, xuất/nhập tiến trình và chế độ offline sau khi Pages cập nhật.
