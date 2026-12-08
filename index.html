@@ -533,6 +533,7 @@ html.eq-phone #stage .instruction{scroll-margin-top:205px}
     <button class="xtab" data-group="practice">🏋️ Sân tập tự do</button>
     <button class="xtab" data-group="ach">🏆 Huy hiệu</button>
     <button class="xtab" data-group="lib">📚 Thư viện 36 câu</button>
+    <button class="xtab" data-group="wrong">📕 Sổ câu sai</button>
     <button class="xtab" data-group="farm">🌻 Nông trại</button>
     <button class="xtab" data-group="prog">📖 Chương trình &amp; bí kíp</button>
   </div>
@@ -609,6 +610,15 @@ html.eq-phone #stage .instruction{scroll-margin-top:205px}
     <h2>📚 Thư viện 36 câu mẫu lớp 6</h2>
     <p class="lead">36 câu ngắn của 6 Unit học kỳ 1 (mỗi Unit 6 câu — câu cuối mỗi Unit là 👑 Boss Câu nói khó) — bấm nghe từng câu bất cứ lúc nào để luyện tai và nói nhại theo. Giọng đọc chậm, rõ, dễ bắt chước.</p>
     <div class="lib" id="lib"></div>
+  </section>
+
+  <!-- SỔ CÂU SAI + ÔN TẬP -->
+  <section class="section xpanel" data-group="wrong">
+    <h2>📕 Sổ câu sai</h2>
+    <p class="lead">Câu nào trả lời chưa đúng (dưới 70%) sẽ tự vào sổ này. Trong phiên ôn, trả lời đúng là câu đó ra khỏi sổ ngay — còn ở chế độ thường, đúng 2 lần liên tiếp cũng tính là đã thuộc.</p>
+    <p class="lead" id="wrongStats" style="font-weight:700;color:var(--ink)"></p>
+    <div class="actions" style="margin:0 0 14px"><button class="btn btn-primary" id="reviewBtn">📕 Ôn các câu sai</button></div>
+    <div class="lib" id="wrongList"></div>
   </section>
 
   <footer>English Farm — Nông Trại Tiếng Anh Lớp 6 — Global Success • Giọng Mỹ đọc chậm • Chế độ Nói cần Chrome/Edge + micro • Tiến trình được lưu tự động trên máy này<br>
@@ -870,13 +880,14 @@ var ACH = [
 ];
 
 var SAVE_KEY = "englishQuestLop6SaveV1";
+var W = {}; /* Sổ câu sai: id câu -> {n: số lần sai, last: "YYYY-MM-DD" lần sai gần nhất, ok: số lần đúng liên tiếp sau lần sai cuối} */
 function saveProgress(){
   try{
     var data = {
       xp: state.xp, streak: state.streak, bestStreak: state.bestStreak, correct: state.correct, answered: state.answered,
       doneIds: state.doneIds, speed: state.speed,
       coins: G.coins, stars: G.stars, done: G.done, ach: G.ach, bag: G.bag, kills: G.kills, bestCombo: G.bestCombo,
-      qCorrect: Q.correct, qKills: Q.kills, qStages: Q.stages, qClaimed: Q.claimed, farm: F
+      qCorrect: Q.correct, qKills: Q.kills, qStages: Q.stages, qClaimed: Q.claimed, farm: F, wrong: W
     };
     localStorage.setItem(SAVE_KEY, JSON.stringify(data));
   }catch(e){ /* trình duyệt/app chặn lưu trữ: game vẫn chạy bình thường, chỉ không lưu được */ }
@@ -892,6 +903,7 @@ function loadProgress(){
     G.bag = (d.bag && typeof d.bag.potion === "number") ? d.bag : G.bag;
     G.kills = d.kills||0; G.bestCombo = d.bestCombo||0;
     Q.correct = d.qCorrect||0; Q.kills = d.qKills||G.kills; Q.stages = d.qStages||0; Q.claimed = d.qClaimed||{};
+    W = (d.wrong && typeof d.wrong === "object") ? d.wrong : {};
     if(d.farm && d.farm.plots && d.farm.plots.length >= 6 && d.farm.plots.length <= 12){ F = d.farm; if(typeof F.water !== "number") F.water = 3; if(typeof F.seeds !== "number") F.seeds = 3; if(!F.picked || !FARM_CROPS[F.picked]) F.picked = "tomato"; if(typeof F.house !== "number" || F.house < 0 || F.house > 3) F.house = 0; while(F.plots.length < 6 + 2*F.house) F.plots.push(null); }
   }catch(e){ /* save hỏng hoặc bị chặn: bắt đầu mới, không lỗi game */ }
 }
@@ -900,6 +912,7 @@ function resetProgress(){
   state.xp = 0; state.streak = 0; state.bestStreak = 0; state.correct = 0; state.answered = 0; state.doneIds = {};
   G.coins = 0; G.stars = {}; G.done = {}; G.ach = {}; G.bag = { potion:1, shield:0 }; G.kills = 0; G.bestCombo = 0; G.combo = 0; G.rage = 0;
   Q.correct = 0; Q.kills = 0; Q.stages = 0; Q.claimed = {};
+  W = {}; renderWrong();
   F = farmDef(); renderFarm();
   exitToFree();
   document.getElementById("arena").style.display = "none";
@@ -1028,7 +1041,7 @@ function farmTick(){
   if(anyDone){ renderFarm(); updateStats(); saveProgress(); }
 }
 
-var state = { mode:"listen", topic:"all", queue:[], idx:0, xp:0, streak:0, bestStreak:0, correct:0, answered:0, doneIds:{}, speed:1, locked:false };
+var state = { mode:"listen", topic:"all", queue:[], idx:0, review:false, xp:0, streak:0, bestStreak:0, correct:0, answered:0, doneIds:{}, speed:1, locked:false };
 var G = { coins:0, inMission:false, missionIdx:-1, plan:[], q:0, php:100, shield:false, heals:0, enemy:null, combo:0, bestCombo:0, mCorrect:0, mAnswered:0, stars:{}, done:{}, ach:{}, curMode:"listen", rage:0, bag:{ potion:1, shield:0 }, kills:0 };
 var player = document.getElementById("player");
 var stage = document.getElementById("stage");
@@ -1141,6 +1154,60 @@ function unlockAch(id){
   }
 }
 
+/* ---------- SỔ CÂU SAI ---------- */
+function todayStr(){ var d = new Date(); return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
+function curItem(){
+  if(G.inMission){ var c = (G.plan && G.plan[G.q]) ? G.plan[G.q] : null; return c ? c.item : null; }
+  return state.queue[state.idx] || null;
+}
+/* Quy tắc sổ câu sai: chấm dưới 70% = chưa thuộc -> ghi vào sổ (n +1, ok về 0, last = hôm nay).
+   Trả lời đúng: ok +1; đúng ngay trong phiên ôn (state.review) HOẶC ok đạt 2 -> xoá khỏi sổ (đã thuộc). */
+function trackWrong(correct){
+  var it = curItem(); if(!it) return;
+  var e = W[it.id];
+  if(!correct){ W[it.id] = { n: (e ? (e.n||0) : 0) + 1, last: todayStr(), ok: 0 }; }
+  else if(e){ e.ok = (e.ok||0) + 1; if(state.review || e.ok >= 2) delete W[it.id]; }
+  renderWrong();
+}
+function wrongItems(){ return DATA.filter(function(d){ return !!W[d.id]; }); }
+function renderWrong(){
+  var list = document.getElementById("wrongList"); if(!list) return;
+  var stats = document.getElementById("wrongStats"), btn = document.getElementById("reviewBtn");
+  var items = wrongItems(), today = todayStr();
+  var due = items.filter(function(d){ return (W[d.id].last || "") < today; }).length;
+  if(stats) stats.textContent = items.length ? ("📕 Đang có " + items.length + " câu trong sổ • ⏰ " + due + " câu cần ôn hôm nay (sai từ hôm trước)") : "";
+  if(btn) btn.disabled = !items.length;
+  if(!items.length){
+    list.innerHTML = '<article class="phrase" style="text-align:center"><div class="en">🎉 Sổ đang trống!</div><div class="vn">Chưa có câu sai nào — cứ chơi tiếp nhé, câu nào sai cô Echo sẽ tự ghi vào đây để em ôn lại.</div></article>';
+    return;
+  }
+  list.innerHTML = items.map(function(d){
+    var e = W[d.id];
+    return '<article class="phrase"><div class="top"><div class="en">' + d.en + '</div><span class="tag">Sai ' + e.n + ' lần</span></div>' +
+    '<div class="vn">🇻🇳 ' + d.vi + '</div><div class="focus">💡 ' + d.focus.replace("Mẹo: ","") + '</div>' +
+    '<button class="mini-play" data-audio="' + d.audio + '" data-label="▶ Nghe mẫu — ' + d.voice + '" data-wrong-play="' + d.id + '">▶ Nghe mẫu — ' + d.voice + '</button></article>';
+  }).join("");
+  list.querySelectorAll("[data-wrong-play]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var d = null; DATA.forEach(function(x){ if(String(x.id) === b.getAttribute("data-wrong-play")) d = x; });
+      if(d) playAudio(d);
+    });
+  });
+}
+function startReview(){
+  var items = wrongItems();
+  if(!items.length){ mascotSay("Sổ câu sai đang trống — chưa có câu nào cần ôn. Giỏi lắm!"); return; }
+  var gc = document.getElementById("gameCard"); if(gc) gc.style.display = "";
+  exitToFree();
+  state.review = true;
+  state.queue = shuffle(items.slice());
+  state.idx = 0; state.locked = false; G.combo = 0; G.rage = 0;
+  resetPlayBoost();
+  for(var i=0;i<state.queue.length;i++) queuePrefetch(state.queue[i].audio);
+  mascotSay("Mở 📕 Sổ câu sai nào! Ôn đúng câu nào là câu đó ra khỏi sổ ngay. Sai cũng không mất HP đâu — cứ bình tĩnh nghe lại và làm lại nhé!");
+  renderQuestion();
+}
+
 /* ---------- scoring core ---------- */
 function scoreQuestion(pct){
   state.answered++;
@@ -1149,6 +1216,7 @@ function scoreQuestion(pct){
   if(correct){ F.water++; } /* nông trại v2: trả lời đúng +1 nước */
   else if(partial){ G.rage = Math.min(100, G.rage + 17); }
   else { state.streak = 0; G.combo = 0; G.rage = Math.max(0, G.rage - 10); }
+  trackWrong(correct);
   renderQuests();
   if(state.streak > state.bestStreak) state.bestStreak = state.streak;
   if(G.combo > G.bestCombo) G.bestCombo = G.combo;
@@ -1841,6 +1909,7 @@ function scrollToExercise(){
 /* ---------- round flow ---------- */
 function startRound(){
   var gc1 = document.getElementById("gameCard"); if(gc1) gc1.style.display = "";
+  state.review = false;
   exitToFree();
   var p = pool();
   state.queue = shuffle(p).slice(0, Math.min(10, p.length));
@@ -1867,7 +1936,7 @@ function header(){
     var pct2 = (state.idx)/total*100;
     document.getElementById("qProg").style.width = pct2 + "%";
     document.getElementById("qPlane").style.left = Math.min(98, Math.max(2, pct2)) + "%";
-    document.getElementById("qMeta").textContent = "🏋️ SÂN TẬP • " + labels[state.mode];
+    document.getElementById("qMeta").textContent = state.review ? "📕 ÔN TẬP CÂU SAI • " + labels[state.mode] : "🏋️ SÂN TẬP • " + labels[state.mode];
   }
   updateMHud();
 }
@@ -2295,7 +2364,9 @@ if(_htb && _htp) _htb.addEventListener("click", function(){
 loadProgress();
 renderFarm();
 if(!_farmTick) _farmTick = setInterval(farmTick, 1000);
-renderLib(); renderAch(); renderMap(); renderUnits(); renderQuests(); updateStats();
+renderLib(); renderAch(); renderMap(); renderUnits(); renderQuests(); renderWrong(); updateStats();
+var _rvb = document.getElementById("reviewBtn");
+if(_rvb) _rvb.addEventListener("click", startReview);
 var _rpb = document.getElementById("resetProgressBtn");
 if(_rpb) _rpb.addEventListener("click", function(){
   if(_rpb.getAttribute("data-arm") === "1"){ resetProgress(); _rpb.removeAttribute("data-arm"); _rpb.textContent = "🔄 Làm mới tiến trình (chơi lại từ đầu)"; }
