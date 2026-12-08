@@ -79,6 +79,8 @@ Cập nhật: 2026-12-08. Nguồn duy nhất: repo local + kiểm tra trực ti�
 
 - 2026-12-08: user báo lần 3 vẫn nhỏ → ĐỔI KÊNH PHÁT: tiếng mẫu chuyển hẳn từ WebAudio sang thẻ `<audio>` (kênh media của máy, không bị bóp sau khi micro mở — mọi bản sửa trước đều phát qua WebAudio nên không dứt điểm được). Nguồn CDN trước, lỗi tự lùi về file tại chỗ (player "error" listener); tốc độ 0.5/0.75/1× qua playbackRate; tải sẵn đổi sang chỉ tải file vào cache (fetchAudioAB + `_warmed`), không giải mã trước. WebAudio không còn nằm trên đường phát (loadBuffer/playBufferNow không còn caller). resetAudioOutput giữ lại (ghim phiên phát vẫn hữu ích cho thẻ audio).
 
+- 2026-12-08: user báo lần 4 vẫn nhỏ → NGỪNG sửa mò: thêm mục "🔊 Kiểm tra âm thanh" trong Phụ huynh (phát câu 1 g01 + câu 6 g73 qua đúng đường tiếng bài học, kèm dòng thông tin máy: userAgent + audioSession + nhãn "Bản A5" ở footer) để lấy dữ kiện thật từ máy của user trước khi sửa tiếp. Giả thuyết chưa loại trừ: tai nghe Bluetooth kẹt chế độ thoại sau khi micro mở, hoặc trình duyệt trong ứng dụng chat.
+
 ## 12. Next tasks
 - [ ] Học kỳ 2: Unit 7–12 (Television, Sports and Games, Cities of the World, Our Houses in the Future, Our Greener World, Robots) — thêm 36 câu + audio cùng cặp giọng Aria/Helio, mở khóa dần các chặng 7–12 (dữ liệu Unit 7–12 đã có sẵn trong mảng `UNITS`, đang đánh dấu "sắp có").
 - [ ] Nghe thử thực tế trên điện thoại: kiểm tra Sổ câu sai, xuất/nhập tiến trình và chế độ offline sau khi Pages cập nhật.
