@@ -513,10 +513,10 @@ html.eq-phone #stage .instruction{scroll-margin-top:205px}
     <div class="lib" id="wrongList"></div>
   </section>
 
-  <footer>English Farm — Nông Trại Tiếng Anh Lớp 6 — Global Success • Giọng Mỹ đọc chậm • Chế độ Nói cần Chrome/Edge + micro • Tiến trình được lưu tự động trên máy này • Bản A6<br>
+  <footer>English Farm — Nông Trại Tiếng Anh Lớp 6 — Global Success • Giọng Mỹ đọc chậm • Chế độ Nói cần Chrome/Edge + micro • Tiến trình được lưu tự động trên máy này • Bản A7<br>
   <button id="howToBtn" aria-expanded="false" style="margin-top:10px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:12.5px;min-height:38px">❓ Cách chơi</button>
   <div id="howToPanel" hidden style="max-width:560px;margin:10px auto 0;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13.5px;color:var(--ink)">
-    <p style="margin:0 0 6px"><b>Mỗi chặng đi 6 bước:</b> 1️⃣ Làm quen — 🎧 Nghe &amp; Chọn • 2️⃣ Ghi nhớ — 🧩 Nghe &amp; Xếp thẻ từ • 3️⃣ Phản xạ — 🎙️ Nói to câu mẫu • 4️⃣ Câu nói thêm — 🎙️ Nói tiếp một câu mới • 5️⃣ Câu nói thêm 2 — 🎙️ Nói thêm một câu mới nữa • ⭐ 6️⃣ Câu nói khó — 🎙️ Nói câu dài và khó nhất của chặng.</p>
+    <p style="margin:0 0 6px"><b>Mỗi chặng đi 7 bước:</b> 1️⃣ Làm quen — 🎧 Nghe &amp; Chọn • 2️⃣ Ghi nhớ — 🧩 Nghe &amp; Xếp thẻ từ • 3️⃣ Phản xạ — 🎙️ Nói to câu mẫu • 4️⃣ Câu nói thêm — 🎙️ Nói tiếp một câu mới • 5️⃣ Câu nói thêm 2 — 🎙️ Nói thêm một câu mới nữa • ⭐ 6️⃣ Câu nói khó — 🎙️ Nói câu dài và khó nhất của chặng • 🧠 7️⃣ Ôn ngữ pháp — 3 câu trắc nghiệm nhanh chốt điểm ngữ pháp của chặng.</p>
     <p style="margin:0 0 6px"><b>Cách tính điểm:</b> đúng từ 70% là qua câu • đúng 100% = điểm cao nhất, cộng nhiều XP nhất • câu nào chưa đúng sẽ vào 📕 Sổ câu sai để ôn lại sau. Trả lời xong mỗi câu, đọc kỹ popup nhận xét của cô 3 giây rồi mới qua câu tiếp.</p>
     <p style="margin:0"><b>Tính sao:</b> theo độ chính xác trung bình của cả chặng — từ 85% trở lên = 3 ⭐ • từ 60% = 2 ⭐ • còn lại 1 ⭐. Đi hết 6 bước là hoàn thành chặng, không có thua giữa chừng.</p>
   </div><br>
@@ -741,13 +741,41 @@ var DATA = [
 ];
 
 var STEP_INFO = [
- {mode:"listen", label:"Bước 1/6 · Làm quen", short:"Bước 1 · Làm quen", desc:"🎧 Nghe & Chọn — nhận diện âm thanh và nghĩa"},
- {mode:"tiles", label:"Bước 2/6 · Ghi nhớ cấu trúc", short:"Bước 2 · Ghi nhớ", desc:"🧩 Nghe & Xếp thẻ từ — nhớ cấu trúc câu"},
- {mode:"speak", label:"Bước 3/6 · Phản xạ", short:"Bước 3 · Phản xạ", desc:"🎙️ Nói to câu mẫu — phản xạ thật"},
- {mode:"speak", label:"Bước 4/6 · Phản xạ · Câu nói thêm", short:"Bước 4 · Câu nói thêm", desc:"🎙️ Nói to câu mẫu mới — câu nói thêm"},
- {mode:"speak", label:"Bước 5/6 · Phản xạ · Câu nói thêm 2", short:"Bước 5 · Câu nói thêm 2", desc:"🎙️ Nói to câu mẫu mới — câu nói thêm 2"},
- {mode:"speak", label:"Bước 6/6 · ⭐ Câu nói khó", short:"⭐ Câu nói khó", desc:"🎙️ Nói to câu mẫu KHÓ NHẤT của chặng — câu chốt của chặng, nói chuẩn là được nhiều điểm nhất"}
+ {mode:"listen", label:"Bước 1/7 · Làm quen", short:"Bước 1 · Làm quen", desc:"🎧 Nghe & Chọn — nhận diện âm thanh và nghĩa"},
+ {mode:"tiles", label:"Bước 2/7 · Ghi nhớ cấu trúc", short:"Bước 2 · Ghi nhớ", desc:"🧩 Nghe & Xếp thẻ từ — nhớ cấu trúc câu"},
+ {mode:"speak", label:"Bước 3/7 · Phản xạ", short:"Bước 3 · Phản xạ", desc:"🎙️ Nói to câu mẫu — phản xạ thật"},
+ {mode:"speak", label:"Bước 4/7 · Phản xạ · Câu nói thêm", short:"Bước 4 · Câu nói thêm", desc:"🎙️ Nói to câu mẫu mới — câu nói thêm"},
+ {mode:"speak", label:"Bước 5/7 · Phản xạ · Câu nói thêm 2", short:"Bước 5 · Câu nói thêm 2", desc:"🎙️ Nói to câu mẫu mới — câu nói thêm 2"},
+ {mode:"speak", label:"Bước 6/7 · ⭐ Câu nói khó", short:"⭐ Câu nói khó", desc:"🎙️ Nói to câu mẫu KHÓ NHẤT của chặng — câu chốt của chặng, nói chuẩn là được nhiều điểm nhất"},
+ {mode:"grammar", label:"Bước 7/7 · Ôn ngữ pháp", short:"Bước 7 · Ôn ngữ pháp", desc:"🧠 Chọn dạng đúng của từ — chốt điểm ngữ pháp của chặng bằng 3 câu nhanh"}
 ];
+/* ---------- NGỮ PHÁP THEO UNIT (Global Success lớp 6) — Bước 7 mỗi chặng: 3 câu trắc nghiệm nhanh, mỗi câu 1 dòng giải thích ---------- */
+var GRAMMAR = {
+ u1:{ title:"Hiện tại đơn & sở hữu ’s", list:[
+   {q:"She ___ to school every day.", opts:["go","goes","going"], ans:1, explain:"“She” là ngôi thứ 3 số ít nên động từ thêm -es: go → goes."},
+   {q:"This is ___ book. (quyển sách của Nam)", opts:["Nam","Nams","Nam’s"], ans:2, explain:"Sở hữu của một người dùng ’s: Nam’s book = quyển sách của Nam."},
+   {q:"They ___ football after school.", opts:["play","plays","playing"], ans:0, explain:"“They” là số nhiều nên động từ giữ nguyên: play."}]},
+ u2:{ title:"There is / There are & giới từ nơi chốn", list:[
+   {q:"There ___ a sofa in the living room.", opts:["are","am","is"], ans:2, explain:"Sau đó là 1 vật (a sofa) nên dùng “there is”."},
+   {q:"There ___ two chairs in the kitchen.", opts:["is","are","be"], ans:1, explain:"Sau đó là 2 vật (two chairs) nên dùng “there are”."},
+   {q:"The cat is ___ the table. (con mèo ở dưới bàn)", opts:["between","behind","under"], ans:2, explain:"“Under” nghĩa là ở dưới — con mèo ở dưới cái bàn."}]},
+ u3:{ title:"Hiện tại tiếp diễn (đang diễn ra)", list:[
+   {q:"Look! She ___ now.", opts:["runs","is running","run"], ans:1, explain:"Thấy “Look!” và “now” là việc đang diễn ra: is running."},
+   {q:"They ___ football at the moment.", opts:["are playing","plays","play"], ans:0, explain:"“At the moment” = ngay lúc này: They are playing."},
+   {q:"I ___ my homework now.", opts:["does","do","am doing"], ans:2, explain:"Chủ ngữ “I” đi với “am”: I am doing."}]},
+ u4:{ title:"So sánh hơn (comparative)", list:[
+   {q:"This street is ___ than that one.", opts:["busy","busier","more busy"], ans:1, explain:"Tính từ ngắn thêm -er: busy → busier (đổi y thành i)."},
+   {q:"My house is ___ than yours.", opts:["bigger","big","more big"], ans:0, explain:"Big → bigger (gấp đôi chữ g rồi thêm -er)."},
+   {q:"English is ___ than Maths for me.", opts:["easy","easier","more easy"], ans:1, explain:"Easy là tính từ ngắn: easy → easier."}]},
+ u5:{ title:"So sánh nhất & must / mustn’t", list:[
+   {q:"Fansipan is the ___ mountain in Viet Nam.", opts:["higher","high","highest"], ans:2, explain:"So sánh nhất có “the”: the highest = cao nhất."},
+   {q:"You ___ pick flowers in the park.", opts:["mustn’t","must","are"], ans:0, explain:"Hái hoa trong công viên là việc bị cấm: mustn’t = không được."},
+   {q:"Ha Long Bay is one of the ___ beautiful places.", opts:["more","most","much"], ans:1, explain:"So sánh nhất của tính từ dài: the most beautiful."}]},
+ u6:{ title:"Should / shouldn’t & some / any", list:[
+   {q:"You ___ study hard for the test.", opts:["shouldn’t","should","aren’t"], ans:1, explain:"Đưa lời khuyên việc nên làm: should = nên."},
+   {q:"We need ___ eggs to make a cake.", opts:["any","a","some"], ans:2, explain:"Câu khẳng định dùng “some”: some eggs."},
+   {q:"I don’t have ___ money today.", opts:["some","any","an"], ans:1, explain:"Câu phủ định (don’t) dùng “any”: any money."}]}
+};
 var MISSIONS = [
  {topic:"u1", icon:"🎒", place:"Unit 1 • Global Success", name:"My New School — Trường mới của em",
   desc:"Ngày đầu tới trường mới! Sáu câu siêu dễ về trường học, cặp sách, giờ ra chơi và lớp học. Ngữ pháp: thì hiện tại đơn.",
@@ -939,7 +967,7 @@ function farmTick(){
 }
 
 var state = { mode:"listen", topic:"all", queue:[], idx:0, review:false, xp:0, streak:0, bestStreak:0, correct:0, answered:0, doneIds:{}, speed:1, locked:false };
-var G = { coins:0, inMission:false, missionIdx:-1, plan:[], q:0, mCorrect:0, mAnswered:0, mPct:0, stars:{}, done:{}, ach:{}, curMode:"listen" };
+var G = { coins:0, inMission:false, missionIdx:-1, plan:[], q:0, gIdx:0, mCorrect:0, mAnswered:0, mPct:0, stars:{}, done:{}, ach:{}, curMode:"listen" };
 var player = document.getElementById("player");
 var stage = document.getElementById("stage");
 var currentAudio = null;
@@ -1100,7 +1128,7 @@ function scoreQuestion(pct){
   if(G.inMission){
     G.mAnswered++; G.mPct += pct;
     if(correct){ G.mCorrect++; G.coins += 5; showPop("🪙 +5", "coin"); sfx("coin"); }
-    if(correct && G.q === G.plan.length - 1){ Q.hard++; unlockAch("hardline"); renderQuests(); }
+    if(correct && G.plan[G.q] && G.plan[G.q].hard){ Q.hard++; unlockAch("hardline"); renderQuests(); }
   }
   if(correct) unlockAch("first");
   if(state.streak >= 5) unlockAch("streak5");
@@ -1512,13 +1540,16 @@ function renderMap(){
 /* ---------- mission flow ---------- */
 function buildPlan(m){
   var items = DATA.filter(function(d){ return d.topic===m.topic; });
-  /* Thang độ khó 6 bước cố định trong mỗi chặng: 1 Làm quen (Nghe & Chọn) → 2 Ghi nhớ (Xếp từ) → 3 Phản xạ (Nói) → 4 Câu nói thêm (Nói tiếp câu mới) → 5 Câu nói thêm 2 (Nói thêm câu mới) → 6 ⭐ Câu nói khó (Nói câu dài/khó nhất chặng) */
-  return STEP_INFO.map(function(s,k){ return { item: items[k], mode: s.mode, step:k+1, stepLabel:s.label, stepShort:s.short, stepDesc:s.desc }; });
+  /* Thang 7 bước cố định trong mỗi chặng: 1 Làm quen (Nghe & Chọn) → 2 Ghi nhớ (Xếp từ) → 3 Phản xạ (Nói) → 4 Câu nói thêm → 5 Câu nói thêm 2 → 6 ⭐ Câu nói khó → 7 🧠 Ôn ngữ pháp (3 câu trắc nghiệm nhanh, không có file tiếng — entry item=null, mang theo GRAMMAR của unit) */
+  var plan = STEP_INFO.map(function(s,k){ return { item: items[k] || null, mode: s.mode, step:k+1, stepLabel:s.label, stepShort:s.short, stepDesc:s.desc }; });
+  plan[5].hard = true; /* ⭐ Câu nói khó — nhiệm vụ q_hard tính theo cờ này, KHÔNG theo vị trí cuối chặng nữa (cuối chặng nay là ngữ pháp) */
+  plan[6].grammar = GRAMMAR[m.topic] || null;
+  return plan;
 }
 function loadMission(i, scroll){
   var gc0 = document.getElementById("gameCard"); if(gc0) gc0.style.display = "";
   G.inMission = true; G.missionIdx = i; G.plan = buildPlan(MISSIONS[i]);
-  G.q = 0; G.mCorrect = 0; G.mAnswered = 0; G.mPct = 0; state.locked = false;
+  G.q = 0; G.gIdx = 0; G.mCorrect = 0; G.mAnswered = 0; G.mPct = 0; state.locked = false;
   resetPlayBoost(); /* vào chặng mới: gain phát về mức cố định 1.25 */
   prefetchMissionAudio(); /* tải trước + giải mã sẵn cả 6 file của chặng ở nền (tuần tự) — vào câu nào bấm nghe cũng phát ngay */
   renderBriefing();
@@ -1534,7 +1565,7 @@ function renderBriefing(){
   document.getElementById("qCount").textContent = "Nhiệm vụ chờ xuất phát";
   document.getElementById("qProg").style.width = "0%";
   document.getElementById("qPlane").style.left = "2%";
-  mascotSay("Chặng " + (G.missionIdx+1) + ": " + m.name + ". Đi đúng 6 bước: Làm quen → Ghi nhớ → Phản xạ → Câu nói thêm → Câu nói thêm 2 → ⭐ Câu nói khó. Đạt độ chính xác trung bình từ 85% để ăn 3 ⭐ nhé!");
+  mascotSay("Chặng " + (G.missionIdx+1) + ": " + m.name + ". Đi đúng 7 bước: Làm quen → Ghi nhớ → Phản xạ → Câu nói thêm → Câu nói thêm 2 → ⭐ Câu nói khó → 🧠 Ôn ngữ pháp. Đạt độ chính xác trung bình từ 85% để ăn 3 ⭐ nhé!");
   var best = G.stars[G.missionIdx] || 0;
   stage.innerHTML = '<div class="brief"><div class="bic">' + m.icon + '</div>' +
     '<div class="bplace">Chặng ' + (G.missionIdx+1) + ' • ' + m.place + '</div><h2>' + m.name + '</h2><p>' + m.desc + '</p>' +
@@ -1569,7 +1600,7 @@ function renderMissionComplete(){
   var title = isLast ? "Chặng cuối hoàn thành! 🏆" : "Chặng hoàn thành! 🎉";
   stage.innerHTML = '<div class="result"><div class="big">' + (isLast ? "🏆" : m.icon) + '</div><h2>' + title + '</h2>' +
     '<div class="stars">' + starStr(stars) + '</div>' +
-    '<p style="color:var(--muted)">Đúng <b style="color:var(--ink)">' + G.mCorrect + '/' + G.plan.length + '</b> câu (' + G.plan.length + ' bước) • Độ chính xác trung bình: <b style="color:var(--ink)">' + avg + '%</b> • Thưởng chặng: <b style="color:var(--ink)">🪙 +' + bonus + ' xu • 🌱 +2 hạt giống</b> • Tổng: <b style="color:var(--ink)">' + state.xp + ' XP</b></p>' +
+    '<p style="color:var(--muted)">Đúng <b style="color:var(--ink)">' + G.mCorrect + '/' + G.mAnswered + '</b> câu (' + G.plan.length + ' bước) • Độ chính xác trung bình: <b style="color:var(--ink)">' + avg + '%</b> • Thưởng chặng: <b style="color:var(--ink)">🪙 +' + bonus + ' xu • 🌱 +2 hạt giống</b> • Tổng: <b style="color:var(--ink)">' + state.xp + ' XP</b></p>' +
     (allDone ? '<p style="max-width:520px;margin:10px auto;color:var(--muted)">Em đã học xong toàn bộ Học kỳ 1 lớp 6! 🏅 Hãy chơi lại các chặng để săn đủ 18 ⭐ và ôn bài mỗi ngày nhé.</p>' :
       '<p style="max-width:520px;margin:10px auto;color:var(--muted)">' + (firstTime && hasNext ? "Chặng tiếp theo — <b>" + MISSIONS[next].name + "</b> — đã mở khóa trên bản đồ! 🔓" : "Chơi lại chặng này để nâng sao, hoặc tiến tới chặng tiếp theo.") + '</p>') +
     '<div class="actions" style="justify-content:center">' +
@@ -1621,7 +1652,7 @@ function startRound(){
   renderQuestion();
 }
 function header(){
-  var labels = { listen:"🎧 LISTEN & CHOOSE — NGHE & CHỌN", tiles:"🧩 WORD TILES — NGHE & XẾP TỪ", speak:"🎙️ SPEAK & SCORE — NÓI & CHẤM ĐIỂM" };
+  var labels = { listen:"🎧 LISTEN & CHOOSE — NGHE & CHỌN", tiles:"🧩 WORD TILES — NGHE & XẾP TỪ", speak:"🎙️ SPEAK & SCORE — NÓI & CHẤM ĐIỂM", grammar:"🧠 GRAMMAR — ÔN NGỮ PHÁP" };
   if(G.inMission){
     var m = MISSIONS[G.missionIdx];
     var curStep = G.plan[G.q];
@@ -1642,12 +1673,15 @@ function header(){
 }
 function nextBtnHTML(){
   var last = G.inMission ? (G.q+1 >= G.plan.length) : (state.idx+1 >= state.queue.length);
+  if(G.inMission){ var c = G.plan[G.q]; if(c && c.mode === "grammar" && c.grammar && G.gIdx < c.grammar.list.length - 1) last = false; } /* bước 7 còn câu ngữ pháp phía sau: nút là "Câu tiếp theo", chưa phải kết quả */
   return '<div class="actions"><button class="btn btn-primary" id="nextBtn">' + (last ? "Xem kết quả 🏁" : "Câu tiếp theo →") + '</button></div>';
 }
 function advance(){
   state.locked = false;
   if(G.inMission){
-    G.q++;
+    var cur = G.plan[G.q];
+    if(cur && cur.mode === "grammar" && cur.grammar && G.gIdx < cur.grammar.list.length - 1){ G.gIdx++; renderQuestion(); return; } /* còn câu ngữ pháp trong bước 7: qua câu ngữ pháp kế, chưa qua bước mới */
+    G.q++; G.gIdx = 0;
     if(G.q >= G.plan.length){ renderMissionComplete(); scrollToExercise(); return; }
     renderQuestion(); return;
   }
@@ -1721,6 +1755,7 @@ function renderQuestion(){
   header();
   if(mode==="listen") renderListen(item);
   else if(mode==="tiles") renderTiles(item);
+  else if(mode==="grammar") renderGrammar(cur);
   else renderSpeak(item);
   prefetchNextAudio(); /* đang ở câu này thì tải trước luôn file của câu kế tiếp */
   /* Câu mới đã nạp xong: tự cuộn lên đầu thẻ bài tập để bé thấy ngay, khỏi tự kéo lên */
@@ -1752,6 +1787,36 @@ function renderListen(item){
       var fb = document.getElementById("fb");
       fb.className = "feedback show " + (ok?"good":"bad");
       fb.innerHTML = (ok ? '<span class="score">🎉 Chính xác! +'+res.gained+' XP'+""+'</span><br>Nghĩa: '+item.vi : '<span class="score">Chưa đúng rồi!</span><br>Câu đúng là: <b>'+item.en+'</b><br>Nghĩa: '+item.vi) + '<div class="tip" style="margin-bottom:0"><b>💡 Mẹo phát âm:</b> '+item.focus+'</div>';
+      document.getElementById("nextSlot").innerHTML = nextBtnHTML(); bindNext(); updateStats();
+    });
+  });
+}
+
+/* ---------- MODE 4: grammar review (Bước 7 — 3 câu trắc nghiệm nhanh, không audio) ---------- */
+function renderGrammar(entry){
+  var gr = entry.grammar;
+  if(!gr || !gr.list || !gr.list.length){ advance(); return; } /* unit nào thiếu dữ liệu ngữ pháp thì bỏ qua bước, không kẹt */
+  var gq = gr.list[G.gIdx];
+  var letters = ["A","B","C"];
+  var h = '<p class="instruction">' + entry.stepLabel + ' — 🧠 Ôn ngữ pháp: ' + gr.title + ' • Câu hỏi ' + (G.gIdx+1) + '/' + gr.list.length + '</p>';
+  h += '<div class="gtarget" style="font-size:21px;font-weight:800;text-align:center;margin:10px 0 16px;line-height:1.5">' + gq.q + '</div>';
+  h += '<p style="text-align:center;color:var(--muted);margin:0 0 10px">Chọn từ đúng để điền vào chỗ trống:</p>';
+  h += '<div class="options">';
+  gq.opts.forEach(function(o,i){ h += '<button class="opt" data-gi="'+i+'"><span class="letter">'+letters[i]+'</span><span>'+o+'</span></button>'; });
+  h += '</div><div class="feedback" id="fb"></div><div id="nextSlot"></div>';
+  stage.innerHTML = h;
+  var btns = stage.querySelectorAll(".opt");
+  btns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(state.locked) return; state.locked = true;
+      var chosen = parseInt(btn.getAttribute("data-gi"),10);
+      var ok = chosen === gq.ans;
+      btns.forEach(function(x){ x.disabled = true; if(parseInt(x.getAttribute("data-gi"),10)===gq.ans) x.classList.add("correct"); });
+      if(!ok) btn.classList.add("wrong");
+      var res = scoreQuestion(ok?100:0);
+      var fb = document.getElementById("fb");
+      fb.className = "feedback show " + (ok?"good":"bad");
+      fb.innerHTML = (ok ? '<span class="score">🎉 Chính xác! +'+res.gained+' XP</span>' : '<span class="score">Chưa đúng rồi!</span><br>Đáp án đúng: <b>'+gq.opts[gq.ans]+'</b>') + '<div class="tip" style="margin-bottom:0"><b>💡 Giải thích:</b> '+gq.explain+'</div>';
       document.getElementById("nextSlot").innerHTML = nextBtnHTML(); bindNext(); updateStats();
     });
   });
@@ -2092,7 +2157,7 @@ function fillChkInfo(){
   var el = document.getElementById("chkInfo"); if(!el) return;
   var ses = "máy không cho biết";
   try{ if(navigator.audioSession) ses = navigator.audioSession.type; }catch(e){}
-  el.textContent = "📱 Máy đang dùng: " + navigator.userAgent + " • Chế độ âm thanh: " + ses + " • Bản game: A6";
+  el.textContent = "📱 Máy đang dùng: " + navigator.userAgent + " • Chế độ âm thanh: " + ses + " • Bản game: A7";
 }
 var _cs1 = document.getElementById("chkSnd1"), _cs6 = document.getElementById("chkSnd6");
 if(_cs1) _cs1.addEventListener("click", function(){ fillChkInfo(); playLibraryElement("assets/audio/g01.mp3"); });
