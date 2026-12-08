@@ -58,7 +58,8 @@ Cập nhật: 2026-12-08. Nguồn duy nhất: repo local + kiểm tra trực ti�
 - Trong chat với TINA, tránh một danh sách từ TINA đã dặn ngày 2026-12-08 (ghi trong MEMORY.md, không lặp lại ở đây).
 
 ## 10. Known bugs
-- Chưa ghi nhận lỗi sau kiểm tra 2026-12-08. Chế độ Nói phụ thuộc trình duyệt + micro (ghi chú trong README).
+- 2026-12-08 — tiếng nhỏ dần về các câu 4–6 trong chặng (user báo): đã xử lý 3 lớp. (1) Chuẩn hoá âm lượng cả 36 MP3 về cùng một mức (loudnorm −16 LUFS / đỉnh −1 dB; riêng 5 file câu ngắn thưa tiếng g06/g12/g16/g18/g47 nén crest factor bằng acompressor 2 tầng + limiter): mean_volume toàn bộ 36 file giờ nằm trong −17,6…−15,9 dB (trước đó g16 chỉ −24,6 dB). (2) Đường phát: ghim `navigator.audioSession.type = "playback"` (iOS 17+) + resume AudioContext ở mọi trạng thái khác `running` (kể cả `interrupted`) ngay khi micro đóng, compressor đổi vai thành limiter chặn đỉnh (ngưỡng −18 → −6 dB) để thang bù gain sau câu Nói không bị nén ngược, nút Bỏ qua ở bài Nói cũng tăng bù gain như khi chấm. (3) `sw.js` đổi cache sang `ef-core-v2`/`ef-audio-v2` để máy người học bỏ MP3 cũ đã cache-first. Cần user nghe thử lại thực tế trên máy của mình để xác nhận hết hẳn.
+- Chế độ Nói phụ thuộc trình duyệt + micro (ghi chú trong README).
 
 ## 11. Current milestone
 - Milestone "đủ 36/36 âm thanh + chạy thật trên Pages": HOÀN THÀNH 2026-12-08.

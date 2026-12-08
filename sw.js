@@ -2,7 +2,7 @@
    - Precache: trang chính + manifest + icon.
    - Audio assets/audio/*.mp3: cache-first, nghe 1 lần là lần sau offline vẫn nghe được.
    - Trang HTML: network-first (luôn ưu tiên bản mới nhất), mất mạng thì dùng bản đã cache. */
-var CORE = "ef-core-v1", AUDIO = "ef-audio-v1";
+var CORE = "ef-core-v2", AUDIO = "ef-audio-v2"; /* v2: thay toàn bộ MP3 đã chuẩn hoá âm lượng — đổi tên cache để máy người học bỏ bản tiếng cũ đã lưu */
 var CORE_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", function(e){

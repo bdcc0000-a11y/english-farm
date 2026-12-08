@@ -1190,9 +1190,12 @@ function applyPlayBoost(){
     catch(e){ try{ _bufGain.gain.value = playBoost; }catch(e2){} }
   }
 }
+function forcePlaybackSession(){ /* iOS 17+: ghim phiên âm thanh ở chế độ PHÁT — không ghim thì sau khi micro mở, máy tự chuyển sang chế độ thoại và bóp tiếng các câu sau nhỏ dần */
+  try{ if(navigator.audioSession) navigator.audioSession.type = "playback"; }catch(e){}
+}
 function ensureBufCtx(){
   if(_bufCtx){
-    if(_bufCtx.state === "suspended"){ var rp = _bufCtx.resume(); if(rp && rp.catch) rp.catch(function(){}); }
+    if(_bufCtx.state !== "running"){ var rp = _bufCtx.resume(); if(rp && rp.catch) rp.catch(function(){}); }
     applyPlayBoost();
     return true;
   }
@@ -1203,14 +1206,14 @@ function ensureBufCtx(){
     _bufCtx = new AC();
     _bufGain = _bufCtx.createGain(); _bufGain.gain.value = playBoost;
     _bufComp = _bufCtx.createDynamicsCompressor();
-    _bufComp.threshold.value = -18; _bufComp.knee.value = 20; _bufComp.ratio.value = 12;
+    _bufComp.threshold.value = -6; _bufComp.knee.value = 20; _bufComp.ratio.value = 12; /* chỉ chặn đỉnh gần vỡ tiếng — ngưỡng cũ -18 nén cả tiếng thường, khiến bù gain cao cũng không to lên được */
     _bufComp.attack.value = 0.003; _bufComp.release.value = 0.25;
     _bufGain.connect(_bufComp); _bufComp.connect(_bufCtx.destination);
-    if(_bufCtx.state === "suspended"){ var rp2 = _bufCtx.resume(); if(rp2 && rp2.catch) rp2.catch(function(){}); }
+    if(_bufCtx.state !== "running"){ var rp2 = _bufCtx.resume(); if(rp2 && rp2.catch) rp2.catch(function(){}); }
     return true;
   }catch(e){ _bufFailed = true; _bufCtx = null; _bufGain = null; _bufComp = null; return false; }
 }
-function ensurePlayRoute(){ ensureBufCtx(); }
+function ensurePlayRoute(){ forcePlaybackSession(); ensureBufCtx(); }
 /* ---------- GIẢI MÃ KỂ CẢ TRƯỚC CÚ CHẠM ĐẦU (OfflineAudioContext) ----------
    AudioContext chính bị iOS khóa cho tới thao tác chạm đầu tiên, nên trước đó
    nó có thể ở trạng thái suspended. decodeAudioData trên context chính lúc
@@ -1797,7 +1800,7 @@ function renderSpeak(item){
   h += '<div class="feedback" id="fb"></div><div id="nextSlot"></div>';
   stage.innerHTML = h; bindPlayer(item);
   var skip = document.getElementById("skipBtn");
-  if(skip) skip.addEventListener("click", function(){ if(state.locked) return; state.locked=true; scoreQuestion(0); advance(); });
+  if(skip) skip.addEventListener("click", function(){ if(state.locked) return; state.locked=true; scoreQuestion(0); bumpPlayBoostAfterSpeak(); advance(); });
   if(!sup){
     var selfScore = function(pct){
       if(state.locked) return; state.locked = true;
@@ -1826,7 +1829,7 @@ function renderSpeak(item){
     try{
       rec = new Rec(); rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 1;
       rec.onstart = function(){ listening = true; micBtn.classList.add("rec"); micBtn.textContent = "🔴 Đang nghe… bấm để dừng"; status.textContent = "Đang nghe — nói câu tiếng Anh ở trên ngay bây giờ…"; };
-      rec.onend = function(){ listening = false; micBtn.classList.remove("rec"); micBtn.textContent = "🎙️ Nói lại lần nữa"; };
+      rec.onend = function(){ listening = false; micBtn.classList.remove("rec"); micBtn.textContent = "🎙️ Nói lại lần nữa"; ensurePlayRoute(); }; /* micro vừa đóng: ghim lại chế độ phát + mở lại context ngay, để câu kế tiếp không bị nhỏ tiếng */
       rec.onerror = function(e){ listening=false; micBtn.classList.remove("rec"); micBtn.textContent="🎙️ Bấm để nói"; status.textContent = (e.error==="not-allowed") ? "Micro bị chặn — hãy bấm biểu tượng micro/ổ khóa trên thanh địa chỉ và cho phép micro, rồi thử lại." : "Chưa nghe rõ (lỗi: "+e.error+"). Hãy thử lại, nói to và rõ hơn."; };
       rec.onresult = function(ev){
         var said = ev.results[0][0].transcript || "";
