@@ -69,6 +69,8 @@ Cập nhật: 2026-12-08. Nguồn duy nhất: repo local + kiểm tra trực ti�
 - Milestone "3 nâng cấp: đồng bộ giọng + Sổ câu sai + tiến trình/offline": HOÀN THÀNH 2026-12-08 (commits `d280227`, `ad45998` và commit bước 3).
 - Milestone "gỡ toàn bộ hệ thống chiến đấu": HOÀN THÀNH 2026-12-08 — gỡ arena/HP/Nộ/Túi đồ/quái/hiệu ứng đánh + màn thua theo HP; sao đổi sang độ chính xác (≥85/≥60); quest q_kills→q_hard, q_combo→q_streak (theo bestStreak); huy hiệu slay→steps100, combo3→streak5, bossslayer→hardline, boss→tetfinal, perfect đổi tiêu chí avg 100% (giữ nguyên 8 huy hiệu, 4 nhiệm vụ). Kiểm chứng: node --check OK, test headless jsdom chạy trọn 1 chặng (27 assert PASS, gồm nạp save cũ có field combat, sổ câu sai vào/ra đúng), grep text hiển thị sạch các chuỗi chiến đấu.
 
+- 2026-12-08: màn “Chặng hoàn thành” có thêm nút 🌻 Ra nông trại (theo yêu cầu user, tạo hứng thú sau mỗi bài): nút hiện số hạt giống đang có, bấm vào mở thẳng tab Nông trại + cuộn xuống + renderFarm. Commit `2038ec1`, test jsdom 27/27.
+
 ## 12. Next tasks
 - [ ] Học kỳ 2: Unit 7–12 (Television, Sports and Games, Cities of the World, Our Houses in the Future, Our Greener World, Robots) — thêm 36 câu + audio cùng cặp giọng Aria/Helio, mở khóa dần các chặng 7–12 (dữ liệu Unit 7–12 đã có sẵn trong mảng `UNITS`, đang đánh dấu "sắp có").
 - [ ] Nghe thử thực tế trên điện thoại: kiểm tra Sổ câu sai, xuất/nhập tiến trình và chế độ offline sau khi Pages cập nhật.
