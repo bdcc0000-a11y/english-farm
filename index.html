@@ -1155,7 +1155,9 @@ function claimQuest(id){
    - Nút 🔁 Nghe lại: luôn phát lại từ đầu, bấm bao nhiêu lần cũng được.
    - Trạng thái nút luôn đồng bộ theo trạng thái phát thật (buffer source đang
      chạy hoặc thẻ <audio> dự phòng đang chạy) — không hiện ⏸ giả. */
-var loadedSrc = null;   /* file đang nạp trong player (đường dự phòng) */
+var loadedSrc = null;   /* file đang nạp trong player */
+var _elOnCdn = false;   /* player đang trỏ bản CDN của loadedSrc (lỗi thì tự lùi về bản tại chỗ) */
+var _elWantPlay = false; /* ý định phát hiện tại của player — để bộ xử lý lỗi biết có cần phát tiếp sau khi đổi nguồn */
 var listenCount = 0;    /* số lần đã nghe của câu hiện tại */
 
 /* ---------- WEBAUDIO BUFFER PLAYBACK + BÙ ÂM LƯỢNG SAU KHI DÙNG MICRO ----------
@@ -1297,8 +1299,9 @@ function loadBuffer(url){
    với việc tải trang và câu đang chơi. File đã có trong cache / đang tải /
    đã lỗi thì bỏ qua, không xếp trùng. */
 var _preQueue = [], _preBusy = false;
+var _warmed = {};   /* file đã tải sẵn vào bộ đệm (đường thẻ <audio> chỉ cần file nằm sẵn trong cache của máy là phát ngay) */
 function queuePrefetch(url){
-  if(!url || _bufCache[url] || _bufPending[url] || _bufBad[url] || _bufFailed) return;
+  if(!url || _warmed[url] || _bufBad[url]) return;
   for(var i=0;i<_preQueue.length;i++) if(_preQueue[i] === url) return;
   _preQueue.push(url);
   pumpPrefetch();
@@ -1308,7 +1311,8 @@ function pumpPrefetch(){
   var url = _preQueue.shift();
   if(!url) return;
   _preBusy = true;
-  loadBuffer(url).catch(function(){}).then(function(){
+  fetchAudioAB(url).catch(function(){}).then(function(){ /* chỉ cần TẢI SẴN vào bộ đệm của máy (service worker giữ lại) — thẻ <audio> mở file đã có sẵn là phát ngay, không giải mã trước nữa */
+    _warmed[url] = true;
     _preBusy = false;
     pumpPrefetch();
   });
@@ -1388,49 +1392,48 @@ function syncPlayUI(){
 player.addEventListener("play", syncPlayUI);
 player.addEventListener("pause", syncPlayUI);
 player.addEventListener("ended", syncPlayUI);
-function startAudioElement(item){ /* ĐƯỜNG DỰ PHÒNG qua thẻ <audio> — chỉ dùng khi buffer lỗi */
-  if(loadedSrc !== item.audio){ player.src = item.audio; loadedSrc = item.audio; }
+function startAudioElement(item){ /* ĐƯỜNG PHÁT CHÍNH qua thẻ <audio> (đổi 2026-12-08 — xem startAudio): nguồn CDN trước, lỗi thì bộ xử lý "error" của player tự lùi về file tại chỗ */
+  ensurePlayRoute();
+  stopBufferPlayback();
+  if(loadedSrc !== item.audio){ player.src = AUDIO_CDN + item.audio; loadedSrc = item.audio; _elOnCdn = true; }
   else { try{ player.currentTime = 0; }catch(e){} }
   try{ player.volume = 1; }catch(e){}
-  player.playbackRate = state.speed; currentAudio = player;
+  player.playbackRate = state.speed; currentAudio = player; _elWantPlay = true;
   var p = player.play();
   if(p && p.catch) p.catch(function(){ syncPlayUI(); }); /* bị chặn tự phát: nút tự về ▶ để bé bấm nghe */
   syncPlayUI();
 }
-function playLibraryElement(src){ /* ĐƯỜNG DỰ PHÒNG cho nút nghe trong Thư viện */
-  if(loadedSrc !== src){ player.src = src; loadedSrc = src; }
+function playLibraryElement(src){ /* nút nghe trong Thư viện — cùng đường thẻ <audio> như bài học */
+  ensurePlayRoute();
+  stopBufferPlayback();
+  if(loadedSrc !== src){ player.src = AUDIO_CDN + src; loadedSrc = src; _elOnCdn = true; }
   else { try{ player.currentTime = 0; }catch(e){} } /* đã nghe xong: bấm lại = nghe lại từ đầu */
   try{ player.volume = 1; }catch(e){}
-  player.playbackRate = 1; currentAudio = player;
+  player.playbackRate = 1; currentAudio = player; _elWantPlay = true;
   var p = player.play(); if(p && p.catch) p.catch(function(){ syncPlayUI(); });
   syncPlayUI();
 }
-function startAudio(item){ /* luôn phát lại từ đầu — đường CHÍNH là WebAudio buffer */
-  ensurePlayRoute();
-  stopBufferPlayback();
-  try{ player.pause(); }catch(e){}
-  var my = ++_bufToken;
+player.addEventListener("error", function(){ /* nguồn CDN lỗi (mất mạng/CDN hỏng): tự lùi về file tại chỗ trên Pages và phát tiếp nếu bé đang chờ nghe */
+  if(_elOnCdn && loadedSrc){
+    _elOnCdn = false;
+    player.src = loadedSrc;
+    try{ player.volume = 1; }catch(e){}
+    player.playbackRate = state.speed;
+    if(_elWantPlay){ var p = player.play(); if(p && p.catch) p.catch(function(){ syncPlayUI(); }); }
+  }
+}, true);
+function startAudio(item){ /* luôn phát lại từ đầu.
+   ĐƯỜNG PHÁT CHÍNH NAY LÀ THẺ <audio> (đổi 2026-12-08): các bản sửa trước (chuẩn hoá file, ghim phiên, dựng lại AudioContext) đều không hết lỗi "câu sau nhỏ xíu" trên máy của user — điểm chung là tất cả đều phát qua WebAudio, kênh bị hệ điều hành bóp nhỏ sau khi micro mở mà trang web không can thiệp được hết. Thẻ <audio> đi KÊNH MEDIA của máy — kênh các app nghe nhạc/video dùng, không bị bóp theo micro — nên chuyển hẳn tiếng mẫu sang kênh này. File đã chuẩn hoá cùng mức + đỉnh −1,4 dB nên phát thẳng âm lượng 1.0 là đủ to, không cần tầng khuếch đại của WebAudio nữa. WebAudio chỉ còn vai trò tải sẵn làm ấm bộ đệm. */
+  _bufToken++;
   _playWaitUrl = null;
-  listenCount++; syncPlayUI();
-  if(_bufFailed || _bufBad[item.audio]){ startAudioElement(item); return; }
-  if(_bufCache[item.audio]){ playBufferNow(item.audio, _bufCache[item.audio], state.speed); return; } /* đã tải trước xong: phát NGAY, không chờ fetch/giải mã nữa */
-  _playWaitUrl = item.audio; syncPlayUI(); /* chưa kịp sẵn: nút hiện ⏳ để bé biết máy đang tải, phát ngay khi sẵn */
-  loadBuffer(item.audio).then(function(buf){
-    if(my !== _bufToken) return; /* đã chuyển câu hoặc đã bấm dừng trong lúc tải */
-    if(_playWaitUrl === item.audio) _playWaitUrl = null;
-    playBufferNow(item.audio, buf, state.speed);
-  }).catch(function(){
-    if(my !== _bufToken) return;
-    if(_playWaitUrl === item.audio) _playWaitUrl = null;
-    _bufBad[item.audio] = true; /* file này lỗi giải mã/tải: từ nay đi đường dự phòng */
-    startAudioElement(item);
-  });
+  listenCount++;
+  startAudioElement(item);
 }
 function toggleAudio(item){ /* nút ▶/⏸ chính */
   if(_bufSrc && _bufUrl === item.audio){ _bufToken++; _playWaitUrl = null; stopBufferPlayback(); syncPlayUI(); return; } /* đang phát buffer: bấm nữa = dừng */
   if(_playWaitUrl === item.audio){ _bufToken++; _playWaitUrl = null; syncPlayUI(); return; } /* đang hiện ⏳ chờ tải: bấm nữa = hủy chờ */
   if(loadedSrc === item.audio && !player.paused && !player.ended){ player.pause(); return; } /* đang phát dự phòng: bấm nữa = dừng */
-  if(loadedSrc === item.audio && _bufBad[item.audio] && player.paused && !player.ended && player.currentTime > 0){
+  if(loadedSrc === item.audio && player.paused && !player.ended && player.currentTime > 0){
     ensurePlayRoute(); try{ player.volume = 1; }catch(e){}
     player.playbackRate = state.speed;
     var p = player.play(); if(p && p.catch) p.catch(function(){ syncPlayUI(); });
@@ -1966,19 +1969,9 @@ function renderLib(){
       ensurePlayRoute();
       stopBufferPlayback();
       try{ player.pause(); }catch(e){}
-      var my = ++_bufToken;
+      _bufToken++;
       _playWaitUrl = null;
-      if(_bufFailed || _bufBad[src]){ playLibraryElement(src); return; }
-      if(_bufCache[src]){ playBufferNow(src, _bufCache[src], 1); return; } /* đã giải mã sẵn: phát ngay */
-      b.textContent = "⏳ Đang tải tiếng…"; /* chưa sẵn: báo đang tải ngay trên nút, không im lặng */
-      loadBuffer(src).then(function(buf){
-        if(my !== _bufToken) return;
-        playBufferNow(src, buf, 1);
-      }).catch(function(){
-        if(my !== _bufToken) return;
-        _bufBad[src] = true;
-        playLibraryElement(src);
-      });
+      playLibraryElement(src);
     });
   });
 }
