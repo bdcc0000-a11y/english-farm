@@ -6,8 +6,9 @@ Tài liệu nghiên cứu phục vụ học Tiếng Anh lớp 6.
 
 - Game học tập một file HTML duy nhất: `index.html`
 - Chủ đề: Global Success, Học kỳ 1, Unit 1–6
-- 36 câu mẫu (mỗi Unit 6 câu, câu cuối là Boss)
+- 36 câu mẫu (mỗi Unit 6 câu, câu cuối là ⭐ Câu nói khó — câu dài và khó nhất Unit)
 - Chế độ: Nghe & Chọn, Nghe & Xếp từ, Nói & Chấm điểm
+- Thuần học tập: không có yếu tố chiến đấu — đi hết 6 bước là hoàn thành chặng, sao tính theo độ chính xác trung bình của chặng (≥85% = 3 ⭐, ≥60% = 2 ⭐, còn lại 1 ⭐)
 - Phần phụ: bản đồ 6 chặng, nhiệm vụ, huy hiệu, thư viện 36 câu, nông trại thư giãn, 📕 Sổ câu sai
 - Tiến trình lưu tự động trên trình duyệt của người học (local)
 
@@ -19,9 +20,15 @@ Chế độ Nói cần Chrome/Edge và micro.
 
 ## Ghi chú kỹ thuật
 
-- File hiện tại: khoảng 2.445 dòng, khoảng 1 MB, không cần build, không cần cài thêm thư viện.
+- File hiện tại: khoảng 2.080 dòng, khoảng 1 MB, không cần build, không cần cài thêm thư viện.
 - Âm thanh: đủ 36/36 file tại `assets/audio/`, **cả 36 file dùng chung một cặp giọng** — nữ Aria, nam Helio (giọng Mỹ, TTS, tốc độ 85 cho học sinh lớp 6 nghe chậm rõ), tạo lại toàn bộ ngày 2026-12-08. (Trước đó g01–g18 tách từ bản English Quest, 18 file còn lại tạo bổ sung bằng cùng cặp giọng này.)
 - Phiên bản trong file: English Farm v5 (08/12/2026), kèm các lớp giao diện tới v17 cho điện thoại.
+
+## Thay đổi (2026-12-08): gỡ toàn bộ hệ thống chiến đấu
+
+- Đã gỡ: arena đối đầu, thanh HP hai bên, tim/HP và Combo ở đầu thẻ bài, Nộ + nút Super, Túi đồ (Bình máu / Khiên phép), quái và hiệu ứng đánh nhau, màn thua khi hết HP.
+- Câu cuối mỗi chặng đổi khung thành ⭐ Câu nói khó (giữ nguyên câu và độ khó). Nhiệm vụ và huy hiệu từng đo tiêu chí chiến đấu đã đổi sang tiêu chí học tập tương đương (hoàn thành câu nói khó, chuỗi đúng liên tiếp, độ chính xác 100%…), giữ nguyên số lượng và thưởng xu/XP.
+- Tiến trình cũ vẫn nạp bình thường — các field chiến đấu còn sót trong save cũ được bỏ qua, không cần chơi lại từ đầu.
 
 ## Tính năng bổ sung (2026-12-08)
 

@@ -74,7 +74,6 @@ h1,h2,h3{font-family:"Baloo 2","Plus Jakarta Sans",sans-serif;line-height:1.15;m
 .stop.current .node{border-color:#F59E0B;animation:ringpulse 1.6s infinite}
 @keyframes ringpulse{0%{box-shadow:0 0 0 0 rgba(245,158,11,.45)}70%{box-shadow:0 0 0 14px rgba(245,158,11,0)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}
 .stop.locked .node{filter:grayscale(1);opacity:.65}
-.stop.boss .node{border-color:var(--heart);background:var(--red-bg)}
 .scard{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 12px;min-width:0;text-align:center}
 .stop.locked .scard{opacity:.72}
 .scard .place{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-dark)}
@@ -122,53 +121,8 @@ h1,h2,h3{font-family:"Baloo 2","Plus Jakarta Sans",sans-serif;line-height:1.15;m
 .mbubble b{font-family:"Baloo 2",sans-serif;color:var(--gold)}
 @media(prefers-color-scheme:dark){.mbubble b{color:#FBBF24}}
 
-/* MISSION HUD */
-.mhud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface2);border-radius:12px;padding:8px 14px;margin-bottom:14px}
-.hearts{font-size:19px;letter-spacing:3px}
-.hearts .lost{filter:grayscale(1);opacity:.35}
-.combo{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:16px;color:var(--muted)}
-.combo.hot{color:var(--red);animation:pop .3s}
 @keyframes pop{50%{transform:scale(1.18)}}
-.mhud .mtag{font-size:13px;font-weight:700;color:var(--muted)}
 
-/* ===== BATTLE ARENA ===== */
-.battle{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(180deg,#BFE7FF 0%,#EAF8FF 58%,#8ED081 58%,#74B963 100%);color:#1D2B16;border:2px solid var(--line);border-radius:16px;padding:14px 16px 12px;margin-bottom:10px;overflow:hidden;min-height:196px}
-.battle.bossfight{border-color:var(--heart);background:linear-gradient(180deg,#FFC9A3 0%,#FFEFE0 58%,#C96F4A 58%,#A8542F 100%)}
-.battle::after{content:"✨ ⭐ ✨";position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:13px;letter-spacing:10px;opacity:.75;pointer-events:none}
-.battle.hurt{animation:hurtShake .45s}
-@keyframes hurtShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-.b-side{flex:1;text-align:center;min-width:0}
-.b-fig{font-size:78px;line-height:1.15;display:inline-block;animation:idleBob 2.4s ease-in-out infinite}
-.b-fig.bossfig{font-size:106px}
-.b-fig.lunge{animation:lungeR .45s ease}
-.b-fig.lungeL{animation:lungeL .45s ease}
-@keyframes lungeR{30%{transform:translateX(26px) scale(1.14) rotate(4deg)}60%{transform:translateX(18px) scale(1.05)}}
-@keyframes lungeL{30%{transform:translateX(-26px) scale(1.14) rotate(-4deg)}60%{transform:translateX(-18px) scale(1.05)}}
-.b-fig.hit{animation:hitShake .45s}
-@keyframes hitShake{0%,100%{transform:translateX(0);filter:none}25%{transform:translateX(-6px);filter:brightness(1.7) sepia(1) hue-rotate(-45deg) saturate(3.2)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
-.b-fig.die{animation:dieFall .85s forwards}
-@keyframes dieFall{to{transform:rotate(78deg) translateY(18px);opacity:.25;filter:grayscale(1)}}
-.b-name{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:14.5px;margin-top:2px}
-.b-hp{height:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:99px;overflow:hidden;margin:6px auto 3px;max-width:200px}
-.b-hp i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .5s}
-.b-hp.foe i{background:var(--heart)}
-.b-hptext{font-size:12px;font-weight:800;color:var(--muted)}
-.b-vs{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:27px;color:var(--amber);flex:0 0 auto;padding-top:20px;animation:pop 1.1s ease-in-out infinite;text-shadow:0 2px 0 rgba(255,255,255,.7)}
-.b-fx{position:absolute;inset:0;pointer-events:none}
-.dmgnum{position:absolute;top:14px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:21px;color:var(--heart);animation:dmgFloat 1.2s ease-out forwards;text-shadow:0 2px 0 var(--surface);white-space:nowrap}
-.dmgnum.enemy{right:10%}
-.dmgnum.hero{left:10%}
-.dmgnum.crit{font-size:27px;color:var(--amber)}
-.dmgnum.heal{color:var(--green)}
-.dmgnum.block{color:var(--teal-dark)}
-@media(prefers-color-scheme:dark){.dmgnum.block{color:#2DD4BF}}
-@keyframes dmgFloat{0%{opacity:0;transform:translateY(8px) scale(.8)}18%{opacity:1;transform:translateY(0) scale(1.12)}100%{opacity:0;transform:translateY(-42px)}}
-.b-log{background:var(--amber-bg);border-radius:10px;padding:9px 13px;font-size:14px;margin-bottom:10px}
-.b-skills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.b-skill-t{font-weight:800;font-size:13.5px;color:var(--muted)}
-.b-skill{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;min-height:40px}
-.b-skill:not(:disabled):hover{border-color:var(--amber)}
-.b-skill:disabled{opacity:.45;cursor:not-allowed}
 
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .qmeta{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-dark)}
@@ -223,7 +177,6 @@ textarea:focus,input:focus{outline:none;border-color:var(--teal)}
 .btn-primary:hover{background:var(--teal-dark)}
 .btn-ghost{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);box-shadow:0 4px 0 var(--line)}
 .btn-amber{background:#F59E0B;color:#1A1200}
-.btn-boss{background:var(--heart);color:#fff}
 .btn-mic{background:#C2410C;color:#fff;min-width:170px}
 .btn-mic.rec{background:#7C2D12;animation:pulse 1s infinite}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
@@ -304,38 +257,7 @@ textarea:focus,input:focus{outline:none;border-color:var(--teal)}
 .unit .gr{margin-top:8px;font-size:13px;font-weight:700}
 .unit.soon{opacity:.6}
 
-/* ===== GAME FEEL: SCENE, FX, RAGE, LOOT, QUESTS ===== */
-.battle.th-u1{background:linear-gradient(180deg,#AEE3FF 0%,#EAF8FF 58%,#7FC96B 58%,#63AC52 100%)}
-.battle.th-u2{background:linear-gradient(180deg,#FFE0B0 0%,#FFF3DC 58%,#D9A066 58%,#C08247 100%)}
-.battle.th-u3{background:linear-gradient(180deg,#FFC9E6 0%,#FFF0F8 58%,#9AD67E 58%,#7FBF63 100%)}
-.battle.th-u4{background:linear-gradient(180deg,#C4ECFF 0%,#EFFAFF 58%,#A9BFA3 58%,#8CA887 100%)}
-.battle.th-u5{background:linear-gradient(180deg,#9FEBFF 0%,#EFFFFF 58%,#F2D492 58%,#E0B95F 100%)}
-.battle.th-u6{background:linear-gradient(180deg,#FFD9A0 0%,#FFF1D6 58%,#DE5B4B 58%,#C24334 100%)}
-.battle .b-name{color:#1D2B16;background:rgba(255,255,255,.85);display:inline-block;padding:2px 10px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
-.battle .b-hptext{color:#1D2B16;background:rgba(255,255,255,.85);display:inline-block;padding:1px 9px;border-radius:999px;font-weight:800}
-.battle .b-hp{background:rgba(255,255,255,.85)}
-.b-shadow{width:62px;height:13px;margin:1px auto 0;border-radius:50%;background:rgba(23,48,28,.28)}
-.b-shadow.big{width:96px;height:16px}
-@keyframes idleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.b-fig.enter{animation:enterR .55s cubic-bezier(.2,1.35,.4,1)}
-@keyframes enterR{from{transform:translateX(80px) scale(.5);opacity:0}}
-.proj{position:absolute;top:36px;font-size:30px;z-index:4;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
-.proj.big{font-size:54px;top:20px}
-.burst{position:absolute;top:14px;font-size:46px;z-index:4;pointer-events:none;animation:burstPop .5s ease-out forwards}
-@keyframes burstPop{0%{transform:scale(.3) rotate(-14deg);opacity:0}30%{opacity:1}100%{transform:scale(1.55) rotate(10deg);opacity:0}}
-.flash{position:absolute;inset:0;background:#FFF3B0;opacity:0;pointer-events:none;z-index:3}
-.flash.go{animation:flashGo .38s ease-out}
-@keyframes flashGo{0%{opacity:.8}100%{opacity:0}}
-.dmgnum.loot{left:31%;right:auto;color:#92600A;font-size:19px}
-.rage-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.rage-lab{font-weight:800;font-size:13.5px;color:var(--muted);white-space:nowrap}
-.rage{flex:1;min-width:110px;height:16px;background:var(--surface2);border:2px solid var(--line);border-radius:99px;overflow:hidden}
-.rage i{display:block;height:100%;background:linear-gradient(90deg,#F59E0B,#DC2626);border-radius:99px;transition:width .45s}
-.rage.full{border-color:#F59E0B;box-shadow:0 0 0 3px rgba(245,158,11,.4)}
-.super-btn{border:none;border-radius:999px;padding:10px 18px;font-weight:800;font-family:"Baloo 2",sans-serif;font-size:15px;background:#F59E0B;color:#431407;box-shadow:0 4px 0 #B45309;min-height:44px}
-.super-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #B45309}
-.super-btn:disabled{opacity:.38;filter:grayscale(.7);box-shadow:none;cursor:not-allowed}
-.super-btn:not(:disabled){animation:pulse .9s infinite}
+/* ===== QUESTS ===== */
 .stop.current .node::after{content:"🧑‍🎓";position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:15px;line-height:1;background:rgba(255,255,255,.92);border-radius:50%;padding:2px;box-shadow:0 1px 4px rgba(0,0,0,.25);animation:bobY 1s ease-in-out infinite}
 @keyframes bobY{0%,100%{margin-top:0}50%{margin-top:-6px}}
 .quests{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px}
@@ -351,7 +273,6 @@ textarea:focus,input:focus{outline:none;border-color:var(--teal)}
 
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
 @media(max-width:560px){ .modes{grid-template-columns:1fr 1fr 1fr;gap:8px} .mode-btn{padding:10px 8px}.mode-btn b{font-size:13px}.mode-btn span{display:none}.card{padding:16px}
-.b-vs{font-size:17px;padding-top:14px}.dmgnum{font-size:18px}.dmgnum.crit{font-size:23px}
 .hud-in{gap:9px}.hud-pill{font-size:13px;padding:6px 10px}
 .player{flex-wrap:wrap;gap:10px;padding:14px}
 .playbtn{width:56px;height:56px;flex-basis:56px;font-size:22px}
@@ -394,27 +315,12 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
 
 @media(max-width:560px){
   .journey{grid-template-columns:repeat(2,1fr)}
-  .b-fig{font-size:60px}.b-fig.bossfig{font-size:82px}
-  .battle{min-height:164px}
   .xtab{padding:9px 12px;font-size:13px}
 }
 
-/* ===== v11: COMPACT STATUS BAR (during questions) + POST-ANSWER FIGHT OVERLAY ===== */
-.mini-status{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:10px}
-.ms-side{flex:1;display:flex;align-items:center;gap:9px;min-width:0}
-.ms-side.foe{flex-direction:row-reverse;text-align:right}
-.ms-fig{font-size:32px;line-height:1;flex:0 0 auto}
-.ms-info{flex:1;min-width:0}
-.ms-name{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ms-hpbar{height:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:3px}
-.ms-hpbar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .6s}
-.ms-hpbar.foe i{background:var(--heart)}
-.ms-hptext{font-size:11px;font-weight:800;color:var(--muted);margin-top:1px}
-.ms-vs{font-size:15px;flex:0 0 auto}
-@media(max-width:560px){.ms-name{font-size:11.5px}}
 
 /* ===== NHẬN XÉT SAU BÀI = POPUP NỔI NGAY SAU KHI TRẢ LỜI, BẮT BUỘC ĐỌC 3 GIÂY =====
-   Luồng hiện tại (đã bỏ hẳn hoạt cảnh đánh nhau sau mỗi câu):
+   Luồng hiện tại (nhận xét hiện thẳng dạng popup sau mỗi câu):
    trả lời xong → NHẬN XÉT hiện dạng POPUP NỔI ngay, không còn nằm dưới câu hỏi.
    Trong 3 giây đầu popup KHÔNG có dấu ✕ và KHÔNG có nút qua bài — chỉ có dòng
    đếm ngược "Đọc kỹ nhận xét…" + thanh chạy — để bé buộc phải đọc. Đủ 3 giây
@@ -432,24 +338,16 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
 .fbp-count{font-weight:800;font-size:14.5px;flex:1;min-width:180px}
 .fbp-foot .btn{margin-left:auto}
 
-/* ===== v16 PHONE-ONLY: hide the whole status block at the top of the exercise card =====
-   On phones the Cô Echo bubble, the hearts/HP/Combo row + stage name (#mhud) and the
-   arena status (mini head-to-head bar, Rage bar, item bag) are removed from view so a
-   question starts straight at the listening bar. Elements stay in the DOM — CSS-only
-   hiding with !important (JS sets inline display on #mhud/#arena) — so HP/Rage/bag
-   updates keep working, and the Super-move button lives in the fight overlay, untouched.
-   Desktop (wider than 640px) is unchanged. */
+/* ===== v16 PHONE-ONLY: hide the Cô Echo bubble at the top of the exercise card =====
+   On phones the mascot bubble is removed from view so a question starts straight
+   at the listening bar. Desktop (wider than 640px) is unchanged. */
 @media(max-width:640px){
-  #gameCard .mascot,
-  #gameCard #mhud,
-  #gameCard #arena{display:none!important}
+  #gameCard .mascot{display:none!important}
 }
 /* v17: same hiding when JS flags a touch phone (html.eq-phone) — catches phones whose
    browser reports a wide viewport (desktop-site mode, in-app browsers, foldables),
    where the width query above never matches even though it IS a phone. */
-html.eq-phone #gameCard .mascot,
-html.eq-phone #gameCard #mhud,
-html.eq-phone #gameCard #arena{display:none!important}
+html.eq-phone #gameCard .mascot{display:none!important}
 /* Trên phone, HUD dính phía trên cao 2 hàng (~170px) nên scroll-margin-top:78px
    của .instruction khiến dòng "Bước …/5" bị HUD che mất khi cuộn tới bài mới.
    Đẩy margin lên 205px ở phone để dòng tiêu đề bước nằm trọn dưới HUD. */
@@ -494,7 +392,7 @@ html.eq-phone #stage .instruction{scroll-margin-top:205px}
   <div class="wrap">
     <span class="badge">📚 LỚP 6 • GLOBAL SUCCESS • HỌC KỲ 1</span>
     <h1>English Farm — <em>Nông Trại Tiếng Anh</em> 🌻</h1>
-    <p>Nghe câu ngắn → trả lời đúng để ghi điểm → qua chặng, săn 3 ⭐. Câu cuối mỗi chặng là 👑 Boss Câu nói khó — câu dài và khó nhất chặng, nói chuẩn là thắng lớn! Nghe lại thoải mái, sai cũng không sao!</p>
+    <p>Nghe câu ngắn → trả lời đúng để ghi điểm → qua chặng, săn 3 ⭐. Câu cuối mỗi chặng là ⭐ Câu nói khó — câu dài và khó nhất chặng, nói chuẩn là được nhiều điểm nhất! Nghe lại thoải mái, sai cũng không sao!</p>
   </div>
 </header>
 
@@ -506,12 +404,6 @@ html.eq-phone #stage .instruction{scroll-margin-top:205px}
       <div class="mavatar">🦉</div>
       <div class="mbubble" id="mBubble"><b>Cô Echo:</b> Chào em! Mình cùng học Tiếng Anh lớp 6 nhé. Chọn Chặng 1 — Unit 1: Trường mới của em — để bắt đầu. Nghe kỹ, nói to, sai cũng không sao đâu!</div>
     </div>
-    <div class="mhud" id="mhud" style="display:none">
-      <span class="hearts" id="hearts"></span>
-      <span class="combo" id="combo"></span>
-      <span class="mtag" id="mhudTag"></span>
-    </div>
-    <div id="arena" style="display:none"></div>
     <div class="qhead">
       <span class="qmeta" id="qMeta">🗺️ SẴN SÀNG KHỞI HÀNH</span>
       <span class="qcount" id="qCount"></span>
@@ -543,7 +435,7 @@ html.eq-phone #stage .instruction{scroll-margin-top:205px}
   <!-- DAILY QUESTS -->
   <section class="section xpanel" data-group="quests">
     <h2>🎯 Nhiệm vụ săn thưởng</h2>
-    <p class="lead">Làm xong nhiệm vụ là bấm <b>Nhận thưởng</b> lấy xu vàng mua vật phẩm đánh Boss. Tiến độ được lưu tự động trên máy này — tắt trang mở lại vẫn còn nguyên.</p>
+    <p class="lead">Làm xong nhiệm vụ là bấm <b>Nhận thưởng</b> lấy xu vàng để dành trồng cây, xây nhà ở Nông trại. Tiến độ được lưu tự động trên máy này — tắt trang mở lại vẫn còn nguyên.</p>
     <div class="quests" id="quests"></div>
   </section>
 
@@ -562,7 +454,7 @@ html.eq-phone #stage .instruction{scroll-margin-top:205px}
   <!-- FREE PRACTICE -->
   <section class="section xpanel" data-group="practice">
     <h2>🏋️ Sân tập tự do</h2>
-    <p class="lead">Ngoài các chặng theo Unit, em vào sân tập để luyện riêng từng kỹ năng. Ở sân tập có khiên bảo vệ nên không mất HP — sai thoải mái, vẫn được cộng XP!</p>
+    <p class="lead">Ngoài các chặng theo Unit, em vào sân tập để luyện riêng từng kỹ năng. Ở sân tập, sai thoải mái — không bị trừ gì cả, vẫn được cộng XP!</p>
     <div class="modes" role="tablist" aria-label="Chế độ luyện tự do">
       <button class="mode-btn active" data-mode="listen"><span class="ic">🎧</span><b>1. Nghe &amp; Chọn</b><span>Nghe rồi chọn câu đúng</span></button>
       <button class="mode-btn" data-mode="tiles"><span class="ic">🧩</span><b>2. Nghe &amp; Xếp từ</b><span>Chạm thẻ từ theo đúng thứ tự</span></button>
@@ -577,7 +469,7 @@ html.eq-phone #stage .instruction{scroll-margin-top:205px}
       <button class="chip" data-topic="u5">🏖️ Unit 5</button>
       <button class="chip" data-topic="u6">🧧 Unit 6</button>
     </div>
-    <p class="lead" style="margin:0">👆 Chọn chế độ hoặc Unit là vòng luyện bắt đầu ngay trong Đấu trường phía trên.</p>
+    <p class="lead" style="margin:0">👆 Chọn chế độ hoặc Unit là vòng luyện bắt đầu ngay trong khu vực làm bài phía trên.</p>
   </section>
 
   <!-- ACHIEVEMENTS -->
@@ -610,7 +502,7 @@ html.eq-phone #stage .instruction{scroll-margin-top:205px}
   <!-- LIBRARY -->
   <section class="section xpanel" data-group="lib">
     <h2>📚 Thư viện 36 câu mẫu lớp 6</h2>
-    <p class="lead">36 câu ngắn của 6 Unit học kỳ 1 (mỗi Unit 6 câu — câu cuối mỗi Unit là 👑 Boss Câu nói khó) — bấm nghe từng câu bất cứ lúc nào để luyện tai và nói nhại theo. Giọng đọc chậm, rõ, dễ bắt chước.</p>
+    <p class="lead">36 câu ngắn của 6 Unit học kỳ 1 (mỗi Unit 6 câu — câu cuối mỗi Unit là ⭐ Câu nói khó) — bấm nghe từng câu bất cứ lúc nào để luyện tai và nói nhại theo. Giọng đọc chậm, rõ, dễ bắt chước.</p>
     <div class="lib" id="lib"></div>
   </section>
 
@@ -626,9 +518,9 @@ html.eq-phone #stage .instruction{scroll-margin-top:205px}
   <footer>English Farm — Nông Trại Tiếng Anh Lớp 6 — Global Success • Giọng Mỹ đọc chậm • Chế độ Nói cần Chrome/Edge + micro • Tiến trình được lưu tự động trên máy này<br>
   <button id="howToBtn" aria-expanded="false" style="margin-top:10px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:12.5px;min-height:38px">❓ Cách chơi</button>
   <div id="howToPanel" hidden style="max-width:560px;margin:10px auto 0;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13.5px;color:var(--ink)">
-    <p style="margin:0 0 6px"><b>Mỗi chặng đi 6 bước:</b> 1️⃣ Làm quen — 🎧 Nghe &amp; Chọn • 2️⃣ Ghi nhớ — 🧩 Nghe &amp; Xếp thẻ từ • 3️⃣ Phản xạ — 🎙️ Nói to câu mẫu • 4️⃣ Câu nói thêm — 🎙️ Nói tiếp một câu mới • 5️⃣ Câu nói thêm 2 — 🎙️ Nói thêm một câu mới nữa • 👑 6️⃣ Boss · Câu nói khó — 🎙️ Nói câu dài và khó nhất của chặng, chốt hạ Boss.</p>
-    <p style="margin:0 0 6px"><b>Cách tính điểm &amp; HP:</b> đúng từ 70% là qua câu an toàn, không mất HP • đúng 100% = điểm cao nhất, cộng nhiều XP nhất • sai thì bị trừ HP của chặng (sân tập có khiên, không mất HP). Trả lời xong mỗi câu, đọc kỹ popup nhận xét của cô 3 giây rồi mới qua câu tiếp.</p>
-    <p style="margin:0"><b>Tính sao:</b> qua chặng giữ HP ≥ 70 = 3 ⭐ • ≥ 35 = 2 ⭐ • còn lại 1 ⭐. Hạ quái rơi 🧪 Bình máu / 🛡️ Khiên phép vào 🎒 Túi đồ, dùng miễn phí trong trận.</p>
+    <p style="margin:0 0 6px"><b>Mỗi chặng đi 6 bước:</b> 1️⃣ Làm quen — 🎧 Nghe &amp; Chọn • 2️⃣ Ghi nhớ — 🧩 Nghe &amp; Xếp thẻ từ • 3️⃣ Phản xạ — 🎙️ Nói to câu mẫu • 4️⃣ Câu nói thêm — 🎙️ Nói tiếp một câu mới • 5️⃣ Câu nói thêm 2 — 🎙️ Nói thêm một câu mới nữa • ⭐ 6️⃣ Câu nói khó — 🎙️ Nói câu dài và khó nhất của chặng.</p>
+    <p style="margin:0 0 6px"><b>Cách tính điểm:</b> đúng từ 70% là qua câu • đúng 100% = điểm cao nhất, cộng nhiều XP nhất • câu nào chưa đúng sẽ vào 📕 Sổ câu sai để ôn lại sau. Trả lời xong mỗi câu, đọc kỹ popup nhận xét của cô 3 giây rồi mới qua câu tiếp.</p>
+    <p style="margin:0"><b>Tính sao:</b> theo độ chính xác trung bình của cả chặng — từ 85% trở lên = 3 ⭐ • từ 60% = 2 ⭐ • còn lại 1 ⭐. Đi hết 6 bước là hoàn thành chặng, không có thua giữa chừng.</p>
   </div><br>
   <button id="parentBtn" aria-expanded="false" style="margin-top:10px;background:var(--surface);color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:12.5px;min-height:38px">👨‍👩‍👧 Phụ huynh</button>
   <div id="parentPanel" hidden style="max-width:560px;margin:10px auto 0;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13.5px;color:var(--ink)">
@@ -691,7 +583,7 @@ var DATA = [
   en:"My school is big, and I walk there with my friends.",
   vi:"Trường của em to, và em đi bộ tới trường cùng các bạn.",
   vocab:"school = trường học • big = to, rộng • walk = đi bộ • friends = bạn bè",
-  focus:"Câu Boss có 2 vế nối bằng “and” — đọc xong vế 1 thì nghỉ một nhịp ở dấu phẩy rồi đọc tiếp. “walk” đọc là /wɔːk/ — chữ l bị câm, đừng đọc thành “quơ-lờ-khờ” nhé."},
+  focus:"Câu nói khó có 2 vế nối bằng “and” — đọc xong vế 1 thì nghỉ một nhịp ở dấu phẩy rồi đọc tiếp. “walk” đọc là /wɔːk/ — chữ l bị câm, đừng đọc thành “quơ-lờ-khờ” nhé."},
  {id:4, topic:"u2", topicVi:"Unit 2 • Ngôi nhà của em", level:"A1", audio:"assets/audio/g04.mp3", voice:"Giọng nam Mỹ",
   en:"My house is small but nice.",
   vi:"Nhà em nhỏ nhưng đẹp.",
@@ -721,7 +613,7 @@ var DATA = [
   en:"There are three bedrooms and a nice garden in my house.",
   vi:"Nhà em có ba phòng ngủ và một khu vườn đẹp.",
   vocab:"there are = có (số nhiều) • bedrooms = phòng ngủ • garden = khu vườn",
-  focus:"Câu Boss vẫn dùng “There are…” cho nhiều vật. “bedroom” đọc là /ˈbedruːm/ — “BED-rum”, nhấn mạnh âm đầu."},
+  focus:"Câu nói khó vẫn dùng “There are…” cho nhiều vật. “bedroom” đọc là /ˈbedruːm/ — “BED-rum”, nhấn mạnh âm đầu."},
  {id:7, topic:"u3", topicVi:"Unit 3 • Bạn bè của em", level:"A1", audio:"assets/audio/g07.mp3", voice:"Giọng nữ Mỹ",
   en:"My best friend is Mai.",
   vi:"Bạn thân nhất của em là Mai.",
@@ -751,7 +643,7 @@ var DATA = [
   en:"My best friend Mai is kind, and she always helps me.",
   vi:"Bạn thân của em là Mai, bạn ấy tốt bụng và luôn giúp đỡ em.",
   vocab:"best friend = bạn thân nhất • kind = tốt bụng • always = luôn luôn • helps = giúp đỡ",
-  focus:"Câu Boss có “and” nối 2 vế — nghỉ một nhịp ở dấu phẩy nhé. “always” đọc là /ˈɔːlweɪz/ — “ON-quây-dờ”, nhấn mạnh âm đầu."},
+  focus:"Câu nói khó có “and” nối 2 vế — nghỉ một nhịp ở dấu phẩy nhé. “always” đọc là /ˈɔːlweɪz/ — “ON-quây-dờ”, nhấn mạnh âm đầu."},
  {id:10, topic:"u4", topicVi:"Unit 4 • Khu phố của em", level:"A1", audio:"assets/audio/g10.mp3", voice:"Giọng nam Mỹ",
   en:"My street is quiet and clean.",
   vi:"Đường phố nhà em yên tĩnh và sạch sẽ.",
@@ -781,7 +673,7 @@ var DATA = [
   en:"The market is bigger than the shop, but it is noisier.",
   vi:"Cái chợ to hơn cửa hàng, nhưng ồn ào hơn.",
   vocab:"market = chợ • bigger = to hơn • but = nhưng • noisier = ồn ào hơn",
-  focus:"Câu Boss ghép so sánh hơn với “but” nối 2 ý ngược nhau: bigger than… but noisier. “noisier” đọc là /ˈnɔɪziə/ — “NOI-di-ờ”, nhấn âm đầu."},
+  focus:"Câu nói khó ghép so sánh hơn với “but” nối 2 ý ngược nhau: bigger than… but noisier. “noisier” đọc là /ˈnɔɪziə/ — “NOI-di-ờ”, nhấn âm đầu."},
  {id:13, topic:"u5", topicVi:"Unit 5 • Kỳ quan thiên nhiên", level:"A1", audio:"assets/audio/g13.mp3", voice:"Giọng nữ Mỹ",
   en:"Ha Long Bay is very beautiful.",
   vi:"Vịnh Hạ Long rất đẹp.",
@@ -811,7 +703,7 @@ var DATA = [
   en:"We must protect Ha Long Bay because it is very beautiful.",
   vi:"Chúng ta phải bảo vệ Vịnh Hạ Long vì nó rất đẹp.",
   vocab:"must = phải • protect = bảo vệ • because = bởi vì • beautiful = đẹp",
-  focus:"Câu Boss dùng “because” để nói lý do: must protect… because… “because” đọc là /bɪˈkɔːz/ — “bi-KOZ”, nhấn mạnh âm hai. Sau “must” là động từ nguyên mẫu nhé."},
+  focus:"Câu nói khó dùng “because” để nói lý do: must protect… because… “because” đọc là /bɪˈkɔːz/ — “bi-KOZ”, nhấn mạnh âm hai. Sau “must” là động từ nguyên mẫu nhé."},
  {id:16, topic:"u6", topicVi:"Unit 6 • Tết của chúng ta", level:"A1", audio:"assets/audio/g16.mp3", voice:"Giọng nam Mỹ",
   en:"Tet is my favourite holiday.",
   vi:"Tết là ngày lễ em thích nhất.",
@@ -841,16 +733,16 @@ var DATA = [
   en:"At Tet, we visit our grandparents and we get lucky money.",
   vi:"Vào Tết, chúng em đi thăm ông bà và được nhận lì xì.",
   vocab:"visit = thăm • grandparents = ông bà • lucky money = tiền lì xì",
-  focus:"Câu Boss có 2 vế nối bằng “and” — nghỉ một nhịp sau “At Tet,” rồi đọc tiếp. “grandparents” đọc là /ˈɡrænpeərənts/ — “GRAN-pe-rừnts”, nhấn mạnh âm đầu."}
+  focus:"Câu nói khó có 2 vế nối bằng “and” — nghỉ một nhịp sau “At Tet,” rồi đọc tiếp. “grandparents” đọc là /ˈɡrænpeərənts/ — “GRAN-pe-rừnts”, nhấn mạnh âm đầu."}
 ];
 
 var STEP_INFO = [
- {mode:"listen", label:"Bước 1/6 · Làm quen", short:"Quái 1 · Làm quen", desc:"🎧 Nghe & Chọn — nhận diện âm thanh và nghĩa"},
- {mode:"tiles", label:"Bước 2/6 · Ghi nhớ cấu trúc", short:"Quái 2 · Ghi nhớ", desc:"🧩 Nghe & Xếp thẻ từ — nhớ cấu trúc câu"},
- {mode:"speak", label:"Bước 3/6 · Phản xạ", short:"Quái 3 · Phản xạ", desc:"🎙️ Nói to câu mẫu — phản xạ thật"},
- {mode:"speak", label:"Bước 4/6 · Phản xạ · Câu nói thêm", short:"Quái 4 · Câu nói thêm", desc:"🎙️ Nói to câu mẫu mới — câu nói thêm"},
- {mode:"speak", label:"Bước 5/6 · Phản xạ · Câu nói thêm 2", short:"Quái 5 · Câu nói thêm 2", desc:"🎙️ Nói to câu mẫu mới — câu nói thêm 2"},
- {mode:"speak", label:"Bước 6/6 · 👑 Boss · Câu nói khó", short:"👑 Boss · Câu nói khó", desc:"🎙️ Nói to câu mẫu KHÓ NHẤT của chặng — Boss chốt hạ, nói chuẩn là thắng lớn"}
+ {mode:"listen", label:"Bước 1/6 · Làm quen", short:"Bước 1 · Làm quen", desc:"🎧 Nghe & Chọn — nhận diện âm thanh và nghĩa"},
+ {mode:"tiles", label:"Bước 2/6 · Ghi nhớ cấu trúc", short:"Bước 2 · Ghi nhớ", desc:"🧩 Nghe & Xếp thẻ từ — nhớ cấu trúc câu"},
+ {mode:"speak", label:"Bước 3/6 · Phản xạ", short:"Bước 3 · Phản xạ", desc:"🎙️ Nói to câu mẫu — phản xạ thật"},
+ {mode:"speak", label:"Bước 4/6 · Phản xạ · Câu nói thêm", short:"Bước 4 · Câu nói thêm", desc:"🎙️ Nói to câu mẫu mới — câu nói thêm"},
+ {mode:"speak", label:"Bước 5/6 · Phản xạ · Câu nói thêm 2", short:"Bước 5 · Câu nói thêm 2", desc:"🎙️ Nói to câu mẫu mới — câu nói thêm 2"},
+ {mode:"speak", label:"Bước 6/6 · ⭐ Câu nói khó", short:"⭐ Câu nói khó", desc:"🎙️ Nói to câu mẫu KHÓ NHẤT của chặng — câu chốt của chặng, nói chuẩn là được nhiều điểm nhất"}
 ];
 var MISSIONS = [
  {topic:"u1", icon:"🎒", place:"Unit 1 • Global Success", name:"My New School — Trường mới của em",
@@ -868,30 +760,19 @@ var MISSIONS = [
  {topic:"u5", icon:"🏖️", place:"Unit 5 • Global Success", name:"Natural Wonders — Kỳ quan thiên nhiên",
   desc:"Đi du lịch tới Vịnh Hạ Long, bãi biển dài và đỉnh Fansipan hùng vĩ của Việt Nam mình!",
   modes:["listen","tiles","speak","speak","speak","speak"], idxMap:[0,1,2,3,4,5]},
- {topic:"u6", icon:"🧧", place:"Unit 6 • Global Success", name:"BOSS — Our Tet Holiday — Tết của chúng ta",
-  desc:"Chặng cuối của học kỳ 1! Ăn bánh chưng, chúc Tết bằng tiếng Anh và hạ gục Boss Tết để nhận lì xì xu vàng.",
-  modes:["listen","tiles","speak","speak","speak","speak"], idxMap:[0,1,2,3,4,5], boss:true}
+ {topic:"u6", icon:"🧧", place:"Unit 6 • Global Success", name:"Our Tet Holiday — Tết của chúng ta",
+  desc:"Chặng cuối của học kỳ 1! Ăn bánh chưng, chúc Tết bằng tiếng Anh và hoàn thành câu nói khó cuối chặng để nhận lì xì xu vàng.",
+  modes:["listen","tiles","speak","speak","speak","speak"], idxMap:[0,1,2,3,4,5]}
 ];
-
-/* Mỗi chặng: 4 quái thường theo chủ đề + Boss chặng ở câu cuối */
-var ENEMIES = {
- u1:[["Quái Quên Cặp","🎒"],["Quái Ngáp Ngủ Đầu Giờ","🥱"],["Quái Lạc Lớp","🚪"],["Quái Quên Bút Chì","✏️"],["Boss Bảng Đen Khổng Lồ","📋"]],
- u2:[["Slime Bụi Bặm","🟢"],["Quái Giường Lộn Xộn","🛏️"],["Quái Tủ Lạnh Trống Rỗng","🧊"],["Quái Ghế Bay","🪑"],["Boss Sofa Lười","🛋️"]],
- u3:[["Quái Xấu Hổ","🙈"],["Quái Hay Giận","😤"],["Quái Ít Nói","🤐"],["Quái Cười Khúc Khích","🤭"],["Boss Bóng Ma Cô Đơn","👻"]],
- u4:[["Quái Kẹt Xe","🚗"],["Quái Đèn Đỏ","🚦"],["Quái Vũng Nước","☔"],["Quái Biển Chỉ Đường Ngược","🪧"],["Boss Mê Cung Khu Phố","🌀"]],
- u5:[["Quái Sóng Vỗ","🌊"],["Quái Cát Bay","🏜️"],["Quái Mây Mù","🌫️"],["Quái Vỏ Sò","🐚"],["Boss Núi Lửa Phun Trào","🌋"]],
- u6:[["Quái Bánh Chưng Vuông","🟩"],["Quái Pháo Giấy","🎉"],["Quái Lì Xì Bay","🧧"],["Quái Mứt Tết","🍬"],["BOSS THẦN TÀI","🧧"]]
-};
-var FREE_FOES = [["Slime Từ Vựng","🟢"],["Quái Quên Từ","🧠"],["Quái Ngáp Ngủ","🥱"],["Quái Xấu Hổ","🙈"],["Quái Sóng Vỗ","🌊"],["Quái Bánh Chưng","🟩"]];
 
 var ACH = [
  {id:"first", icon:"🎯", name:"Phát đầu tiên", desc:"Trả lời đúng câu đầu tiên"},
- {id:"slay", icon:"⚔️", name:"Đòn hạ gục đầu tiên", desc:"Hạ gục con quái đầu tiên trong trận đấu"},
- {id:"combo3", icon:"🔥", name:"Bùng nổ Combo", desc:"Đạt nhân điểm Combo ×3"},
- {id:"perfect", icon:"💎", name:"Không mất máu", desc:"Qua một chặng với HP nguyên vẹn 100/100"},
+ {id:"steps100", icon:"🗺️", name:"Hành trình 100 câu", desc:"Trả lời được 100 câu trong game"},
+ {id:"streak5", icon:"🔥", name:"Chuỗi đúng 5", desc:"Trả lời đúng 5 câu liên tiếp"},
+ {id:"perfect", icon:"💎", name:"Chặng hoàn hảo", desc:"Hoàn thành một chặng với độ chính xác trung bình 100%"},
  {id:"voice", icon:"🎙️", name:"Giọng vàng", desc:"Đạt 100% ở một câu Nói & Chấm điểm"},
- {id:"bossslayer", icon:"🐉", name:"Sát Boss", desc:"Hạ gục Boss của một chặng"},
- {id:"boss", icon:"👑", name:"Hạ gục Boss", desc:"Hoàn thành Chặng 6 — Our Tet Holiday (Tết)"},
+ {id:"hardline", icon:"⭐", name:"Chinh phục câu khó", desc:"Đạt từ 70% ở câu nói khó cuối một chặng"},
+ {id:"tetfinal", icon:"👑", name:"Hoàn thành Tết", desc:"Hoàn thành Chặng 6 — Our Tet Holiday (Tết)"},
  {id:"world", icon:"🌍", name:"Ngôi sao học kỳ 1", desc:"Học xong cả 6 Unit của học kỳ 1"}
 ];
 
@@ -902,8 +783,8 @@ function saveProgress(){
     var data = {
       xp: state.xp, streak: state.streak, bestStreak: state.bestStreak, correct: state.correct, answered: state.answered,
       doneIds: state.doneIds, speed: state.speed,
-      coins: G.coins, stars: G.stars, done: G.done, ach: G.ach, bag: G.bag, kills: G.kills, bestCombo: G.bestCombo,
-      qCorrect: Q.correct, qKills: Q.kills, qStages: Q.stages, qClaimed: Q.claimed, farm: F, wrong: W
+      coins: G.coins, stars: G.stars, done: G.done, ach: G.ach,
+      qCorrect: Q.correct, qHard: Q.hard, qStages: Q.stages, qClaimed: Q.claimed, farm: F, wrong: W
     };
     localStorage.setItem(SAVE_KEY, JSON.stringify(data));
   }catch(e){ /* trình duyệt/app chặn lưu trữ: game vẫn chạy bình thường, chỉ không lưu được */ }
@@ -916,9 +797,7 @@ function loadProgress(){
     state.correct = d.correct||0; state.answered = d.answered||0;
     state.doneIds = d.doneIds||{}; if(d.speed) state.speed = d.speed;
     G.coins = d.coins||0; G.stars = d.stars||{}; G.done = d.done||{}; G.ach = d.ach||{};
-    G.bag = (d.bag && typeof d.bag.potion === "number") ? d.bag : G.bag;
-    G.kills = d.kills||0; G.bestCombo = d.bestCombo||0;
-    Q.correct = d.qCorrect||0; Q.kills = d.qKills||G.kills; Q.stages = d.qStages||0; Q.claimed = d.qClaimed||{};
+    Q.correct = d.qCorrect||0; Q.hard = d.qHard||0; Q.stages = d.qStages||0; Q.claimed = d.qClaimed||{};
     W = (d.wrong && typeof d.wrong === "object") ? d.wrong : {};
     if(d.farm && d.farm.plots && d.farm.plots.length >= 6 && d.farm.plots.length <= 12){ F = d.farm; if(typeof F.water !== "number") F.water = 3; if(typeof F.seeds !== "number") F.seeds = 3; if(!F.picked || !FARM_CROPS[F.picked]) F.picked = "tomato"; if(typeof F.house !== "number" || F.house < 0 || F.house > 3) F.house = 0; while(F.plots.length < 6 + 2*F.house) F.plots.push(null); }
   }catch(e){ /* save hỏng hoặc bị chặn: bắt đầu mới, không lỗi game */ }
@@ -926,13 +805,11 @@ function loadProgress(){
 function resetProgress(){
   try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
   state.xp = 0; state.streak = 0; state.bestStreak = 0; state.correct = 0; state.answered = 0; state.doneIds = {};
-  G.coins = 0; G.stars = {}; G.done = {}; G.ach = {}; G.bag = { potion:1, shield:0 }; G.kills = 0; G.bestCombo = 0; G.combo = 0; G.rage = 0;
-  Q.correct = 0; Q.kills = 0; Q.stages = 0; Q.claimed = {};
+  G.coins = 0; G.stars = {}; G.done = {}; G.ach = {};
+  Q.correct = 0; Q.hard = 0; Q.stages = 0; Q.claimed = {};
   W = {}; renderWrong();
   F = farmDef(); renderFarm();
   exitToFree();
-  document.getElementById("arena").style.display = "none";
-  document.getElementById("mhud").style.display = "none";
   document.getElementById("qMeta").textContent = "🗺️ SẴN SÀNG KHỞI HÀNH";
   document.getElementById("qCount").textContent = "";
   document.getElementById("qProg").style.width = "0%";
@@ -1058,7 +935,7 @@ function farmTick(){
 }
 
 var state = { mode:"listen", topic:"all", queue:[], idx:0, review:false, xp:0, streak:0, bestStreak:0, correct:0, answered:0, doneIds:{}, speed:1, locked:false };
-var G = { coins:0, inMission:false, missionIdx:-1, plan:[], q:0, php:100, shield:false, heals:0, enemy:null, combo:0, bestCombo:0, mCorrect:0, mAnswered:0, stars:{}, done:{}, ach:{}, curMode:"listen", rage:0, bag:{ potion:1, shield:0 }, kills:0 };
+var G = { coins:0, inMission:false, missionIdx:-1, plan:[], q:0, mCorrect:0, mAnswered:0, mPct:0, stars:{}, done:{}, ach:{}, curMode:"listen" };
 var player = document.getElementById("player");
 var stage = document.getElementById("stage");
 var currentAudio = null;
@@ -1131,27 +1008,6 @@ function updateStats(){
   document.getElementById("lvlTxt").textContent = "Level " + lvl + " • " + names[Math.min(lvl-1,4)] + " — còn " + (100-inLvl) + " XP lên Level " + (lvl+1);
   saveProgress();
 }
-function updateMHud(){
-  var mh = document.getElementById("mhud");
-  if(G.inMission){
-    mh.style.display = "flex";
-    var filled = G.php <= 0 ? 0 : Math.ceil(G.php/34);
-    var h = "";
-    for(var i=0;i<3;i++) h += '<span class="' + (i < filled ? "" : "lost") + '">❤️</span>';
-    h += '<span style="font-size:13px;font-weight:800;color:var(--muted);letter-spacing:0;margin-left:6px">HP ' + Math.max(0,G.php) + '/100</span>';
-    document.getElementById("hearts").innerHTML = h;
-    document.getElementById("mhudTag").textContent = MISSIONS[G.missionIdx].icon + " " + MISSIONS[G.missionIdx].name;
-  } else {
-    mh.style.display = "flex";
-    document.getElementById("hearts").innerHTML = '<span style="font-size:14px;font-weight:700;color:var(--muted)">🏋️ Luyện tự do — khiên tập chặn hết, không mất HP</span>';
-    document.getElementById("mhudTag").textContent = "";
-  }
-  var c = document.getElementById("combo");
-  var mult = G.combo>=5 ? 3 : (G.combo>=3 ? 2 : 1);
-  c.textContent = G.combo >= 2 ? "🔥 Combo ×" + mult + " (" + G.combo + " đúng liên tiếp)" : (G.combo === 1 ? "🔥 Combo đang nóng dần…" : "🔥 Combo ×1");
-  c.className = "combo" + (mult > 1 ? " hot" : "");
-}
-
 /* ---------- achievements ---------- */
 function renderAch(){
   document.getElementById("shelf").innerHTML = ACH.map(function(a){
@@ -1217,10 +1073,10 @@ function startReview(){
   exitToFree();
   state.review = true;
   state.queue = shuffle(items.slice());
-  state.idx = 0; state.locked = false; G.combo = 0; G.rage = 0;
+  state.idx = 0; state.locked = false;
   resetPlayBoost();
   for(var i=0;i<state.queue.length;i++) queuePrefetch(state.queue[i].audio);
-  mascotSay("Mở 📕 Sổ câu sai nào! Ôn đúng câu nào là câu đó ra khỏi sổ ngay. Sai cũng không mất HP đâu — cứ bình tĩnh nghe lại và làm lại nhé!");
+  mascotSay("Mở 📕 Sổ câu sai nào! Ôn đúng câu nào là câu đó ra khỏi sổ ngay. Sai cũng không sao đâu — cứ bình tĩnh nghe lại và làm lại nhé!");
   renderQuestion();
 }
 
@@ -1228,113 +1084,48 @@ function startReview(){
 function scoreQuestion(pct){
   state.answered++;
   var correct = pct >= 70, partial = !correct && pct >= 40;
-  if(correct){ state.correct++; state.streak++; G.combo++; Q.correct++; G.rage = Math.min(100, G.rage + 34); }
+  if(correct){ state.correct++; state.streak++; Q.correct++; }
   if(correct){ F.water++; } /* nông trại v2: trả lời đúng +1 nước */
-  else if(partial){ G.rage = Math.min(100, G.rage + 17); }
-  else { state.streak = 0; G.combo = 0; G.rage = Math.max(0, G.rage - 10); }
+  else if(!partial){ state.streak = 0; }
   trackWrong(correct);
   renderQuests();
   if(state.streak > state.bestStreak) state.bestStreak = state.streak;
-  if(G.combo > G.bestCombo) G.bestCombo = G.combo;
-  var mult = G.combo >= 5 ? 3 : (G.combo >= 3 ? 2 : 1);
-  var base = correct ? 20 : (partial ? 10 : 4);
-  var gained = base * mult;
+  var gained = correct ? 20 : (partial ? 10 : 4);
   state.xp += gained;
-  if(correct && mult > 1) showPop("+" + gained + " XP 🔥×" + mult); else showPop("+" + gained + " XP");
+  showPop("+" + gained + " XP");
   if(G.inMission){
-    G.mAnswered++;
+    G.mAnswered++; G.mPct += pct;
     if(correct){ G.mCorrect++; G.coins += 5; showPop("🪙 +5", "coin"); sfx("coin"); }
+    if(correct && G.q === G.plan.length - 1){ Q.hard++; unlockAch("hardline"); renderQuests(); }
   }
-  var combat = resolveCombat(pct);
   if(correct) unlockAch("first");
-  if(mult >= 3) unlockAch("combo3");
+  if(state.streak >= 5) unlockAch("streak5");
+  if(state.answered >= 100) unlockAch("steps100");
   sfx(correct ? "good" : (partial ? "mid" : "bad"));
-  if(correct) mascotSay(pick(CHEERS) + (mult > 1 ? " Combo ×" + mult + " — XP nhân " + mult + "!" : ""));
+  if(correct) mascotSay(pick(CHEERS));
   else if(partial) mascotSay("Khá rồi, được một nửa! Nhìn những từ màu đỏ — đó là từ mình cần luyện thêm nhé.");
-  else mascotSay(pick(OOPS) + (G.inMission && G.php <= 30 && G.php > 0 ? " Cẩn thận — HP chỉ còn " + G.php + "! Dùng xu mua 🧪 Bình máu để hồi sức nhé!" : ""));
-  if(correct && G.rage >= 100 && G.enemy && G.enemy.hp > 0) mascotSay("🔥 THANH NỘ ĐÃ ĐẦY 100/100! Em đang học rất sung — giữ phong độ này tới 👑 Boss Câu nói khó ở cuối chặng nhé!");
-  updateStats(); updateMHud(); updateRageUI();
-  return { gained:gained, mult:mult, correct:correct, partial:partial, combat:combat };
+  else mascotSay(pick(OOPS));
+  updateStats();
+  return { gained:gained, correct:correct, partial:partial };
 }
-function multNote(res){ return res.mult > 1 ? ' <span style="font-size:14px">(Combo ×' + res.mult + ')</span>' : ''; }
 
-/* ---------- BATTLE ENGINE ---------- */
-function blog(t){ var b = document.getElementById("blog"); if(b) b.innerHTML = t; }
-function floatNum(side, text, cls){
-  var fx = document.getElementById("bfx"); if(!fx) return;
-  var s = document.createElement("span");
-  s.className = "dmgnum " + side + (cls ? " " + cls : "");
-  s.textContent = text;
-  fx.appendChild(s);
-  setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 1250);
-}
-/* ---------- GAME FEEL: hero growth, rage, projectiles, loot, quests ---------- */
+/* ---------- cấp độ nhân vật (avatar trên HUD chính, thuần tiến bộ học tập) ---------- */
 function heroLevel(){ return Math.floor(state.xp/100)+1; }
 function heroEmoji(){ var l = heroLevel(); return l>=5 ? "🧙" : (l>=3 ? "🦸" : "🧑‍🎓"); }
-function heroAtk(){ return 10 + (heroLevel()-1)*2; }
-function updateRageUI(){
-  var f = document.getElementById("rageFill"), r = document.getElementById("rageBar"), sb = document.getElementById("superBtn"), rt = document.getElementById("rageTxt");
-  if(f) f.style.width = G.rage + "%";
-  if(r) r.classList.toggle("full", G.rage >= 100);
-  if(rt) rt.textContent = "🔥 Nộ " + G.rage + "/100";
-  if(sb) sb.disabled = state.locked || G.rage < 100 || !G.enemy || G.enemy.hp <= 0;
-}
-function flashFx(){ var f = document.getElementById("bflash"); if(!f) return; f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
-function burstFx(onEnemy, big){
-  var box = document.getElementById("battleBox"); if(!box) return;
-  var b = document.createElement("span");
-  b.className = "burst"; b.textContent = big ? "💥" : "✨";
-  b.style.left = onEnemy ? "63%" : "19%";
-  if(big) b.style.fontSize = "66px";
-  box.appendChild(b);
-  setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); }, 520);
-}
-function shootFx(fromHero, big){
-  var box = document.getElementById("battleBox"); if(!box) return;
-  var s = document.createElement("span");
-  s.className = "proj" + (big ? " big" : "");
-  s.textContent = big ? "🔥" : (fromHero ? "⚡" : "💢");
-  var from = fromHero ? 21 : 65, to = fromHero ? 65 : 21;
-  s.style.left = from + "%";
-  box.appendChild(s);
-  if(s.animate){
-    s.animate([
-      { left: from + "%", transform: "translateY(0)" },
-      { left: ((from+to)/2) + "%", transform: "translateY(-18px)" },
-      { left: to + "%", transform: "translateY(0)" }
-    ], { duration: big ? 480 : 340, easing: "ease-in", fill: "forwards" });
-  } else { s.style.left = to + "%"; }
-  setTimeout(function(){ burstFx(fromHero, big); if(s.parentNode) s.parentNode.removeChild(s); }, big ? 470 : 330);
-}
-function killEnemy(e, dmg){
-  e.hp = 0;
-  var bonus = e.boss ? 12 : 3; G.coins += bonus;
-  showPop("🪙 +" + bonus, "coin");
-  G.kills++; Q.kills = G.kills;
-  unlockAch("slay"); if(e.boss) unlockAch("bossslayer");
-  var lootTxt = "", roll = Math.random();
-  if(e.boss || roll < 0.30){ G.bag.potion++; lootTxt = " Rơi thêm 🧪 <b>Bình máu ×1</b> vào 🎒 Túi đồ!"; }
-  else if(roll < 0.55){ G.bag.shield++; lootTxt = " Rơi thêm 🛡️ <b>Khiên phép ×1</b> vào 🎒 Túi đồ!"; }
-  else if(roll < 0.70){ G.coins += 10; lootTxt = " Nhặt thêm 💎 <b>Ngọc quý +10 xu</b>!"; }
-  G.lastLoot = "🎁 Chiến lợi phẩm: +" + bonus + " xu 🪙." + lootTxt;
-  setTimeout(function(){ floatNum("enemy", "🎁 CHIẾN LỢI PHẨM!", "loot"); }, 520);
-  blog("💥 Đòn đánh " + dmg + " sát thương — <b>HẠ GỤC " + e.name + "!</b> Chiến lợi phẩm: +" + bonus + " xu 🪙." + lootTxt + (e.boss ? " BOSS CHẶNG ĐÃ GỤC NGÃ! 👑" : ""));
-  tone(1568,0,.12,"square",.07); tone(2093,.1,.2,"square",.07);
-  renderQuests(); refreshSkillBtns(); updateRageUI(); updateStats();
-}
+
 /* ---------- DAILY QUESTS (session) ---------- */
 var QUESTS = [
  {id:"q_correct", icon:"🎯", name:"Tay nghe siêu đẳng", desc:"Trả lời đúng 10 câu (cả trong chặng lẫn sân tập)", target:10, reward:20},
- {id:"q_kills", icon:"⚔️", name:"Dũng sĩ diệt quái", desc:"Hạ gục 3 con quái trong các trận đấu", target:3, reward:25},
+ {id:"q_hard", icon:"⭐", name:"Chinh phục câu khó", desc:"Đạt từ 70% ở 3 câu nói khó (câu cuối mỗi chặng)", target:3, reward:25},
  {id:"q_stage", icon:"🗺️", name:"Chinh phục bản đồ", desc:"Hoàn thành 1 chặng bất kỳ trên bản đồ 6 Unit", target:1, reward:30},
- {id:"q_combo", icon:"🔥", name:"Bậc thầy Combo", desc:"Đạt chuỗi 5 câu đúng liên tiếp", target:5, reward:25}
+ {id:"q_streak", icon:"🔥", name:"Chuỗi đúng liên tiếp", desc:"Đạt chuỗi 5 câu đúng liên tiếp", target:5, reward:25}
 ];
-var Q = { correct:0, kills:0, stages:0, claimed:{} };
+var Q = { correct:0, hard:0, stages:0, claimed:{} };
 function questVal(q){
   if(q.id==="q_correct") return Q.correct;
-  if(q.id==="q_kills") return Q.kills;
+  if(q.id==="q_hard") return Q.hard;
   if(q.id==="q_stage") return Q.stages;
-  return G.bestCombo;
+  return state.bestStreak;
 }
 function renderQuests(){
   var el = document.getElementById("quests"); if(!el) return;
@@ -1354,150 +1145,8 @@ function claimQuest(id){
   if(!q || Q.claimed[id] || questVal(q) < q.target) return;
   Q.claimed[id] = true; G.coins += q.reward;
   sfx("coin"); confetti(); showPop("🪙 +" + q.reward, "coin");
-  mascotSay("Nhận thưởng nhiệm vụ <b>" + q.name + "</b>: +" + q.reward + " xu! Để dành xu mua vật phẩm cho trận Boss nhé!");
-  updateStats(); renderQuests(); refreshSkillBtns();
-}
-
-function setupBattle(){
-  var arena = document.getElementById("arena");
-  arena.style.display = "block";
-  var name, emoji, boss = false;
-  if(G.inMission){
-    var m = MISSIONS[G.missionIdx];
-    var isBossStep = (G.q === G.plan.length - 1);
-    var foeIdx = isBossStep ? (ENEMIES[m.topic].length - 1) : Math.min(G.q, ENEMIES[m.topic].length - 2);
-    var foe = ENEMIES[m.topic][foeIdx];
-    name = foe[0]; emoji = foe[1]; boss = isBossStep;
-  } else {
-    var f = FREE_FOES[Math.floor(Math.random()*FREE_FOES.length)];
-    name = f[0]; emoji = f[1];
-  }
-  G.enemy = { name:name, emoji:emoji, boss:boss, hp: boss ? 70 : 50, max: boss ? 70 : 50 };
-  var stepTag = "";
-  if(G.inMission && G.plan[G.q]) stepTag = "<b>" + G.plan[G.q].stepLabel + "</b> — " + G.plan[G.q].stepDesc + "<br>";
-  renderArena(boss
-    ? stepTag + "👑 <b>BOSS CHẶNG · PHẢN XẠ: " + name + "!</b> Nói to câu mẫu để tung đòn kết liễu. Đừng sợ — Boss chỉ trừ ít HP thôi, đúng 100% là CHÍ MẠNG!"
-    : stepTag + "⚔️ <b>" + name + "</b> xuất hiện! Trả lời đúng từ 70% là quái không đánh trả được, đúng 100% là đòn CHÍ MẠNG!");
-}
-/* Compact status bar shown DURING a question — no permanent battle stage,
-   and no fight presentation after an answer either (chỉ còn tính điểm/HP nền). */
-function renderArena(logText){
-  var arena = document.getElementById("arena");
-  var e = G.enemy; if(!e) { arena.style.display = "none"; return; }
-  var lvl = heroLevel();
-  var heroPct = G.inMission ? Math.max(0, G.php) : 100;
-  arena.innerHTML =
-   '<div class="mini-status">' +
-    '<div class="ms-side"><span class="ms-fig" id="heroFig">' + heroEmoji() + '</span><div class="ms-info"><div class="ms-name" id="heroName">Bạn • Lv ' + lvl + ' ⚔️' + heroAtk() + (G.shield ? ' 🛡️' : '') + '</div>' +
-    '<div class="ms-hpbar"><i id="heroHp" style="width:' + heroPct + '%"></i></div><div class="ms-hptext" id="heroHpTxt">' + (G.inMission ? ("HP " + Math.max(0,G.php) + "/100") : "HP luyện tập ∞") + '</div></div></div>' +
-    '<div class="ms-vs">⚔️</div>' +
-    '<div class="ms-side foe"><span class="ms-fig" id="enemyFig">' + e.emoji + '</span><div class="ms-info"><div class="ms-name">' + (e.boss ? "👑 " : "") + e.name + '</div>' +
-    '<div class="ms-hpbar foe"><i id="enemyHp" style="width:' + Math.max(0, e.hp/e.max*100) + '%"></i></div><div class="ms-hptext" id="enemyHpTxt">HP ' + Math.max(0,e.hp) + '/' + e.max + '</div></div></div>' +
-   '</div>' +
-   '<div class="rage-row"><span class="rage-lab" id="rageTxt">🔥 Nộ ' + G.rage + '/100</span><div class="rage' + (G.rage>=100 ? " full" : "") + '" id="rageBar"><i id="rageFill" style="width:' + G.rage + '%"></i></div></div>' +
-   (G.inMission ? '<div class="b-skills"><span class="b-skill-t">🎒 Túi đồ:</span>' +
-     '<button class="b-skill" id="healBtn">🧪 Bình máu</button>' +
-     '<button class="b-skill" id="shieldBtn">🛡️ Khiên phép</button></div>' : '');
-  var hb = document.getElementById("healBtn"), sb = document.getElementById("shieldBtn");
-  if(hb) hb.addEventListener("click", useHeal);
-  if(sb) sb.addEventListener("click", useShield);
-  refreshSkillBtns(); updateRageUI();
-}
-function refreshSkillBtns(){
-  var hb = document.getElementById("healBtn"), sb = document.getElementById("shieldBtn");
-  if(hb){ var fp = G.bag.potion > 0; hb.disabled = state.locked || G.php >= 100 || G.heals >= 2 || (!fp && G.coins < 15);
-    hb.textContent = "🧪 Bình máu +35 HP • " + (fp ? ("túi còn " + G.bag.potion + " — dùng miễn phí") : "mua 15 xu") + (G.heals >= 2 ? " (hết lượt dùng)" : ""); }
-  if(sb){ var fs = G.bag.shield > 0; sb.disabled = state.locked || G.shield || (!fs && G.coins < 10);
-    sb.textContent = "🛡️ Khiên phép • " + (fs ? ("túi còn " + G.bag.shield + " — dùng miễn phí") : "mua 10 xu") + (G.shield ? " (đang bật)" : ""); }
-}
-function updateArenaBars(){
-  var e = G.enemy; if(!e) return;
-  var eh = document.getElementById("enemyHp"), et = document.getElementById("enemyHpTxt");
-  if(eh) eh.style.width = Math.max(0, e.hp/e.max*100) + "%";
-  if(et) et.textContent = "HP " + Math.max(0,e.hp) + "/" + e.max;
-  var hh = document.getElementById("heroHp"), ht = document.getElementById("heroHpTxt");
-  if(hh) hh.style.width = (G.inMission ? Math.max(0,G.php) : 100) + "%";
-  if(ht && G.inMission) ht.textContent = "HP " + Math.max(0,G.php) + "/100";
-}
-function useHeal(){
-  if(state.locked || !G.inMission || G.php >= 100 || G.heals >= 2) return;
-  if(G.bag.potion > 0){ G.bag.potion--; }
-  else if(G.coins >= 15){ G.coins -= 15; }
-  else return;
-  G.heals++; G.php = Math.min(100, G.php + 35);
-  sfx("coin");
-  renderArena("🧪 Bạn uống <b>Bình máu</b>: hồi phục lên <b>" + G.php + "/100 HP</b>. Còn " + G.coins + " xu 🪙 — giữ xu cho trận Boss nhé!");
-  floatNum("hero", "+35 HP", "heal");
-  updateStats(); updateMHud();
-  mascotSay("Hồi máu khôn ngoan đấy! HP đầy là tự tin đánh Boss hẳn lên.");
-}
-function useShield(){
-  if(state.locked || !G.inMission || G.shield) return;
-  if(G.bag.shield > 0){ G.bag.shield--; }
-  else if(G.coins >= 10){ G.coins -= 10; }
-  else return;
-  G.shield = true;
-  sfx("unlock");
-  renderArena("🛡️ <b>Khiên phép đã bật!</b> Đòn đánh trả tiếp theo của quái sẽ bị chặn sạch. Yên tâm trả lời câu này thật chuẩn nhé!");
-  updateStats(); updateMHud();
-  mascotSay("Khiên lên! Câu này có sai cũng không mất HP — nhưng cứ nhắm đòn chí mạng 100% cho đã!");
-}
-function resolveCombat(pct){
-  var info = { dmg:0, taken:0, killed:false, crit:false, blocked:false };
-  var e = G.enemy; if(!e){ G.lastCombat = null; return info; }
-  var heroBefore = G.inMission ? G.php : 100;
-  var enemyBefore = e.hp;
-  G.lastLoot = null;
-  var heroFig = document.getElementById("heroFig"), enemyFig = document.getElementById("enemyFig");
-  function lunge(el, cls){ if(!el) return; el.classList.add(cls); setTimeout(function(){ el.classList.remove(cls); }, 480); }
-  function hitFx(el){ if(!el) return; el.classList.add("hit"); setTimeout(function(){ el.classList.remove("hit"); }, 480); }
-  if(pct >= 50 && e.hp > 0){
-    var dmg = pct + Math.max(0, G.combo - 1) * 3 + (heroAtk() - 10);
-    if(pct >= 100){ dmg = Math.round(dmg * 1.3); info.crit = true; }
-    info.dmg = dmg; e.hp -= dmg;
-    lunge(heroFig, "lunge"); shootFx(true, info.crit);
-    if(info.crit) flashFx();
-    tone(720,0,.08,"square",.05);
-    (function(dd, cr){ setTimeout(function(){ hitFx(enemyFig); floatNum("enemy", "-" + dd + (cr ? " 💥 CHÍ MẠNG!" : ""), cr ? "crit" : ""); }, 330); })(dmg, info.crit);
-    if(e.hp <= 0){
-      info.killed = true;
-      setTimeout(function(){ if(enemyFig) enemyFig.classList.add("die"); }, 360);
-      killEnemy(e, dmg);
-    } else {
-      blog("⚔️ Đòn đánh trúng " + e.name + ": <b>-" + dmg + " HP</b>" + (info.crit ? " — ĐÒN CHÍ MẠNG!" : "") + " Quái còn " + e.hp + " HP.");
-    }
-  }
-  if(pct < 70 && !info.killed && e.hp > 0){
-    var edmg = pct < 50 ? (e.boss ? 12 : 8) : (e.boss ? 6 : 4);
-    var prefix = pct >= 50 ? ("⚔️ Bạn gây -" + info.dmg + " HP, nhưng " + e.name + " vẫn kịp phản công: ") : ("😖 " + e.name + " tấn công bạn: ");
-    lunge(enemyFig, "lungeL"); shootFx(false, false);
-    if(!G.inMission){
-      info.blocked = true;
-      blog("🛡️ " + e.name + " lao tới phản công — <b>Khiên luyện tập chặn sạch!</b> Ở sân tập bạn không mất HP. Vào chặng thật thì đòn này trừ HP thật đấy!");
-    } else if(G.shield){
-      G.shield = false; info.blocked = true;
-      var hn = document.getElementById("heroName");
-      if(hn) hn.textContent = "Bạn • Lv " + heroLevel() + " ⚔️" + heroAtk();
-      floatNum("hero", "🛡️ CHẶN!", "block");
-      blog(prefix + "<b>Khiên phép đã chặn toàn bộ sát thương!</b> Khiên vỡ sau đòn này. HP vẫn nguyên " + G.php + "/100.");
-    } else {
-      G.php -= edmg; if(G.php < 0) G.php = 0; info.taken = edmg;
-      (function(dd){ setTimeout(function(){
-        hitFx(heroFig);
-        floatNum("hero", "-" + dd + " HP", "hurt");
-        var box = document.getElementById("battleBox");
-        if(box){ box.classList.add("hurt"); setTimeout(function(){ box.classList.remove("hurt"); }, 460); }
-      }, 330); })(edmg);
-      blog(prefix + "bạn mất <b>-" + edmg + " HP</b> (còn " + G.php + "/100)." + (pct >= 50 ? " Muốn quái không phản công, hãy đúng từ 70% trở lên!" : (G.php <= 30 && G.php > 0 ? " ⚠️ HP nguy cấp — cân nhắc dùng 🧪 Bình máu!" : "")));
-    }
-  }
-  G.lastCombat = { dmg:info.dmg, taken:info.taken, killed:info.killed, crit:info.crit, blocked:info.blocked, pct:pct,
-    enemyName:e.name, enemyEmoji:e.emoji, boss:e.boss, enemyMax:e.max,
-    enemyBefore:enemyBefore, enemyAfter:Math.max(0,e.hp),
-    heroBefore:heroBefore, heroAfter:(G.inMission ? Math.max(0,G.php) : 100), free:!G.inMission,
-    theme:(G.inMission ? MISSIONS[G.missionIdx].topic : "free"), heroEmoji:heroEmoji(), heroLvl:heroLevel() };
-  updateArenaBars(); refreshSkillBtns(); updateRageUI();
-  return info;
+  mascotSay("Nhận thưởng nhiệm vụ <b>" + q.name + "</b>: +" + q.reward + " xu! Để dành xu trồng cây, xây nhà ở 🌻 Nông trại nhé!");
+  updateStats(); renderQuests();
 }
 
 /* ---------- audio player ---------- */
@@ -1791,15 +1440,15 @@ function renderMap(){
   if(cur===-1) cur = MISSIONS.length; /* all done */
   document.getElementById("journey").innerHTML = MISSIONS.map(function(m,i){
     var un = missionUnlocked(i), done = !!G.done[i];
-    var cls = "stop" + (m.boss ? " boss" : "") + (!un ? " locked" : "") + (i===cur ? " current" : "");
+    var cls = "stop" + (!un ? " locked" : "") + (i===cur ? " current" : "");
     var stars = G.stars[i] || 0;
     var status, btn;
     if(done){ status = "✔ ĐÃ CHINH PHỤC"; btn = '<button class="btn btn-ghost" data-mi="'+i+'">🔁 Chơi lại săn sao</button>'; }
-    else if(un){ status = m.boss ? "👑 BOSS ĐANG CHỜ" : (i===cur ? "📍 CHẶNG HIỆN TẠI" : "🔓 ĐÃ MỞ KHÓA"); btn = '<button class="btn '+(m.boss?"btn-boss":"btn-amber")+'" data-mi="'+i+'">▶ Vào chặng '+(i+1)+'</button>'; }
+    else if(un){ status = (i===cur ? "📍 CHẶNG HIỆN TẠI" : "🔓 ĐÃ MỞ KHÓA"); btn = '<button class="btn btn-amber" data-mi="'+i+'">▶ Vào chặng '+(i+1)+'</button>'; }
     else { status = "🔒 CHƯA MỞ KHÓA"; btn = '<button class="btn btn-ghost" data-locked="'+i+'">🔒 Qua chặng '+(i)+' để mở</button>'; }
     return '<div class="'+cls+'"><div class="node">'+m.icon+(done?'<span class="chk">✓</span>':'')+'</div>' +
       '<div class="scard"><div class="place">Chặng '+(i+1)+' • '+m.place+'</div><h3>'+m.name+'</h3><p>'+m.desc+'</p>' +
-      '<div class="sfoot"><span class="sstars">'+starStr(stars)+'</span><span class="sreward">'+status+' • 6 câu • 6 bước: Làm quen → Ghi nhớ → Phản xạ → Câu nói thêm → Câu nói thêm 2 → 👑 Boss Câu nói khó • 🎁 xu &amp; sao khi qua chặng</span>'+btn+'</div></div></div>';
+      '<div class="sfoot"><span class="sstars">'+starStr(stars)+'</span><span class="sreward">'+status+' • 6 câu • 6 bước: Làm quen → Ghi nhớ → Phản xạ → Câu nói thêm → Câu nói thêm 2 → ⭐ Câu nói khó • 🎁 xu &amp; sao khi qua chặng</span>'+btn+'</div></div></div>';
   }).join("");
   var j = document.getElementById("journey");
   j.querySelectorAll("[data-mi]").forEach(function(b){
@@ -1818,65 +1467,64 @@ function renderMap(){
 /* ---------- mission flow ---------- */
 function buildPlan(m){
   var items = DATA.filter(function(d){ return d.topic===m.topic; });
-  /* Thang độ khó 6 bước cố định trong mỗi chặng: 1 Làm quen (Nghe & Chọn) → 2 Ghi nhớ (Xếp từ) → 3 Phản xạ (Nói) → 4 Câu nói thêm (Nói tiếp câu mới) → 5 Câu nói thêm 2 (Nói thêm câu mới) → 6 👑 Boss Câu nói khó (Nói câu dài/khó nhất chặng) */
+  /* Thang độ khó 6 bước cố định trong mỗi chặng: 1 Làm quen (Nghe & Chọn) → 2 Ghi nhớ (Xếp từ) → 3 Phản xạ (Nói) → 4 Câu nói thêm (Nói tiếp câu mới) → 5 Câu nói thêm 2 (Nói thêm câu mới) → 6 ⭐ Câu nói khó (Nói câu dài/khó nhất chặng) */
   return STEP_INFO.map(function(s,k){ return { item: items[k], mode: s.mode, step:k+1, stepLabel:s.label, stepShort:s.short, stepDesc:s.desc }; });
 }
 function loadMission(i, scroll){
   var gc0 = document.getElementById("gameCard"); if(gc0) gc0.style.display = "";
   G.inMission = true; G.missionIdx = i; G.plan = buildPlan(MISSIONS[i]);
-  G.q = 0; G.php = 100; G.shield = false; G.heals = 0; G.enemy = null; G.combo = 0; G.mCorrect = 0; G.mAnswered = 0; state.locked = false; G.rage = 0;
+  G.q = 0; G.mCorrect = 0; G.mAnswered = 0; G.mPct = 0; state.locked = false;
   resetPlayBoost(); /* vào chặng mới: âm lượng phát trở về mức gốc ×1.0 */
   prefetchMissionAudio(); /* tải trước + giải mã sẵn cả 6 file của chặng ở nền (tuần tự) — vào câu nào bấm nghe cũng phát ngay */
   renderBriefing();
   if(scroll) scrollToExercise();
 }
 function exitToFree(){
-  G.inMission = false; G.missionIdx = -1; state.locked = false; updateMHud();
+  G.inMission = false; G.missionIdx = -1; state.locked = false;
 }
 function renderBriefing(){
   var m = MISSIONS[G.missionIdx];
   stopAllPlayback(); /* dừng cả buffer lẫn thẻ <audio> dự phòng */
-  document.getElementById("arena").style.display = "none";
-  document.getElementById("qMeta").textContent = (m.boss ? "👑 BOSS BATTLE" : "🗺️ CHẶNG " + (G.missionIdx+1)) + " — " + m.place.toUpperCase();
+  document.getElementById("qMeta").textContent = "🗺️ CHẶNG " + (G.missionIdx+1) + " — " + m.place.toUpperCase();
   document.getElementById("qCount").textContent = "Nhiệm vụ chờ xuất phát";
   document.getElementById("qProg").style.width = "0%";
   document.getElementById("qPlane").style.left = "2%";
-  updateMHud();
-  mascotSay(m.boss ? "Đây là chặng cuối của học kỳ 1! Hít sâu, tự tin lên — em làm được!" : "Chặng " + (G.missionIdx+1) + ": " + m.name + ". Đi đúng 6 bước: Làm quen → Ghi nhớ → Phản xạ → Câu nói thêm → Câu nói thêm 2 → 👑 Boss Câu nói khó. Giữ HP ≥ 70 để ăn 3 ⭐ nhé!");
+  mascotSay("Chặng " + (G.missionIdx+1) + ": " + m.name + ". Đi đúng 6 bước: Làm quen → Ghi nhớ → Phản xạ → Câu nói thêm → Câu nói thêm 2 → ⭐ Câu nói khó. Đạt độ chính xác trung bình từ 85% để ăn 3 ⭐ nhé!");
   var best = G.stars[G.missionIdx] || 0;
   stage.innerHTML = '<div class="brief"><div class="bic">' + m.icon + '</div>' +
     '<div class="bplace">Chặng ' + (G.missionIdx+1) + ' • ' + m.place + '</div><h2>' + m.name + '</h2><p>' + m.desc + '</p>' +
     (best ? '<p style="margin-top:10px">Kỷ lục chặng này: <span class="sstars" style="font-size:21px">' + starStr(best) + '</span></p>' : '') +
-    '<div class="actions" style="justify-content:center"><button class="btn ' + (m.boss ? "btn-boss" : "btn-amber") + '" id="startBtn" style="font-size:17px;padding:14px 28px">' + (m.boss ? "🧧 THÁCH ĐẤU BOSS TẾT" : "🚀 Bắt đầu chặng " + (G.missionIdx+1)) + '</button></div></div>';
+    '<div class="actions" style="justify-content:center"><button class="btn btn-amber" id="startBtn" style="font-size:17px;padding:14px 28px">🚀 Bắt đầu chặng ' + (G.missionIdx+1) + '</button></div></div>';
   document.getElementById("startBtn").addEventListener("click", function(){ sfx("unlock"); renderQuestion(); });
 }
 function renderMissionComplete(){
   var m = MISSIONS[G.missionIdx];
   stopAllPlayback(); /* dừng cả buffer lẫn thẻ <audio> dự phòng */
-  document.getElementById("arena").style.display = "none";
-  var stars = G.php >= 70 ? 3 : (G.php >= 35 ? 2 : 1);
+  var avg = G.mAnswered ? Math.round(G.mPct / G.mAnswered) : 0;
+  var stars = avg >= 85 ? 3 : (avg >= 60 ? 2 : 1);
   var firstTime = !G.done[G.missionIdx];
   G.done[G.missionIdx] = true;
   if(!G.stars[G.missionIdx] || stars > G.stars[G.missionIdx]) G.stars[G.missionIdx] = stars;
   var bonus = stars * 15 + 10; G.coins += bonus;
   F.seeds += 2; /* nông trại v2: xong chặng +2 hạt giống */
-  if(G.php >= 100) unlockAch("perfect");
-  if(m.boss) unlockAch("boss");
+  if(avg >= 100) unlockAch("perfect");
+  if(G.missionIdx === MISSIONS.length - 1) unlockAch("tetfinal");
   var allDone = MISSIONS.every(function(_,i){ return !!G.done[i]; });
   if(allDone) unlockAch("world");
   Q.stages++; renderQuests();
   sfx("win"); confetti();
-  document.getElementById("qMeta").textContent = "🏁 MISSION COMPLETE — HOÀN THÀNH CHẶNG";
+  document.getElementById("qMeta").textContent = "🏁 HOÀN THÀNH CHẶNG";
   document.getElementById("qCount").textContent = "Chặng " + (G.missionIdx+1) + " / " + MISSIONS.length;
   document.getElementById("qProg").style.width = "100%";
   document.getElementById("qPlane").style.left = "98%";
-  mascotSay(allDone && m.boss ? "KHÔNG THỂ TIN ĐƯỢC! Em đã học xong 6 Unit đầu của lớp 6 và hạ gục Boss Tết! Ngôi sao tiếng Anh là đây! 🌟" : "Chặng " + (G.missionIdx+1) + " xong! " + (stars===3 ? "HP còn cao chót vót — em giỏi quá!" : "Qua chặng rồi! Chơi lại, giữ HP cao hơn để săn đủ 3 ⭐ nhé."));
+  var isLast = G.missionIdx === MISSIONS.length - 1;
+  mascotSay(allDone && isLast ? "KHÔNG THỂ TIN ĐƯỢC! Em đã học xong 6 Unit đầu của lớp 6! Ngôi sao tiếng Anh là đây! 🌟" : "Chặng " + (G.missionIdx+1) + " xong! " + (stars===3 ? "Độ chính xác cao chót vót — em giỏi quá!" : "Qua chặng rồi! Chơi lại, làm chính xác hơn để săn đủ 3 ⭐ nhé."));
   var next = G.missionIdx + 1;
   var hasNext = next < MISSIONS.length;
-  var title = m.boss ? "🧧 BOSS TẾT ĐÃ GỤC NGÃ!" : "Chặng hoàn thành! 🎉";
-  stage.innerHTML = '<div class="result"><div class="big">' + (m.boss ? "🏆" : m.icon) + '</div><h2>' + title + '</h2>' +
+  var title = isLast ? "Chặng cuối hoàn thành! 🏆" : "Chặng hoàn thành! 🎉";
+  stage.innerHTML = '<div class="result"><div class="big">' + (isLast ? "🏆" : m.icon) + '</div><h2>' + title + '</h2>' +
     '<div class="stars">' + starStr(stars) + '</div>' +
-    '<p style="color:var(--muted)">Đúng <b style="color:var(--ink)">' + G.mCorrect + '/' + G.plan.length + '</b> câu (' + G.plan.length + ' bước) • HP còn lại: <b style="color:var(--ink)">' + Math.max(0,G.php) + '/100 ❤️</b> • Thưởng chặng: <b style="color:var(--ink)">🪙 +' + bonus + ' xu • 🌱 +2 hạt giống</b> • Tổng: <b style="color:var(--ink)">' + state.xp + ' XP</b></p>' +
+    '<p style="color:var(--muted)">Đúng <b style="color:var(--ink)">' + G.mCorrect + '/' + G.plan.length + '</b> câu (' + G.plan.length + ' bước) • Độ chính xác trung bình: <b style="color:var(--ink)">' + avg + '%</b> • Thưởng chặng: <b style="color:var(--ink)">🪙 +' + bonus + ' xu • 🌱 +2 hạt giống</b> • Tổng: <b style="color:var(--ink)">' + state.xp + ' XP</b></p>' +
     (allDone ? '<p style="max-width:520px;margin:10px auto;color:var(--muted)">Em đã học xong toàn bộ Học kỳ 1 lớp 6! 🏅 Hãy chơi lại các chặng để săn đủ 18 ⭐ và ôn bài mỗi ngày nhé.</p>' :
       '<p style="max-width:520px;margin:10px auto;color:var(--muted)">' + (firstTime && hasNext ? "Chặng tiếp theo — <b>" + MISSIONS[next].name + "</b> — đã mở khóa trên bản đồ! 🔓" : "Chơi lại chặng này để nâng sao, hoặc tiến tới chặng tiếp theo.") + '</p>') +
     '<div class="actions" style="justify-content:center">' +
@@ -1886,24 +1534,8 @@ function renderMissionComplete(){
   if(hasNext) document.getElementById("nextMissionBtn").addEventListener("click", function(){ loadMission(next, false); });
   document.getElementById("replayBtn").addEventListener("click", function(){ loadMission(G.missionIdx, false); });
   document.getElementById("mapBtn").addEventListener("click", function(){ document.getElementById("journey").scrollIntoView({behavior:"smooth"}); });
-  renderMap(); updateStats(); updateMHud();
+  renderMap(); updateStats();
 }
-function renderMissionFail(){
-  var m = MISSIONS[G.missionIdx];
-  stopAllPlayback(); /* dừng cả buffer lẫn thẻ <audio> dự phòng */
-  document.getElementById("arena").style.display = "none";
-  sfx("bad");
-  document.getElementById("qMeta").textContent = "💔 MISSION FAILED — HP VỀ 0";
-  document.getElementById("qCount").textContent = "Chặng " + (G.missionIdx+1) + " chưa qua";
-  mascotSay("HP về 0 rồi, nhưng không sao hết! Nghe lại các câu mẫu của chặng này trong Thư viện bên dưới rồi quay lại chơi tiếp — Cô Echo tin em làm được! 💪");
-  stage.innerHTML = '<div class="result"><div class="big">💔</div><h2>Kiệt sức rồi!</h2>' +
-    '<p style="color:var(--muted);max-width:520px;margin:10px auto">Em đã đúng <b style="color:var(--ink)">' + G.mCorrect + '/' + G.mAnswered + '</b> câu trong chặng <b style="color:var(--ink)">' + m.name + '</b>. XP kiếm được vẫn giữ nguyên — chỉ cần qua chặng là mở khóa tiếp. Mẹo cho lần sau: đúng từ 70% trở lên quái không phản công được, và nhớ để dành xu mua 🧪 Bình máu + 🛡️ Khiên phép cho trận Boss. Luyện lại các mẫu câu của chặng này trong Thư viện bên dưới, rồi thử lại với 100 HP đầy nhé!</p>' +
-    '<div class="actions" style="justify-content:center"><button class="btn btn-amber" id="retryBtn">🔁 Thử lại chặng này</button><button class="btn btn-ghost" id="mapBtn2">🗺️ Về bản đồ</button></div></div>';
-  document.getElementById("retryBtn").addEventListener("click", function(){ loadMission(G.missionIdx, false); });
-  document.getElementById("mapBtn2").addEventListener("click", function(){ document.getElementById("journey").scrollIntoView({behavior:"smooth"}); });
-  updateMHud();
-}
-
 /* ---------- auto-scroll to the TOP OF THE EXERCISE on every new question ---------- */
 /* Đích cuộn số 1 là dòng TIÊU ĐỀ BÀI .instruction — dòng này ghi rõ "Bước 1/5 …
    Bước 5/5 · Câu nói thêm 2" + loại bài, để bé (và bố mẹ) luôn NHÌN THẤY mình đang
@@ -1929,10 +1561,10 @@ function startRound(){
   exitToFree();
   var p = pool();
   state.queue = shuffle(p).slice(0, Math.min(10, p.length));
-  state.idx = 0; state.locked = false; G.combo = 0; G.rage = 0;
+  state.idx = 0; state.locked = false;
   resetPlayBoost(); /* vòng luyện mới: âm lượng phát trở về mức gốc ×1.0 */
   for(var qi=0; qi<state.queue.length; qi++) queuePrefetch(state.queue[qi].audio); /* tải trước tuần tự cả vòng luyện ở nền */
-  mascotSay("Vào sân tập nào! Nghe bằng tai, xếp từ bằng tay, nói thật to. Sai cũng không mất HP đâu — khiên luyện tập chặn hết, cứ thử hết mình nhé!");
+  mascotSay("Vào sân tập nào! Nghe bằng tai, xếp từ bằng tay, nói thật to. Sai cũng không sao đâu — cứ thử hết mình nhé!");
   renderQuestion();
 }
 function header(){
@@ -1954,7 +1586,6 @@ function header(){
     document.getElementById("qPlane").style.left = Math.min(98, Math.max(2, pct2)) + "%";
     document.getElementById("qMeta").textContent = state.review ? "📕 ÔN TẬP CÂU SAI • " + labels[state.mode] : "🏋️ SÂN TẬP • " + labels[state.mode];
   }
-  updateMHud();
 }
 function nextBtnHTML(){
   var last = G.inMission ? (G.q+1 >= G.plan.length) : (state.idx+1 >= state.queue.length);
@@ -1963,7 +1594,6 @@ function nextBtnHTML(){
 function advance(){
   state.locked = false;
   if(G.inMission){
-    if(G.php <= 0){ renderMissionFail(); scrollToExercise(); return; }
     G.q++;
     if(G.q >= G.plan.length){ renderMissionComplete(); scrollToExercise(); return; }
     renderQuestion(); return;
@@ -1975,7 +1605,7 @@ function advance(){
    Sau khi chấm xong 1 câu, nội dung nhận xét (vốn ghi vào hộp #fb dưới câu hỏi)
    được GIỮ LẠI trong pendingFb và hộp inline bị dọn sạch — nhận xét KHÔNG còn
    hiện ở dưới trang nữa. showFbPopup() mở popup nổi NGAY khi trả lời xong
-   (không còn hoạt cảnh đánh nhau chen giữa): 3 giây đầu không có ✕, không có
+   (không có bước trung gian chen giữa): 3 giây đầu không có ✕, không có
    nút qua bài, chỉ đếm ngược; đủ 3 giây mới hiện ✕ + "Bài kế tiếp →",
    bấm nút nào cũng đóng popup và qua câu mới (advance) như luồng cũ. */
 var pendingFb = null, fbpIv = null;
@@ -1995,7 +1625,7 @@ function bindNext(){
   if(fb){ fb.className = "feedback"; fb.innerHTML = ""; fb.style.display = "none"; }
   var slot = document.getElementById("nextSlot"); if(slot) slot.innerHTML = "";
   updateStats();
-  /* Không còn hoạt cảnh đánh nhau sau mỗi câu nữa: mở popup nhận xét NGAY */
+  /* Mở popup nhận xét NGAY khi trả lời xong */
   showFbPopup();
 }
 function closeFbPopup(){
@@ -2036,7 +1666,6 @@ function renderQuestion(){
   else { item = state.queue[state.idx]; mode = state.mode; }
   G.curMode = mode;
   header();
-  setupBattle();
   if(mode==="listen") renderListen(item);
   else if(mode==="tiles") renderTiles(item);
   else renderSpeak(item);
@@ -2069,7 +1698,7 @@ function renderListen(item){
       if(ok) state.doneIds[item.id]=true;
       var fb = document.getElementById("fb");
       fb.className = "feedback show " + (ok?"good":"bad");
-      fb.innerHTML = (ok ? '<span class="score">🎉 Chính xác! +'+res.gained+' XP'+multNote(res)+'</span><br>Nghĩa: '+item.vi : '<span class="score">Chưa đúng rồi!</span><br>Câu đúng là: <b>'+item.en+'</b><br>Nghĩa: '+item.vi) + '<div class="tip" style="margin-bottom:0"><b>💡 Mẹo phát âm:</b> '+item.focus+'</div>';
+      fb.innerHTML = (ok ? '<span class="score">🎉 Chính xác! +'+res.gained+' XP'+""+'</span><br>Nghĩa: '+item.vi : '<span class="score">Chưa đúng rồi!</span><br>Câu đúng là: <b>'+item.en+'</b><br>Nghĩa: '+item.vi) + '<div class="tip" style="margin-bottom:0"><b>💡 Mẹo phát âm:</b> '+item.focus+'</div>';
       document.getElementById("nextSlot").innerHTML = nextBtnHTML(); bindNext(); updateStats();
     });
   });
@@ -2143,7 +1772,7 @@ function renderTiles(item){
     var res = scoreQuestion(pct);
     if(pct >= 70) state.doneIds[item.id] = true;
     fb.className = "feedback show " + (pct >= 70 ? "good" : "bad"); fb.style.background = "";
-    fb.innerHTML = '<span class="score">' + (pct >= 100 ? "🏆 Xếp đúng hết! " : pct >= 70 ? "🎉 Rất tốt! " : pct >= 40 ? "💪 Khá rồi! " : "🌱 Cố lên! ") + pct + '% đúng • +' + res.gained + ' XP' + multNote(res) + '</span>' +
+    fb.innerHTML = '<span class="score">' + (pct >= 100 ? "🏆 Xếp đúng hết! " : pct >= 70 ? "🎉 Rất tốt! " : pct >= 40 ? "💪 Khá rồi! " : "🌱 Cố lên! ") + pct + '% đúng • +' + res.gained + ' XP' + "" + '</span>' +
       '<div class="diff">Câu đúng: ' + diffHtml + '</div><div style="margin-top:6px">Nghĩa: ' + item.vi + '</div><div class="tip" style="margin-bottom:0"><b>💡 Mẹo:</b> ' + item.focus + '</div>';
     document.getElementById("nextSlot").innerHTML = nextBtnHTML(); bindNext(); updateStats();
   });
@@ -2152,17 +1781,17 @@ function renderTiles(item){
 /* ---------- MODE 3: speak ---------- */
 function renderSpeak(item){
   var sup = ('webkitSpeechRecognition' in window) || ('SpeechRecognition' in window);
-  var h = '<p class="instruction">' + (G.inMission && G.plan[G.q] ? '👑 ' + G.plan[G.q].stepLabel + ' — ' : '') + '🎙️ Nghe mẫu rồi nói lại câu này</p>';
+  var h = '<p class="instruction">' + (G.inMission && G.plan[G.q] ? G.plan[G.q].stepLabel + ' — ' : '') + '🎙️ Nghe mẫu rồi nói lại câu này</p>';
   h += playerHTML(item);
   h += '<p class="target" id="targetTxt">'+item.en+'</p><p class="vi">🇻🇳 '+item.vi+'</p>';
   h += vocabHTML(item);
   if(sup){
-    h += '<div class="actions"><button class="btn btn-mic" id="micBtn">🎙️ Bấm để nói</button><button class="btn btn-ghost" id="skipBtn">Bỏ qua câu này' + (G.inMission ? " (quái đánh trả!)" : "") + '</button></div>';
+    h += '<div class="actions"><button class="btn btn-mic" id="micBtn">🎙️ Bấm để nói</button><button class="btn btn-ghost" id="skipBtn">Bỏ qua câu này' + "" + '</button></div>';
     h += '<p class="sub" id="micStatus" style="margin-top:10px">Nhờ bố mẹ hoặc thầy cô cho phép dùng micro khi trình duyệt hỏi nhé. Nói to và rõ từng từ.</p>';
   } else {
     h += '<div class="feedback show" style="background:var(--amber-bg);border:1.5px solid #F59E0B">🎙️ Trình duyệt này <b>không hỗ trợ chấm nói bằng micro</b> (thường gặp trên Safari iPhone/iPad, Firefox hoặc khi mở link trong Zalo). Đừng lo — em vẫn luyện nói được bằng 2 cách bên dưới, hoặc mở game bằng <b>Chrome / Edge</b> để dùng micro chấm điểm tự động.</div>';
     h += '<div style="margin-top:12px"><b>🪞 Cách 1 — Tự nghe lại &amp; Tự chấm:</b><p class="sub" style="margin:4px 0 8px">Bấm ▶ nghe mẫu (nút 🔁 Nghe lại bao nhiêu lần cũng được), nói to theo mẫu vài lần, tự so với câu mẫu ở trên rồi chọn đúng mức của mình — cô tin em chấm thật nhé!</p><div class="actions" style="margin-top:0"><button class="btn btn-primary" id="self100">😄 Em nói đúng hết!</button><button class="btn btn-amber" id="self50">🙂 Em nói được một nửa</button><button class="btn btn-ghost" id="self0">🌱 Em chưa thuộc — tính chưa đạt</button></div></div>';
-    h += '<div style="margin-top:14px"><b>🧩 Cách 2 — Chuyển sang Xếp từ:</b><p class="sub" style="margin:4px 0 8px">Luyện đúng câu này bằng cách chạm xếp thẻ từ — vẫn ra đòn đánh quái như thường!</p><div class="actions" style="margin-top:0"><button class="btn btn-primary" id="toTilesBtn">🧩 Luyện câu này bằng Xếp từ</button><button class="btn btn-ghost" id="skipBtn">Bỏ qua câu này →</button></div></div>';
+    h += '<div style="margin-top:14px"><b>🧩 Cách 2 — Chuyển sang Xếp từ:</b><p class="sub" style="margin:4px 0 8px">Luyện đúng câu này bằng cách chạm xếp thẻ từ — vẫn chấm điểm như thường!</p><div class="actions" style="margin-top:0"><button class="btn btn-primary" id="toTilesBtn">🧩 Luyện câu này bằng Xếp từ</button><button class="btn btn-ghost" id="skipBtn">Bỏ qua câu này →</button></div></div>';
   }
   h += '<div class="tip"><b>💡 Mẹo phát âm:</b> '+item.focus+'</div>';
   h += '<div class="feedback" id="fb"></div><div id="nextSlot"></div>';
@@ -2177,7 +1806,7 @@ function renderSpeak(item){
       if(pct>=70) state.doneIds[item.id]=true;
       var fb2 = document.getElementById("fb");
       fb2.className = "feedback show " + (pct>=70 ? "good" : "bad");
-      fb2.innerHTML = '<span class="score">' + (pct>=100 ? "🏆 Tự chấm: nói đúng hết! " : pct>=50 ? "💪 Tự chấm: được một nửa! " : "🌱 Tự chấm: chưa thuộc — nghe mẫu thêm rồi nói lại ở câu sau nhé! ") + pct + '% • +' + res.gained + ' XP' + multNote(res) + '</span><div style="margin-top:6px">Câu mẫu: <b>' + item.en + '</b> — Nghĩa: ' + item.vi + '</div><div class="tip" style="margin-bottom:0"><b>💡 Mẹo phát âm:</b> ' + item.focus + '</div>';
+      fb2.innerHTML = '<span class="score">' + (pct>=100 ? "🏆 Tự chấm: nói đúng hết! " : pct>=50 ? "💪 Tự chấm: được một nửa! " : "🌱 Tự chấm: chưa thuộc — nghe mẫu thêm rồi nói lại ở câu sau nhé! ") + pct + '% • +' + res.gained + ' XP' + "" + '</span><div style="margin-top:6px">Câu mẫu: <b>' + item.en + '</b> — Nghĩa: ' + item.vi + '</div><div class="tip" style="margin-bottom:0"><b>💡 Mẹo phát âm:</b> ' + item.focus + '</div>';
       document.getElementById("nextSlot").innerHTML = nextBtnHTML(); bindNext(); updateStats();
       mascotSay(pct>=70 ? "Tự chấm trung thực là giỏi lắm! Lần sau mở bằng Chrome/Edge để micro chấm tự động cho em nhé." : "Không sao! Nghe lại mẫu bằng nút 🔁 rồi nói theo thật to — lần sau sẽ thuộc thôi.");
     };
@@ -2186,7 +1815,7 @@ function renderSpeak(item){
     if(s50) s50.addEventListener("click", function(){ selfScore(50); });
     if(s0) s0.addEventListener("click", function(){ selfScore(0); });
     var tt2 = document.getElementById("toTilesBtn");
-    if(tt2) tt2.addEventListener("click", function(){ if(state.locked) return; renderTiles(item); mascotSay("Chuyển sang Xếp từ rồi! Nghe mẫu rồi chạm các thẻ từ theo đúng thứ tự nhé — vẫn đánh quái bình thường!"); });
+    if(tt2) tt2.addEventListener("click", function(){ if(state.locked) return; renderTiles(item); mascotSay("Chuyển sang Xếp từ rồi! Nghe mẫu rồi chạm các thẻ từ theo đúng thứ tự nhé — vẫn tính điểm bình thường!"); });
     return;
   }
   var micBtn = document.getElementById("micBtn"), status = document.getElementById("micStatus");
@@ -2225,7 +1854,7 @@ function scoreSpeech(item, said){
   var missed = target.filter(function(w,i){ return !okFlags[i]; });
   var fb = document.getElementById("fb");
   fb.className = "feedback show " + (pct>=70?"good":"bad");
-  fb.innerHTML = '<span class="score">'+(pct>=90?"🏆 Phát âm xuất sắc! ":pct>=70?"🎉 Nói rất chuẩn! ":pct>=40?"💪 Khá tốt! ":"🌱 Nghe mẫu rồi nói lại nhé! ")+pct+'% • +'+res.gained+' XP'+multNote(res)+'</span>' +
+  fb.innerHTML = '<span class="score">'+(pct>=90?"🏆 Phát âm xuất sắc! ":pct>=70?"🎉 Nói rất chuẩn! ":pct>=40?"💪 Khá tốt! ":"🌱 Nghe mẫu rồi nói lại nhé! ")+pct+'% • +'+res.gained+' XP'+""+'</span>' +
     '<div class="heard">Máy nghe em nói: <b>“'+esc(said)+'”</b></div>' +
     (missed.length ? '<div style="margin-top:6px">Từ cần luyện thêm: <b>'+missed.join(", ")+'</b> — bấm ▶ nghe mẫu, nói chậm từng từ rồi nói cả câu.</div>' : '<div style="margin-top:6px">Em nói đúng mọi từ. Quá giỏi! 🌟</div>') +
     '<div class="tip" style="margin-bottom:0"><b>💡 Mẹo phát âm:</b> '+item.focus+'</div>';
@@ -2234,7 +1863,6 @@ function scoreSpeech(item, said){
 
 /* ---------- FREE PLAY RESULT ---------- */
 function renderResult(){
-  document.getElementById("arena").style.display = "none";
   document.getElementById("qCount").textContent = "Hoàn thành vòng luyện";
   document.getElementById("qProg").style.width = "100%";
   document.getElementById("qPlane").style.left = "98%";
@@ -2244,14 +1872,14 @@ function renderResult(){
   var stars = acc>=75 ? 3 : acc>=45 ? 2 : 1;
   var title = acc>=75 ? "Ngôi sao tiếng Anh lớp 6! 🌟🏆" : acc>=45 ? "Học rất chắc! 💪" : "Khởi đầu tốt — luyện tiếp nào! 🌱";
   var msg = acc>=75 ? "Tai nghe nhạy, xếp từ nhanh, nói rõ ràng. Em đang tiến bộ như một học sinh giỏi tiếng Anh rồi đó!" : acc>=45 ? "Em đã nắm được phần lớn các câu. Chơi lại vòng này, luyện thêm những câu sai để đạt 3 sao nhé." : "Đừng nản — nghe tiếng Anh là kỹ năng lên chậm mà chắc. Nghe lại thư viện 36 câu bên dưới rồi chơi vòng mới nhé.";
-  mascotSay("Vòng luyện xong! Combo cao nhất em đạt được: ×" + (G.bestCombo>=5?3:(G.bestCombo>=3?2:1)) + " (" + G.bestCombo + " đúng liên tiếp). Giờ quay lại bản đồ học Unit tiếp theo nào!");
+  mascotSay("Vòng luyện xong! Chuỗi đúng dài nhất của em: " + state.bestStreak + " câu liên tiếp. Giờ quay lại bản đồ học Unit tiếp theo nào!");
   stage.innerHTML = '<div class="result"><div class="big">🎓</div><h2>'+title+'</h2><div class="stars">'+starStr(stars)+'</div>' +
     '<p style="color:var(--muted)">Tổng điểm: <b style="color:var(--ink)">'+state.xp+' XP</b> • Chuỗi đúng dài nhất: <b style="color:var(--ink)">'+state.bestStreak+' 🔥</b> • Đã luyện <b style="color:var(--ink)">'+Object.keys(state.doneIds).length+'/36</b> mẫu câu</p>' +
     '<p style="max-width:520px;margin:10px auto;color:var(--muted)">'+msg+'</p>' +
     '<div class="actions" style="justify-content:center"><button class="btn btn-amber" id="againBtn">🔁 Luyện vòng mới</button><button class="btn btn-primary" id="mapBtn3">🗺️ Về bản đồ hành trình</button></div></div>';
   document.getElementById("againBtn").addEventListener("click", startRound);
   document.getElementById("mapBtn3").addEventListener("click", function(){ document.getElementById("journey").scrollIntoView({behavior:"smooth"}); });
-  updateStats(); updateMHud();
+  updateStats();
 }
 
 /* ---------- LIBRARY ---------- */
@@ -2334,20 +1962,16 @@ document.querySelectorAll("#topics .chip").forEach(function(c){
 /* ===== MẸO BÍ MẬT (v3, chỉ Ellie biết — KHÔNG hiện hướng dẫn trong UI) ===== */
 /* Bấm xen kẽ 🌻 Nông trại → 🎯 Nhiệm vụ săn thưởng, mỗi tab 3 lần (tổng 6 lần
    liên tiếp: farm, quests, farm, quests, farm, quests) để mở kho bí mật:
-   nước, hạt giống, xu, bình máu, khiên phép đều về 9999. Bấm tab khác thì
+   nước, hạt giống, xu đều về 9999. Bấm tab khác thì
    đếm lại từ đầu. */
 var _cheatSeq = 0;
 var _cheatPat = ["farm", "quests", "farm", "quests", "farm", "quests"];
 function _cheatOpenStash(){
   if(typeof F.water !== "number") F.water = 0;
   if(typeof F.seeds !== "number") F.seeds = 0;
-  if(!G.bag) G.bag = {potion:0, shield:0};
-  if(typeof G.bag.potion !== "number") G.bag.potion = 0;
-  if(typeof G.bag.shield !== "number") G.bag.shield = 0;
   F.water = 9999; F.seeds = 9999; G.coins = 9999;
-  G.bag.potion = 9999; G.bag.shield = 9999;
   sfx("unlock");
-  mascotSay("Suỵt… 🤫 Cô Echo vừa mở kho bí mật! Nước, hạt giống, xu, bình máu và khiên phép đều đầy ắp 9999 rồi — tha hồ trồng trọt nhé! 🌻✨");
+  mascotSay("Suỵt… 🤫 Cô Echo vừa mở kho bí mật! Nước, hạt giống và xu đều đầy ắp 9999 rồi — tha hồ trồng trọt nhé! 🌻✨");
   showPop("🎁 Kho bí mật: +9999 tất cả!", "coin");
   renderFarm(); updateStats(); saveProgress();
 }

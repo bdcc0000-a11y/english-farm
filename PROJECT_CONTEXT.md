@@ -4,7 +4,8 @@ Cập nhật: 2026-12-08. Nguồn duy nhất: repo local + kiểm tra trực ti�
 
 ## 1. Overview
 - English Farm — Nông Trại Tiếng Anh Lớp 6. Tài liệu nghiên cứu phục vụ học Tiếng Anh lớp 6.
-- Global Success, học kỳ 1, Unit 1–6. 36 câu mẫu, mỗi Unit 6 câu, câu cuối mỗi Unit là Boss.
+- Global Success, học kỳ 1, Unit 1–6. 36 câu mẫu, mỗi Unit 6 câu, câu cuối mỗi Unit là ⭐ Câu nói khó.
+- Thuần học tập (từ 2026-12-08): không còn hệ thống chiến đấu. Đi hết 6 bước là hoàn thành chặng; sao tính theo độ chính xác trung bình của chặng (≥85% = 3 sao, ≥60% = 2 sao, còn lại 1 sao).
 - Chế độ: Nghe & Chọn, Nghe & Xếp từ, Nói & Chấm điểm.
 - Phụ: bản đồ 6 chặng, nhiệm vụ, huy hiệu, thư viện 36 câu, nông trại thư giãn.
 - Tiến trình lưu tự động trên trình duyệt của người học (local).
@@ -18,11 +19,12 @@ Cập nhật: 2026-12-08. Nguồn duy nhất: repo local + kiểm tra trực ti�
 - HTML/CSS/JavaScript. Không thư viện ngoài, không dependency cài thêm.
 
 ## 4. Kiến trúc
-- `index.html` (~2.445 dòng, ~1 MB): dữ liệu + giao diện + logic trong một file.
+- `index.html` (~2.080 dòng, ~1 MB): dữ liệu + giao diện + logic trong một file.
 - Mảng `DATA`: 36 câu, mỗi câu có `id`, `topic`, `audio`, `voice`, `en`, `vi`, `vocab`, `focus`.
 - Âm thanh: file MP3 rời tại `assets/audio/gXX.mp3`, trang tham chiếu đúng 36/36 đường dẫn (đã kiểm tra bằng script, 2026-12-08).
 - `<audio id="player">` phát file nghe của câu đang học.
-- Chấm điểm tập trung tại `scoreQuestion(pct)` (đúng khi pct ≥ 70). Sổ câu sai móc tại đây qua `trackWrong(correct)`: biến toàn cục `W` (id -> {n, last, ok}), lưu trong save qua khóa `wrong`. Phiên ôn `startReview()` tái dùng flow sân tập tự do (state.queue + state.review=true).
+- Chấm điểm tập trung tại `scoreQuestion(pct)` (đúng khi pct ≥ 70; XP phẳng 20/10/4 theo đúng/một nửa/sai, không còn nhân hệ số nào). Sổ câu sai móc tại đây qua `trackWrong(correct)`: biến toàn cục `W` (id -> {n, last, ok}), lưu trong save qua khóa `wrong`. Phiên ôn `startReview()` tái dùng flow sân tập tự do (state.queue + state.review=true).
+- Độ chính xác chặng: `G.mPct` cộng pct từng câu trong `scoreQuestion` khi đang ở chặng; `renderMissionComplete` tính avg = mPct/mAnswered để xếp sao. Nhiệm vụ câu khó đếm qua `Q.hard` (đạt ≥70% ở bước cuối chặng), lưu qua khóa `qHard`. Save cũ có field chiến đấu thừa (bag/kills/qKills/bestCombo...) được bỏ qua khi nạp.
 - Tiến trình: `SAVE_KEY = "englishQuestLop6SaveV1"` (localStorage). Xuất/nhập = base64 của JSON save, có kiểm tra hợp lệ (parse + có khóa `xp`) trước khi ghi.
 - Offline: `sw.js` (precache core, cache-first cho MP3, network-first cho HTML) + `manifest.webmanifest` + `icon.svg`, đăng ký bằng đường dẫn tương đối `sw.js`.
 
@@ -61,6 +63,7 @@ Cập nhật: 2026-12-08. Nguồn duy nhất: repo local + kiểm tra trực ti�
 ## 11. Current milestone
 - Milestone "đủ 36/36 âm thanh + chạy thật trên Pages": HOÀN THÀNH 2026-12-08.
 - Milestone "3 nâng cấp: đồng bộ giọng + Sổ câu sai + tiến trình/offline": HOÀN THÀNH 2026-12-08 (commits `d280227`, `ad45998` và commit bước 3).
+- Milestone "gỡ toàn bộ hệ thống chiến đấu": HOÀN THÀNH 2026-12-08 — gỡ arena/HP/Nộ/Túi đồ/quái/hiệu ứng đánh + màn thua theo HP; sao đổi sang độ chính xác (≥85/≥60); quest q_kills→q_hard, q_combo→q_streak (theo bestStreak); huy hiệu slay→steps100, combo3→streak5, bossslayer→hardline, boss→tetfinal, perfect đổi tiêu chí avg 100% (giữ nguyên 8 huy hiệu, 4 nhiệm vụ). Kiểm chứng: node --check OK, test headless jsdom chạy trọn 1 chặng (27 assert PASS, gồm nạp save cũ có field combat, sổ câu sai vào/ra đúng), grep text hiển thị sạch các chuỗi chiến đấu.
 
 ## 12. Next tasks
 - [ ] Học kỳ 2: Unit 7–12 (Television, Sports and Games, Cities of the World, Our Houses in the Future, Our Greener World, Robots) — thêm 36 câu + audio cùng cặp giọng Aria/Helio, mở khóa dần các chặng 7–12 (dữ liệu Unit 7–12 đã có sẵn trong mảng `UNITS`, đang đánh dấu "sắp có").
