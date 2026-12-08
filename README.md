@@ -20,7 +20,7 @@ Chế độ Nói cần Chrome/Edge và micro.
 ## Ghi chú kỹ thuật
 
 - File hiện tại: 2.306 dòng, khoảng 1 MB, không cần build, không cần cài thêm thư viện.
-- Âm thanh: đã có 18/36 file tại `assets/audio/g01.mp3`–`g18.mp3`, tách từ bản English Quest (âm thanh nhúng dạng base64 trong file HTML). 18 câu còn lại (các câu mở rộng và Boss: g19, g20, g28, g29, g37, g38, g46, g47, g55, g56, g64, g65, g73–g78) chưa có file nghe.
+- Âm thanh: đã đủ 36/36 file tại `assets/audio/`. Trong đó g01–g18 tách từ bản English Quest (âm thanh nhúng dạng base64 trong file HTML); 18 file còn lại (g19, g20, g28, g29, g37, g38, g46, g47, g55, g56, g64, g65, g73–g78) được tạo bằng TTS ngày 2026-12-08 với giọng nữ và giọng nam Mỹ, tốc độ chậm cho học sinh lớp 6.
 - Phiên bản trong file: English Farm v5 (08/12/2026), kèm các lớp giao diện tới v17 cho điện thoại.
 
 ## Trạng thái
