@@ -75,6 +75,8 @@ Cập nhật: 2026-12-08. Nguồn duy nhất: repo local + kiểm tra trực ti�
 
 - 2026-12-08: thanh nghe rút gọn còn 1 hàng theo ảnh user gạch đỏ: bỏ sóng âm, bỏ khối thông tin giọng đọc/trình độ + dòng hướng dẫn + dòng đếm lần nghe; nút nghe lại chỉ còn icon 🔁 to tròn ngang nút phát; phone không xuống hàng nữa.
 
+- 2026-12-08: sửa tiếp lỗi "câu 5–6 nhỏ xíu" (user báo lại): đo lại cả 36 file — mean_volume đều −16,1…−17,6 dB, file câu 5–6 KHÔNG hề nhỏ hơn câu 1–4 → lỗi nằm ở đường phát sau micro, không phải file. Thêm `resetAudioOutput()`: mỗi khi micro đóng (rec.onend/onerror) thì đóng hẳn AudioContext cũ (context đã chạy qua phiên thu bị iOS bóp nhỏ đầu ra, resume() không cứu được) và dựng context mới dưới phiên "playback"; cache buffer giữ nguyên. Test riêng test-audio.js 9/9 + bộ chính 19/19.
+
 ## 12. Next tasks
 - [ ] Học kỳ 2: Unit 7–12 (Television, Sports and Games, Cities of the World, Our Houses in the Future, Our Greener World, Robots) — thêm 36 câu + audio cùng cặp giọng Aria/Helio, mở khóa dần các chặng 7–12 (dữ liệu Unit 7–12 đã có sẵn trong mảng `UNITS`, đang đánh dấu "sắp có").
 - [ ] Nghe thử thực tế trên điện thoại: kiểm tra Sổ câu sai, xuất/nhập tiến trình và chế độ offline sau khi Pages cập nhật.

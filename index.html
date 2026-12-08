@@ -1221,6 +1221,13 @@ function ensureBufCtx(){
   }catch(e){ _bufFailed = true; _bufCtx = null; _bufGain = null; _bufComp = null; return false; }
 }
 function ensurePlayRoute(){ forcePlaybackSession(); ensureBufCtx(); }
+function resetAudioOutput(){ /* MICRO VỪA ĐÓNG → DỰNG LẠI ĐƯỜNG PHÁT (bản sửa 2026-12-08 cho lỗi "câu 5–6 nhỏ xíu"):
+   Trên iOS, AudioContext nào đã chạy qua phiên thu (play-and-record) thì bị máy BÓP NHỎ TIẾNG ở đầu ra và resume() không cứu được — file tiếng đo lại vẫn chuẩn (−16 dB đều cả 36 file), lỗi nằm ở đường phát sau micro: càng qua nhiều câu Nói (câu 3, 4) thì tới câu 5–6 tiếng càng nhỏ xíu. Cách cứu đáng tin là ĐÓNG HẲN context cũ và dựng context MỚI dưới phiên "playback" vừa khôi phục. AudioBuffer đã giải mã dùng chung được cho mọi context nên cache _bufCache giữ nguyên, không phải tải/giải mã lại. */
+  forcePlaybackSession();
+  stopBufferPlayback();
+  if(_bufCtx){ var old = _bufCtx; _bufCtx = null; _bufGain = null; _bufComp = null; try{ if(old.close) old.close(); }catch(e){} }
+  ensureBufCtx(); /* dựng ngay context mới dưới phiên phát để lần phát tới không phải chờ */
+}
 /* ---------- GIẢI MÃ KỂ CẢ TRƯỚC CÚ CHẠM ĐẦU (OfflineAudioContext) ----------
    AudioContext chính bị iOS khóa cho tới thao tác chạm đầu tiên, nên trước đó
    nó có thể ở trạng thái suspended. decodeAudioData trên context chính lúc
@@ -1861,8 +1868,8 @@ function renderSpeak(item){
     try{
       rec = new Rec(); rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 1;
       rec.onstart = function(){ _micActive = true; listening = true; micBtn.classList.add("rec"); micBtn.textContent = "🔴 Đang nghe… bấm để dừng"; status.textContent = "Đang nghe — nói câu tiếng Anh ở trên ngay bây giờ…"; };
-      rec.onend = function(){ _micActive = false; listening = false; micBtn.classList.remove("rec"); micBtn.textContent = "🎙️ Nói lại lần nữa"; ensurePlayRoute(); }; /* micro vừa đóng: ghim lại chế độ phát + mở lại context ngay, để câu kế tiếp không bị nhỏ tiếng */
-      rec.onerror = function(e){ _micActive = false; listening=false; micBtn.classList.remove("rec"); micBtn.textContent="🎙️ Bấm để nói"; ensurePlayRoute();
+      rec.onend = function(){ _micActive = false; listening = false; micBtn.classList.remove("rec"); micBtn.textContent = "🎙️ Nói lại lần nữa"; resetAudioOutput(); }; /* micro vừa đóng: dựng lại đường phát (context mới dưới phiên phát) để câu kế tiếp không bị nhỏ tiếng */
+      rec.onerror = function(e){ _micActive = false; listening=false; micBtn.classList.remove("rec"); micBtn.textContent="🎙️ Bấm để nói"; resetAudioOutput();
         if(e.error==="not-allowed" || e.error==="service-not-allowed" || e.error==="audio-capture"){
           showSpeakFallback("Micro đang bị chặn. Hãy bấm biểu tượng ổ khóa/micro trên thanh địa chỉ, cho phép micro rồi bấm nói lại — hoặc luyện bằng 2 cách bên dưới, vẫn tính điểm như thường.");
         } else {
