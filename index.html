@@ -513,7 +513,7 @@ html.eq-phone #stage .instruction{scroll-margin-top:205px}
     <div class="lib" id="wrongList"></div>
   </section>
 
-  <footer>English Farm — Nông Trại Tiếng Anh Lớp 6 — Global Success • Giọng Mỹ đọc chậm • Chế độ Nói cần Chrome/Edge + micro • Tiến trình được lưu tự động trên máy này • Bản A9<br>
+  <footer>English Farm — Nông Trại Tiếng Anh Lớp 6 — Global Success • Giọng Mỹ đọc chậm • Chế độ Nói cần Chrome/Edge + micro • Tiến trình được lưu tự động trên máy này • Bản A10<br>
   <button id="howToBtn" aria-expanded="false" style="margin-top:10px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:12.5px;min-height:38px">❓ Cách chơi</button>
   <div id="howToPanel" hidden style="max-width:560px;margin:10px auto 0;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13.5px;color:var(--ink)">
     <p style="margin:0 0 6px"><b>Mỗi chặng đi 8 bước:</b> 1️⃣ Làm quen — 🎧 Nghe &amp; Chọn • 2️⃣ Ghi nhớ — 🧩 Nghe &amp; Xếp thẻ từ • 3️⃣ Phản xạ — 🎙️ Nói to câu mẫu • 4️⃣ Câu nói thêm — 🎙️ Nói tiếp một câu mới • 5️⃣ Câu nói thêm 2 — 🎙️ Nói thêm một câu mới nữa • ⭐ 6️⃣ Câu nói khó — 🎙️ Nói câu dài và khó nhất của chặng • 🧠 7️⃣ Ôn ngữ pháp — 3 câu trắc nghiệm nhanh chốt điểm ngữ pháp của chặng • 💬 8️⃣ Trò chuyện — cô Echo hỏi, em trả lời bằng giọng nói, 3 lượt hỏi đáp.</p>
@@ -780,29 +780,29 @@ var GRAMMAR = {
 /* ---------- ĐỐI THOẠI VỚI CÔ ECHO (Bước 8) — 3 lượt hỏi/đáp theo unit. Cô hỏi bằng giọng máy của trình duyệt (speechSynthesis), bé đáp bằng micro; chấm theo TỪ KHOÁ bắt được trong câu trả lời (keys = các từ chấp nhận, need = số từ khoá tối thiểu để đạt). Không máy chủ, không AI ngoài — kịch bản cố định, an toàn cho học sinh. ---------- */
 var CHAT = {
  u1:[
-  {q:"Hello! What's your name?", qVi:"Chào em! Em tên là gì?", sample:"My name is Mai.", keys:["name","i'm","i am"], need:1, praise:"Nice to meet you! 🌟", retry:"Hãy trả lời: “My name is ...” nhé."},
-  {q:"What class are you in?", qVi:"Em học lớp nào?", sample:"I'm in class 6A.", keys:["class","6","six"], need:1, praise:"Great! Class 6 sounds fun! 🎒", retry:"Hãy nói: “I'm in class 6A.”"},
-  {q:"What's your favourite subject?", qVi:"Môn học yêu thích của em là gì?", sample:"My favourite subject is English.", keys:["english","maths","math","music","art","science","history","geography","literature","sport"], need:1, praise:"Wonderful choice! 📚", retry:"Kể tên một môn học nhé, ví dụ: English, Maths, Music..."}],
+  {q:"Hello! What's your name?", audio:"assets/audio/g115.mp3", qVi:"Chào em! Em tên là gì?", sample:"My name is Mai.", keys:["name","i'm","i am"], need:1, praise:"Nice to meet you! 🌟", retry:"Hãy trả lời: “My name is ...” nhé."},
+  {q:"What class are you in?", audio:"assets/audio/g116.mp3", qVi:"Em học lớp nào?", sample:"I'm in class 6A.", keys:["class","6","six"], need:1, praise:"Great! Class 6 sounds fun! 🎒", retry:"Hãy nói: “I'm in class 6A.”"},
+  {q:"What's your favourite subject?", audio:"assets/audio/g117.mp3", qVi:"Môn học yêu thích của em là gì?", sample:"My favourite subject is English.", keys:["english","maths","math","music","art","science","history","geography","literature","sport"], need:1, praise:"Wonderful choice! 📚", retry:"Kể tên một môn học nhé, ví dụ: English, Maths, Music..."}],
  u2:[
-  {q:"Where do you live?", qVi:"Em sống ở đâu?", sample:"I live in a small town.", keys:["live","town","city","village","street","house","apartment","in"], need:1, praise:"Lovely place! 🏡", retry:"Hãy bắt đầu bằng: “I live in ...”"},
-  {q:"How many rooms are there in your house?", qVi:"Nhà em có mấy phòng?", sample:"There are five rooms.", keys:["one","two","three","four","five","six","seven","eight","rooms","room"], need:1, praise:"Wow, a nice house! 🏠", retry:"Hãy nói: “There are ... rooms.”"},
-  {q:"What's your favourite room?", qVi:"Phòng em thích nhất là phòng nào?", sample:"My favourite room is the living room.", keys:["living room","bedroom","kitchen","bathroom","room"], need:1, praise:"That's my favourite too! 🛋️", retry:"Chọn một phòng nhé: living room, bedroom, kitchen..."}],
+  {q:"Where do you live?", audio:"assets/audio/g118.mp3", qVi:"Em sống ở đâu?", sample:"I live in a small town.", keys:["live","town","city","village","street","house","apartment","in"], need:1, praise:"Lovely place! 🏡", retry:"Hãy bắt đầu bằng: “I live in ...”"},
+  {q:"How many rooms are there in your house?", audio:"assets/audio/g119.mp3", qVi:"Nhà em có mấy phòng?", sample:"There are five rooms.", keys:["one","two","three","four","five","six","seven","eight","rooms","room"], need:1, praise:"Wow, a nice house! 🏠", retry:"Hãy nói: “There are ... rooms.”"},
+  {q:"What's your favourite room?", audio:"assets/audio/g120.mp3", qVi:"Phòng em thích nhất là phòng nào?", sample:"My favourite room is the living room.", keys:["living room","bedroom","kitchen","bathroom","room"], need:1, praise:"That's my favourite too! 🛋️", retry:"Chọn một phòng nhé: living room, bedroom, kitchen..."}],
  u3:[
-  {q:"What's your best friend's name?", qVi:"Bạn thân của em tên là gì?", sample:"My best friend's name is Lan.", keys:["name","friend","is"], need:1, praise:"What a nice name! 💛", retry:"Hãy nói tên bạn ấy: “My best friend's name is ...”"},
-  {q:"What does your friend look like?", qVi:"Bạn ấy trông như thế nào?", sample:"She has long black hair.", keys:["hair","tall","short","long","black","brown","eyes","beautiful","handsome","thin"], need:1, praise:"She sounds lovely! 🌸", retry:"Kể một nét của bạn ấy nhé: long black hair, tall..."},
-  {q:"What do you do with your friend?", qVi:"Em và bạn thường làm gì cùng nhau?", sample:"We play games together.", keys:["play","read","study","football","games","music","swim","watch","together"], need:1, praise:"Friends are the best! ⚽", retry:"Ví dụ: “We play games together.”"}],
+  {q:"What's your best friend's name?", audio:"assets/audio/g121.mp3", qVi:"Bạn thân của em tên là gì?", sample:"My best friend's name is Lan.", keys:["name","friend","is"], need:1, praise:"What a nice name! 💛", retry:"Hãy nói tên bạn ấy: “My best friend's name is ...”"},
+  {q:"What does your friend look like?", audio:"assets/audio/g122.mp3", qVi:"Bạn ấy trông như thế nào?", sample:"She has long black hair.", keys:["hair","tall","short","long","black","brown","eyes","beautiful","handsome","thin"], need:1, praise:"She sounds lovely! 🌸", retry:"Kể một nét của bạn ấy nhé: long black hair, tall..."},
+  {q:"What do you do with your friend?", audio:"assets/audio/g123.mp3", qVi:"Em và bạn thường làm gì cùng nhau?", sample:"We play games together.", keys:["play","read","study","football","games","music","swim","watch","together"], need:1, praise:"Friends are the best! ⚽", retry:"Ví dụ: “We play games together.”"}],
  u4:[
-  {q:"What's near your house?", qVi:"Gần nhà em có gì?", sample:"There is a park near my house.", keys:["park","market","school","shop","store","bakery","cinema","hospital","near"], need:1, praise:"A great neighbourhood! 🌳", retry:"Kể một nơi gần nhà: a park, a market, a school..."},
-  {q:"How do you go to school?", qVi:"Em đến trường bằng gì?", sample:"I go to school by bike.", keys:["bike","bus","walk","foot","car","motorbike","by"], need:1, praise:"Good for you! 🚲", retry:"Hãy nói: “I go to school by bike / by bus / on foot.”"},
-  {q:"What do you like about your neighbourhood?", qVi:"Em thích điều gì ở khu phố của mình?", sample:"I like the quiet park.", keys:["like","quiet","friendly","people","park","clean","beautiful","peaceful"], need:1, praise:"I like it too! 😊", retry:"Ví dụ: “I like the friendly people.”"}],
+  {q:"What's near your house?", audio:"assets/audio/g124.mp3", qVi:"Gần nhà em có gì?", sample:"There is a park near my house.", keys:["park","market","school","shop","store","bakery","cinema","hospital","near"], need:1, praise:"A great neighbourhood! 🌳", retry:"Kể một nơi gần nhà: a park, a market, a school..."},
+  {q:"How do you go to school?", audio:"assets/audio/g125.mp3", qVi:"Em đến trường bằng gì?", sample:"I go to school by bike.", keys:["bike","bus","walk","foot","car","motorbike","by"], need:1, praise:"Good for you! 🚲", retry:"Hãy nói: “I go to school by bike / by bus / on foot.”"},
+  {q:"What do you like about your neighbourhood?", audio:"assets/audio/g126.mp3", qVi:"Em thích điều gì ở khu phố của mình?", sample:"I like the quiet park.", keys:["like","quiet","friendly","people","park","clean","beautiful","peaceful"], need:1, praise:"I like it too! 😊", retry:"Ví dụ: “I like the friendly people.”"}],
  u5:[
-  {q:"What's your favourite place in Viet Nam?", qVi:"Nơi em thích nhất ở Việt Nam là đâu?", sample:"My favourite place is Ha Long Bay.", keys:["bay","beach","mountain","island","lake","river","waterfall","ha long","da lat","hue","sa pa","place"], need:1, praise:"A beautiful choice! 🏝️", retry:"Kể một nơi nổi tiếng nhé: Ha Long Bay, Da Lat..."},
-  {q:"What must you bring when you travel?", qVi:"Khi đi du lịch em phải mang theo gì?", sample:"I must bring a camera.", keys:["bring","camera","map","water","hat","backpack","must","sunscreen"], need:1, praise:"Smart traveller! 🎒", retry:"Ví dụ: “I must bring a camera.”"},
-  {q:"Where do you want to travel this summer?", qVi:"Hè này em muốn đi du lịch ở đâu?", sample:"I want to travel to Da Nang.", keys:["travel","go","visit","want","beach","city","da nang","nha trang"], need:1, praise:"Have a great trip! ✈️", retry:"Hãy nói: “I want to travel to ...”"}],
+  {q:"What's your favourite place in Viet Nam?", audio:"assets/audio/g127.mp3", qVi:"Nơi em thích nhất ở Việt Nam là đâu?", sample:"My favourite place is Ha Long Bay.", keys:["bay","beach","mountain","island","lake","river","waterfall","ha long","da lat","hue","sa pa","place"], need:1, praise:"A beautiful choice! 🏝️", retry:"Kể một nơi nổi tiếng nhé: Ha Long Bay, Da Lat..."},
+  {q:"What must you bring when you travel?", audio:"assets/audio/g128.mp3", qVi:"Khi đi du lịch em phải mang theo gì?", sample:"I must bring a camera.", keys:["bring","camera","map","water","hat","backpack","must","sunscreen"], need:1, praise:"Smart traveller! 🎒", retry:"Ví dụ: “I must bring a camera.”"},
+  {q:"Where do you want to travel this summer?", audio:"assets/audio/g129.mp3", qVi:"Hè này em muốn đi du lịch ở đâu?", sample:"I want to travel to Da Nang.", keys:["travel","go","visit","want","beach","city","da nang","nha trang"], need:1, praise:"Have a great trip! ✈️", retry:"Hãy nói: “I want to travel to ...”"}],
  u6:[
-  {q:"What do you do at Tet?", qVi:"Ngày Tết em làm gì?", sample:"I visit my grandparents.", keys:["visit","grandparents","family","eat","clean","decorate","lucky money","watch"], need:1, praise:"Tet is so special! 🧧", retry:"Ví dụ: “I visit my grandparents.”"},
-  {q:"What food do you eat at Tet?", qVi:"Tết em ăn món gì?", sample:"I eat banh chung.", keys:["banh chung","chung","fruit","sweets","candy","chicken","rice","eat"], need:1, praise:"Yummy! I love Tet food! 🍬", retry:"Kể một món Tết nhé: banh chung, sweets, fruit..."},
-  {q:"Do you like Tet? Why?", qVi:"Em có thích Tết không? Vì sao?", sample:"Yes, I do. I get lucky money.", keys:["yes","like","love","lucky money","family","happy"], need:1, praise:"Happy New Year! 🎆", retry:"Hãy nói: “Yes, I do. I like Tet because ...”"}]
+  {q:"What do you do at Tet?", audio:"assets/audio/g130.mp3", qVi:"Ngày Tết em làm gì?", sample:"I visit my grandparents.", keys:["visit","grandparents","family","eat","clean","decorate","lucky money","watch"], need:1, praise:"Tet is so special! 🧧", retry:"Ví dụ: “I visit my grandparents.”"},
+  {q:"What food do you eat at Tet?", audio:"assets/audio/g131.mp3", qVi:"Tết em ăn món gì?", sample:"I eat banh chung.", keys:["banh chung","chung","fruit","sweets","candy","chicken","rice","eat"], need:1, praise:"Yummy! I love Tet food! 🍬", retry:"Kể một món Tết nhé: banh chung, sweets, fruit..."},
+  {q:"Do you like Tet? Why?", audio:"assets/audio/g132.mp3", qVi:"Em có thích Tết không? Vì sao?", sample:"Yes, I do. I get lucky money.", keys:["yes","like","love","lucky money","family","happy"], need:1, praise:"Happy New Year! 🎆", retry:"Hãy nói: “Yes, I do. I like Tet because ...”"}]
 };
 var MISSIONS = [
  {topic:"u1", icon:"🎒", place:"Unit 1 • Global Success", name:"My New School — Trường mới của em",
@@ -1352,7 +1352,7 @@ function decodeBuf(ab){
   });
 }
 /* Nguồn phát tiếng RIÊNG trên CDN (jsDelivr phân phối từ chính repo GitHub, ghim ở commit f77f72d — commit chứa bản MP3 đã chuẩn hoá): máy chủ riêng, có biên toàn cầu + CORS *, tiếng tải nhanh và ổn định hơn để chung với trang. CDN lỗi thì tự lùi về file ngay trên trang như cũ, không bao giờ mất tiếng vì CDN. Ghim commit nên nội dung không bao giờ bị thay giữa chừng; khi nào thay bộ file tiếng thì cập nhật mã ghim này. */
-var AUDIO_CDN = "https://cdn.jsdelivr.net/gh/bdcc0000-a11y/english-farm@f77f72d/";
+var AUDIO_CDN = "https://cdn.jsdelivr.net/gh/bdcc0000-a11y/english-farm@ec0a2f6/"; /* ghim commit ec0a2f6: đủ 54 file (36 câu mẫu + 18 câu hỏi cô Echo g115–g132) */
 function fetchAudioAB(url){
   return fetch(AUDIO_CDN + url).then(function(r){ if(!r.ok) throw new Error("CDN HTTP " + r.status); return r.arrayBuffer(); })
     .catch(function(){
@@ -1873,6 +1873,10 @@ function speakTTS(text){ /* giọng máy có sẵn trong trình duyệt đọc c
   }catch(e){}
 }
 function stopTTS(){ try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){} }
+function playEchoQuestion(ex){ /* câu hỏi của cô Echo: phát MP3 giọng Aria chuẩn như 36 câu mẫu (g115–g132); chỉ khi không có file mới lùi về giọng máy của trình duyệt */
+  if(ex && ex.audio){ try{ playLibraryElement(ex.audio); return; }catch(e){} }
+  if(ex) speakTTS(ex.q);
+}
 function echoBubble(t){ return '<div style="display:flex;gap:8px;margin:8px 0;align-items:flex-start"><div style="font-size:24px">🦉</div><div style="background:var(--surface2);border:1px solid var(--line);border-radius:14px;border-top-left-radius:4px;padding:9px 13px;max-width:82%;font-size:15.5px"><b>Cô Echo:</b> ' + t + '</div></div>'; }
 function studentBubble(t){ return '<div style="display:flex;gap:8px;margin:8px 0;justify-content:flex-end"><div style="background:var(--teal);color:#fff;border-radius:14px;border-top-right-radius:4px;padding:9px 13px;max-width:82%;font-size:15.5px"><b>Em:</b> ' + esc(t) + '</div><div style="font-size:24px">🧑‍🎓</div></div>'; }
 function chatLogHTML(){ return G.chatLog.map(function(en){ return echoBubble(en.q) + studentBubble(en.said) + echoBubble(en.reply); }).join(""); }
@@ -1916,8 +1920,8 @@ function renderChat(entry){
   stage.innerHTML = h;
   wireChatMic(ex);
   var tb = document.getElementById("chatTtsBtn");
-  if(tb) tb.addEventListener("click", function(){ speakTTS(ex.q); });
-  setTimeout(function(){ speakTTS(ex.q); }, 350);
+  if(tb) tb.addEventListener("click", function(){ playEchoQuestion(ex); });
+  setTimeout(function(){ playEchoQuestion(ex); }, 350);
 }
 function wireChatMic(ex){ /* cùng khuôn với micro ở bước Nói: xin quyền qua getUserMedia trước, chuyển phiên thu trước, ĐÓNG phiên ngay khi có kết quả, micro hỏng thì mở tự chấm */
   var micBtn = document.getElementById("chatMicBtn"), status = document.getElementById("chatStatus");
@@ -1980,11 +1984,13 @@ function vocabHTML(item){
 function renderTiles(item){
   var targetWords = item.en.replace(/[.!?]/g,"").split(" ");
   var tiles = shuffle(targetWords.map(function(w,i){ return { w:w, i:i }; }));
+  tiles.forEach(function(t,k){ t.k = k; }); /* nhớ vị trí thẻ trong kho để trả ĐÚNG 1 thẻ về khi bé chạm bỏ từ đã xếp */
   var picked = [];
   var h = '<p class="instruction">' + (G.inMission && G.plan[G.q] ? G.plan[G.q].stepLabel + ' — ' : '') + '🧩 Nghe &amp; chạm thẻ từ theo đúng thứ tự</p>';
   h += playerHTML(item);
   h += vocabHTML(item);
   h += '<div class="answerbox" id="answerBox"><span class="empty">Câu của em sẽ hiện ở đây… chạm các thẻ từ bên dưới 👇</span></div>';
+  h += '<p class="sub" style="margin-top:6px">💡 Xếp nhầm một từ? Cứ chạm vào chính từ đó ở trên là nó quay về kho — các từ khác giữ nguyên, không phải xếp lại từ đầu.</p>';
   h += '<div class="tiles" id="tileBox">';
   tiles.forEach(function(t,k){ h += '<button class="tile" data-k="' + k + '">' + t.w + '</button>'; });
   h += '</div>';
@@ -1994,8 +2000,19 @@ function renderTiles(item){
   var fb = document.getElementById("fb");
   var box = document.getElementById("answerBox");
   function redraw(){
-    box.innerHTML = picked.length ? picked.map(function(p){ return '<span class="aw">' + p.w + '</span>'; }).join("") : '<span class="empty">Câu của em sẽ hiện ở đây… chạm các thẻ từ bên dưới 👇</span>';
+    box.innerHTML = picked.length ? picked.map(function(p,pi){ return '<span class="aw" data-pi="' + pi + '" title="Chạm để bỏ từ này ra" style="cursor:pointer">' + p.w + '</span>'; }).join("") : '<span class="empty">Câu của em sẽ hiện ở đây… chạm các thẻ từ bên dưới 👇</span>';
   }
+  box.addEventListener("click", function(e){ /* chạm 1 từ đã xếp → chỉ từ đó quay về kho, phần đã xếp đúng giữ nguyên */
+    if(state.locked) return;
+    var s = e.target && e.target.closest ? e.target.closest(".aw") : null;
+    if(!s) return;
+    var pi = parseInt(s.getAttribute("data-pi"),10);
+    if(isNaN(pi) || !picked[pi]) return;
+    var removed = picked.splice(pi,1)[0];
+    tileBtns.forEach(function(b){ if(parseInt(b.getAttribute("data-k"),10) === removed.k) b.classList.remove("used"); });
+    tone(330,0,.06,"sine",.05);
+    redraw();
+  });
   var tileBtns = stage.querySelectorAll(".tile");
   tileBtns.forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -2300,7 +2317,7 @@ function fillChkInfo(){
   var el = document.getElementById("chkInfo"); if(!el) return;
   var ses = "máy không cho biết";
   try{ if(navigator.audioSession) ses = navigator.audioSession.type; }catch(e){}
-  el.textContent = "📱 Máy đang dùng: " + navigator.userAgent + " • Chế độ âm thanh: " + ses + " • Bản game: A9";
+  el.textContent = "📱 Máy đang dùng: " + navigator.userAgent + " • Chế độ âm thanh: " + ses + " • Bản game: A10";
 }
 var _cs1 = document.getElementById("chkSnd1"), _cs6 = document.getElementById("chkSnd6");
 if(_cs1) _cs1.addEventListener("click", function(){ fillChkInfo(); playLibraryElement("assets/audio/g01.mp3"); });
