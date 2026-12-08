@@ -513,10 +513,10 @@ html.eq-phone #stage .instruction{scroll-margin-top:205px}
     <div class="lib" id="wrongList"></div>
   </section>
 
-  <footer>English Farm — Nông Trại Tiếng Anh Lớp 6 — Global Success • Giọng Mỹ đọc chậm • Chế độ Nói cần Chrome/Edge + micro • Tiến trình được lưu tự động trên máy này • Bản A8<br>
+  <footer>English Farm — Nông Trại Tiếng Anh Lớp 6 — Global Success • Giọng Mỹ đọc chậm • Chế độ Nói cần Chrome/Edge + micro • Tiến trình được lưu tự động trên máy này • Bản A9<br>
   <button id="howToBtn" aria-expanded="false" style="margin-top:10px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:12.5px;min-height:38px">❓ Cách chơi</button>
   <div id="howToPanel" hidden style="max-width:560px;margin:10px auto 0;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13.5px;color:var(--ink)">
-    <p style="margin:0 0 6px"><b>Mỗi chặng đi 7 bước:</b> 1️⃣ Làm quen — 🎧 Nghe &amp; Chọn • 2️⃣ Ghi nhớ — 🧩 Nghe &amp; Xếp thẻ từ • 3️⃣ Phản xạ — 🎙️ Nói to câu mẫu • 4️⃣ Câu nói thêm — 🎙️ Nói tiếp một câu mới • 5️⃣ Câu nói thêm 2 — 🎙️ Nói thêm một câu mới nữa • ⭐ 6️⃣ Câu nói khó — 🎙️ Nói câu dài và khó nhất của chặng • 🧠 7️⃣ Ôn ngữ pháp — 3 câu trắc nghiệm nhanh chốt điểm ngữ pháp của chặng.</p>
+    <p style="margin:0 0 6px"><b>Mỗi chặng đi 8 bước:</b> 1️⃣ Làm quen — 🎧 Nghe &amp; Chọn • 2️⃣ Ghi nhớ — 🧩 Nghe &amp; Xếp thẻ từ • 3️⃣ Phản xạ — 🎙️ Nói to câu mẫu • 4️⃣ Câu nói thêm — 🎙️ Nói tiếp một câu mới • 5️⃣ Câu nói thêm 2 — 🎙️ Nói thêm một câu mới nữa • ⭐ 6️⃣ Câu nói khó — 🎙️ Nói câu dài và khó nhất của chặng • 🧠 7️⃣ Ôn ngữ pháp — 3 câu trắc nghiệm nhanh chốt điểm ngữ pháp của chặng • 💬 8️⃣ Trò chuyện — cô Echo hỏi, em trả lời bằng giọng nói, 3 lượt hỏi đáp.</p>
     <p style="margin:0 0 6px"><b>Cách tính điểm:</b> đúng từ 70% là qua câu • đúng 100% = điểm cao nhất, cộng nhiều XP nhất • câu nào chưa đúng sẽ vào 📕 Sổ câu sai để ôn lại sau. Trả lời xong mỗi câu, đọc kỹ popup nhận xét của cô 3 giây rồi mới qua câu tiếp.</p>
     <p style="margin:0"><b>Tính sao:</b> theo độ chính xác trung bình của cả chặng — từ 85% trở lên = 3 ⭐ • từ 60% = 2 ⭐ • còn lại 1 ⭐. Đi hết 6 bước là hoàn thành chặng, không có thua giữa chừng.</p>
   </div><br>
@@ -741,13 +741,14 @@ var DATA = [
 ];
 
 var STEP_INFO = [
- {mode:"listen", label:"Bước 1/7 · Làm quen", short:"Bước 1 · Làm quen", desc:"🎧 Nghe & Chọn — nhận diện âm thanh và nghĩa"},
- {mode:"tiles", label:"Bước 2/7 · Ghi nhớ cấu trúc", short:"Bước 2 · Ghi nhớ", desc:"🧩 Nghe & Xếp thẻ từ — nhớ cấu trúc câu"},
- {mode:"speak", label:"Bước 3/7 · Phản xạ", short:"Bước 3 · Phản xạ", desc:"🎙️ Nói to câu mẫu — phản xạ thật"},
- {mode:"speak", label:"Bước 4/7 · Phản xạ · Câu nói thêm", short:"Bước 4 · Câu nói thêm", desc:"🎙️ Nói to câu mẫu mới — câu nói thêm"},
- {mode:"speak", label:"Bước 5/7 · Phản xạ · Câu nói thêm 2", short:"Bước 5 · Câu nói thêm 2", desc:"🎙️ Nói to câu mẫu mới — câu nói thêm 2"},
- {mode:"speak", label:"Bước 6/7 · ⭐ Câu nói khó", short:"⭐ Câu nói khó", desc:"🎙️ Nói to câu mẫu KHÓ NHẤT của chặng — câu chốt của chặng, nói chuẩn là được nhiều điểm nhất"},
- {mode:"grammar", label:"Bước 7/7 · Ôn ngữ pháp", short:"Bước 7 · Ôn ngữ pháp", desc:"🧠 Chọn dạng đúng của từ — chốt điểm ngữ pháp của chặng bằng 3 câu nhanh"}
+ {mode:"listen", label:"Bước 1/8 · Làm quen", short:"Bước 1 · Làm quen", desc:"🎧 Nghe & Chọn — nhận diện âm thanh và nghĩa"},
+ {mode:"tiles", label:"Bước 2/8 · Ghi nhớ cấu trúc", short:"Bước 2 · Ghi nhớ", desc:"🧩 Nghe & Xếp thẻ từ — nhớ cấu trúc câu"},
+ {mode:"speak", label:"Bước 3/8 · Phản xạ", short:"Bước 3 · Phản xạ", desc:"🎙️ Nói to câu mẫu — phản xạ thật"},
+ {mode:"speak", label:"Bước 4/8 · Phản xạ · Câu nói thêm", short:"Bước 4 · Câu nói thêm", desc:"🎙️ Nói to câu mẫu mới — câu nói thêm"},
+ {mode:"speak", label:"Bước 5/8 · Phản xạ · Câu nói thêm 2", short:"Bước 5 · Câu nói thêm 2", desc:"🎙️ Nói to câu mẫu mới — câu nói thêm 2"},
+ {mode:"speak", label:"Bước 6/8 · ⭐ Câu nói khó", short:"⭐ Câu nói khó", desc:"🎙️ Nói to câu mẫu KHÓ NHẤT của chặng — câu chốt của chặng, nói chuẩn là được nhiều điểm nhất"},
+ {mode:"grammar", label:"Bước 7/8 · Ôn ngữ pháp", short:"Bước 7 · Ôn ngữ pháp", desc:"🧠 Chọn dạng đúng của từ — chốt điểm ngữ pháp của chặng bằng 3 câu nhanh"},
+ {mode:"chat", label:"Bước 8/8 · Trò chuyện với cô Echo", short:"Bước 8 · Trò chuyện", desc:"💬 Cô Echo hỏi, em trả lời bằng giọng nói — 3 lượt hỏi đáp theo chủ đề chặng"}
 ];
 /* ---------- NGỮ PHÁP THEO UNIT (Global Success lớp 6) — Bước 7 mỗi chặng: 3 câu trắc nghiệm nhanh, mỗi câu 1 dòng giải thích ---------- */
 var GRAMMAR = {
@@ -775,6 +776,33 @@ var GRAMMAR = {
    {q:"You ___ study hard for the test.", opts:["shouldn’t","should","aren’t"], ans:1, explain:"Đưa lời khuyên việc nên làm: should = nên."},
    {q:"We need ___ eggs to make a cake.", opts:["any","a","some"], ans:2, explain:"Câu khẳng định dùng “some”: some eggs."},
    {q:"I don’t have ___ money today.", opts:["some","any","an"], ans:1, explain:"Câu phủ định (don’t) dùng “any”: any money."}]}
+};
+/* ---------- ĐỐI THOẠI VỚI CÔ ECHO (Bước 8) — 3 lượt hỏi/đáp theo unit. Cô hỏi bằng giọng máy của trình duyệt (speechSynthesis), bé đáp bằng micro; chấm theo TỪ KHOÁ bắt được trong câu trả lời (keys = các từ chấp nhận, need = số từ khoá tối thiểu để đạt). Không máy chủ, không AI ngoài — kịch bản cố định, an toàn cho học sinh. ---------- */
+var CHAT = {
+ u1:[
+  {q:"Hello! What's your name?", qVi:"Chào em! Em tên là gì?", sample:"My name is Mai.", keys:["name","i'm","i am"], need:1, praise:"Nice to meet you! 🌟", retry:"Hãy trả lời: “My name is ...” nhé."},
+  {q:"What class are you in?", qVi:"Em học lớp nào?", sample:"I'm in class 6A.", keys:["class","6","six"], need:1, praise:"Great! Class 6 sounds fun! 🎒", retry:"Hãy nói: “I'm in class 6A.”"},
+  {q:"What's your favourite subject?", qVi:"Môn học yêu thích của em là gì?", sample:"My favourite subject is English.", keys:["english","maths","math","music","art","science","history","geography","literature","sport"], need:1, praise:"Wonderful choice! 📚", retry:"Kể tên một môn học nhé, ví dụ: English, Maths, Music..."}],
+ u2:[
+  {q:"Where do you live?", qVi:"Em sống ở đâu?", sample:"I live in a small town.", keys:["live","town","city","village","street","house","apartment","in"], need:1, praise:"Lovely place! 🏡", retry:"Hãy bắt đầu bằng: “I live in ...”"},
+  {q:"How many rooms are there in your house?", qVi:"Nhà em có mấy phòng?", sample:"There are five rooms.", keys:["one","two","three","four","five","six","seven","eight","rooms","room"], need:1, praise:"Wow, a nice house! 🏠", retry:"Hãy nói: “There are ... rooms.”"},
+  {q:"What's your favourite room?", qVi:"Phòng em thích nhất là phòng nào?", sample:"My favourite room is the living room.", keys:["living room","bedroom","kitchen","bathroom","room"], need:1, praise:"That's my favourite too! 🛋️", retry:"Chọn một phòng nhé: living room, bedroom, kitchen..."}],
+ u3:[
+  {q:"What's your best friend's name?", qVi:"Bạn thân của em tên là gì?", sample:"My best friend's name is Lan.", keys:["name","friend","is"], need:1, praise:"What a nice name! 💛", retry:"Hãy nói tên bạn ấy: “My best friend's name is ...”"},
+  {q:"What does your friend look like?", qVi:"Bạn ấy trông như thế nào?", sample:"She has long black hair.", keys:["hair","tall","short","long","black","brown","eyes","beautiful","handsome","thin"], need:1, praise:"She sounds lovely! 🌸", retry:"Kể một nét của bạn ấy nhé: long black hair, tall..."},
+  {q:"What do you do with your friend?", qVi:"Em và bạn thường làm gì cùng nhau?", sample:"We play games together.", keys:["play","read","study","football","games","music","swim","watch","together"], need:1, praise:"Friends are the best! ⚽", retry:"Ví dụ: “We play games together.”"}],
+ u4:[
+  {q:"What's near your house?", qVi:"Gần nhà em có gì?", sample:"There is a park near my house.", keys:["park","market","school","shop","store","bakery","cinema","hospital","near"], need:1, praise:"A great neighbourhood! 🌳", retry:"Kể một nơi gần nhà: a park, a market, a school..."},
+  {q:"How do you go to school?", qVi:"Em đến trường bằng gì?", sample:"I go to school by bike.", keys:["bike","bus","walk","foot","car","motorbike","by"], need:1, praise:"Good for you! 🚲", retry:"Hãy nói: “I go to school by bike / by bus / on foot.”"},
+  {q:"What do you like about your neighbourhood?", qVi:"Em thích điều gì ở khu phố của mình?", sample:"I like the quiet park.", keys:["like","quiet","friendly","people","park","clean","beautiful","peaceful"], need:1, praise:"I like it too! 😊", retry:"Ví dụ: “I like the friendly people.”"}],
+ u5:[
+  {q:"What's your favourite place in Viet Nam?", qVi:"Nơi em thích nhất ở Việt Nam là đâu?", sample:"My favourite place is Ha Long Bay.", keys:["bay","beach","mountain","island","lake","river","waterfall","ha long","da lat","hue","sa pa","place"], need:1, praise:"A beautiful choice! 🏝️", retry:"Kể một nơi nổi tiếng nhé: Ha Long Bay, Da Lat..."},
+  {q:"What must you bring when you travel?", qVi:"Khi đi du lịch em phải mang theo gì?", sample:"I must bring a camera.", keys:["bring","camera","map","water","hat","backpack","must","sunscreen"], need:1, praise:"Smart traveller! 🎒", retry:"Ví dụ: “I must bring a camera.”"},
+  {q:"Where do you want to travel this summer?", qVi:"Hè này em muốn đi du lịch ở đâu?", sample:"I want to travel to Da Nang.", keys:["travel","go","visit","want","beach","city","da nang","nha trang"], need:1, praise:"Have a great trip! ✈️", retry:"Hãy nói: “I want to travel to ...”"}],
+ u6:[
+  {q:"What do you do at Tet?", qVi:"Ngày Tết em làm gì?", sample:"I visit my grandparents.", keys:["visit","grandparents","family","eat","clean","decorate","lucky money","watch"], need:1, praise:"Tet is so special! 🧧", retry:"Ví dụ: “I visit my grandparents.”"},
+  {q:"What food do you eat at Tet?", qVi:"Tết em ăn món gì?", sample:"I eat banh chung.", keys:["banh chung","chung","fruit","sweets","candy","chicken","rice","eat"], need:1, praise:"Yummy! I love Tet food! 🍬", retry:"Kể một món Tết nhé: banh chung, sweets, fruit..."},
+  {q:"Do you like Tet? Why?", qVi:"Em có thích Tết không? Vì sao?", sample:"Yes, I do. I get lucky money.", keys:["yes","like","love","lucky money","family","happy"], need:1, praise:"Happy New Year! 🎆", retry:"Hãy nói: “Yes, I do. I like Tet because ...”"}]
 };
 var MISSIONS = [
  {topic:"u1", icon:"🎒", place:"Unit 1 • Global Success", name:"My New School — Trường mới của em",
@@ -974,7 +1002,7 @@ function farmTick(){
 }
 
 var state = { mode:"listen", topic:"all", queue:[], idx:0, review:false, xp:0, streak:0, bestStreak:0, correct:0, answered:0, doneIds:{}, speed:1, locked:false };
-var G = { coins:0, inMission:false, missionIdx:-1, plan:[], q:0, gIdx:0, mCorrect:0, mAnswered:0, mPct:0, stars:{}, done:{}, ach:{}, curMode:"listen" };
+var G = { coins:0, inMission:false, missionIdx:-1, plan:[], q:0, gIdx:0, cIdx:0, chatLog:[], mCorrect:0, mAnswered:0, mPct:0, stars:{}, done:{}, ach:{}, curMode:"listen" };
 var player = document.getElementById("player");
 var stage = document.getElementById("stage");
 var currentAudio = null;
@@ -1551,12 +1579,13 @@ function buildPlan(m){
   var plan = STEP_INFO.map(function(s,k){ return { item: items[k] || null, mode: s.mode, step:k+1, stepLabel:s.label, stepShort:s.short, stepDesc:s.desc }; });
   plan[5].hard = true; /* ⭐ Câu nói khó — nhiệm vụ q_hard tính theo cờ này, KHÔNG theo vị trí cuối chặng nữa (cuối chặng nay là ngữ pháp) */
   plan[6].grammar = GRAMMAR[m.topic] || null;
+  plan[7].chat = CHAT[m.topic] || null;
   return plan;
 }
 function loadMission(i, scroll){
   var gc0 = document.getElementById("gameCard"); if(gc0) gc0.style.display = "";
   G.inMission = true; G.missionIdx = i; G.plan = buildPlan(MISSIONS[i]);
-  G.q = 0; G.gIdx = 0; G.mCorrect = 0; G.mAnswered = 0; G.mPct = 0; state.locked = false;
+  G.q = 0; G.gIdx = 0; G.cIdx = 0; G.chatLog = []; G.mCorrect = 0; G.mAnswered = 0; G.mPct = 0; state.locked = false;
   resetPlayBoost(); /* vào chặng mới: gain phát về mức cố định 1.25 */
   prefetchMissionAudio(); /* tải trước + giải mã sẵn cả 6 file của chặng ở nền (tuần tự) — vào câu nào bấm nghe cũng phát ngay */
   renderBriefing();
@@ -1572,7 +1601,7 @@ function renderBriefing(){
   document.getElementById("qCount").textContent = "Nhiệm vụ chờ xuất phát";
   document.getElementById("qProg").style.width = "0%";
   document.getElementById("qPlane").style.left = "2%";
-  mascotSay("Chặng " + (G.missionIdx+1) + ": " + m.name + ". Đi đúng 7 bước: Làm quen → Ghi nhớ → Phản xạ → Câu nói thêm → Câu nói thêm 2 → ⭐ Câu nói khó → 🧠 Ôn ngữ pháp. Đạt độ chính xác trung bình từ 85% để ăn 3 ⭐ nhé!");
+  mascotSay("Chặng " + (G.missionIdx+1) + ": " + m.name + ". Đi đúng 8 bước: Làm quen → Ghi nhớ → Phản xạ → Câu nói thêm → Câu nói thêm 2 → ⭐ Câu nói khó → 🧠 Ôn ngữ pháp → 💬 Trò chuyện với cô Echo. Đạt độ chính xác trung bình từ 85% để ăn 3 ⭐ nhé!");
   var best = G.stars[G.missionIdx] || 0;
   stage.innerHTML = '<div class="brief"><div class="bic">' + m.icon + '</div>' +
     '<div class="bplace">Chặng ' + (G.missionIdx+1) + ' • ' + m.place + '</div><h2>' + m.name + '</h2><p>' + m.desc + '</p>' +
@@ -1659,7 +1688,7 @@ function startRound(){
   renderQuestion();
 }
 function header(){
-  var labels = { listen:"🎧 LISTEN & CHOOSE — NGHE & CHỌN", tiles:"🧩 WORD TILES — NGHE & XẾP TỪ", speak:"🎙️ SPEAK & SCORE — NÓI & CHẤM ĐIỂM", grammar:"🧠 GRAMMAR — ÔN NGỮ PHÁP" };
+  var labels = { listen:"🎧 LISTEN & CHOOSE — NGHE & CHỌN", tiles:"🧩 WORD TILES — NGHE & XẾP TỪ", speak:"🎙️ SPEAK & SCORE — NÓI & CHẤM ĐIỂM", grammar:"🧠 GRAMMAR — ÔN NGỮ PHÁP", chat:"💬 CHAT — TRÒ CHUYỆN VỚI CÔ ECHO" };
   if(G.inMission){
     var m = MISSIONS[G.missionIdx];
     var curStep = G.plan[G.q];
@@ -1680,15 +1709,17 @@ function header(){
 }
 function nextBtnHTML(){
   var last = G.inMission ? (G.q+1 >= G.plan.length) : (state.idx+1 >= state.queue.length);
-  if(G.inMission){ var c = G.plan[G.q]; if(c && c.mode === "grammar" && c.grammar && G.gIdx < c.grammar.list.length - 1) last = false; } /* bước 7 còn câu ngữ pháp phía sau: nút là "Câu tiếp theo", chưa phải kết quả */
+  if(G.inMission){ var c = G.plan[G.q]; if(c && c.mode === "grammar" && c.grammar && G.gIdx < c.grammar.list.length - 1) last = false; if(c && c.mode === "chat" && c.chat && G.cIdx < c.chat.length - 1) last = false; } /* bước 7/8 còn tiểu bước phía sau: nút là "Câu tiếp theo", chưa phải kết quả */
   return '<div class="actions"><button class="btn btn-primary" id="nextBtn">' + (last ? "Xem kết quả 🏁" : "Câu tiếp theo →") + '</button></div>';
 }
 function advance(){
+  stopTTS(); /* qua câu mới: tắt giọng máy của cô Echo nếu đang đọc dở */
   state.locked = false;
   if(G.inMission){
     var cur = G.plan[G.q];
     if(cur && cur.mode === "grammar" && cur.grammar && G.gIdx < cur.grammar.list.length - 1){ G.gIdx++; renderQuestion(); return; } /* còn câu ngữ pháp trong bước 7: qua câu ngữ pháp kế, chưa qua bước mới */
-    G.q++; G.gIdx = 0;
+    if(cur && cur.mode === "chat" && cur.chat && G.cIdx < cur.chat.length - 1){ G.cIdx++; renderQuestion(); return; } /* còn lượt đối thoại trong bước 8: qua lượt kế */
+    G.q++; G.gIdx = 0; G.cIdx = 0;
     if(G.q >= G.plan.length){ renderMissionComplete(); scrollToExercise(); return; }
     renderQuestion(); return;
   }
@@ -1763,6 +1794,7 @@ function renderQuestion(){
   if(mode==="listen") renderListen(item);
   else if(mode==="tiles") renderTiles(item);
   else if(mode==="grammar") renderGrammar(cur);
+  else if(mode==="chat") renderChat(cur);
   else renderSpeak(item);
   prefetchNextAudio(); /* đang ở câu này thì tải trước luôn file của câu kế tiếp */
   /* Câu mới đã nạp xong: tự cuộn lên đầu thẻ bài tập để bé thấy ngay, khỏi tự kéo lên */
@@ -1826,6 +1858,110 @@ function renderGrammar(entry){
       fb.innerHTML = (ok ? '<span class="score">🎉 Chính xác! +'+res.gained+' XP</span>' : '<span class="score">Chưa đúng rồi!</span><br>Đáp án đúng: <b>'+gq.opts[gq.ans]+'</b>') + '<div class="tip" style="margin-bottom:0"><b>💡 Giải thích:</b> '+gq.explain+'</div>';
       document.getElementById("nextSlot").innerHTML = nextBtnHTML(); bindNext(); updateStats();
     });
+  });
+}
+
+/* ---------- MODE 5: dialogue with Echo (Bước 8 — cô hỏi bằng giọng máy, bé đáp bằng micro, chấm theo từ khoá) ---------- */
+function speakTTS(text){ /* giọng máy có sẵn trong trình duyệt đọc câu hỏi của cô Echo — không cần file tiếng, không máy chủ */
+  try{
+    if(!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = 0.92;
+    try{ var vs = speechSynthesis.getVoices(); for(var i=0;i<vs.length;i++){ if(/^en[-_]US/i.test(vs[i].lang)){ u.voice = vs[i]; break; } } }catch(e){}
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function stopTTS(){ try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){} }
+function echoBubble(t){ return '<div style="display:flex;gap:8px;margin:8px 0;align-items:flex-start"><div style="font-size:24px">🦉</div><div style="background:var(--surface2);border:1px solid var(--line);border-radius:14px;border-top-left-radius:4px;padding:9px 13px;max-width:82%;font-size:15.5px"><b>Cô Echo:</b> ' + t + '</div></div>'; }
+function studentBubble(t){ return '<div style="display:flex;gap:8px;margin:8px 0;justify-content:flex-end"><div style="background:var(--teal);color:#fff;border-radius:14px;border-top-right-radius:4px;padding:9px 13px;max-width:82%;font-size:15.5px"><b>Em:</b> ' + esc(t) + '</div><div style="font-size:24px">🧑‍🎓</div></div>'; }
+function chatLogHTML(){ return G.chatLog.map(function(en){ return echoBubble(en.q) + studentBubble(en.said) + echoBubble(en.reply); }).join(""); }
+function chatPct(ex, said){ /* chấm theo từ khoá: bắt đủ "need" từ khoá trong keys = 100; thiếu 1 = 60; có 1 từ mà need>1 = 40; không có = 10 */
+  var norm = " " + (said || "").toLowerCase().replace(/[^a-z0-9' ]/g, " ") + " ";
+  var matched = 0;
+  ex.keys.forEach(function(k){ var kk = k.toLowerCase(); if(norm.indexOf(" " + kk + " ") >= 0 || norm.indexOf(" " + kk + "'") >= 0 || norm.indexOf(kk) >= 0 && kk.indexOf(" ") > 0) matched++; });
+  if(matched >= ex.need) return 100;
+  if(matched === ex.need - 1 && ex.need > 1) return 60;
+  if(matched > 0) return 40;
+  return 10;
+}
+function finishChatAnswer(ex, pct, said){
+  if(state.locked) return; state.locked = true;
+  var ok = pct >= 70;
+  var reply = ok ? ex.praise : ex.retry;
+  G.chatLog.push({ q: ex.q, said: said, reply: reply, ok: ok });
+  var res = scoreQuestion(pct);
+  var log = document.getElementById("chatLog"); if(log) log.innerHTML = chatLogHTML();
+  var cur = document.getElementById("chatCurrent"); if(cur) cur.style.display = "none";
+  var mw = document.getElementById("chatMicWrap"); if(mw) mw.style.display = "none";
+  var fb = document.getElementById("fb");
+  fb.className = "feedback show " + (ok ? "good" : "bad");
+  fb.innerHTML = '<span class="score">🦉 Cô Echo: ' + reply + ' • +' + res.gained + ' XP</span>' + (ok ? '' : '<div style="margin-top:6px">Câu mẫu: <b>' + ex.sample + '</b> — lượt sau mình nói giống vậy nhé.</div>');
+  document.getElementById("nextSlot").innerHTML = nextBtnHTML(); bindNext(); updateStats();
+}
+function renderChat(entry){
+  killActiveRec(); /* dọn phiên nghe sót của bước trước (cùng nguyên tắc với bindPlayer) */
+  var list = entry.chat;
+  if(!list || !list.length){ advance(); return; }
+  var ex = list[G.cIdx];
+  var h = '<p class="instruction">' + entry.stepLabel + ' — 💬 Trò chuyện với cô Echo • Lượt ' + (G.cIdx+1) + '/' + list.length + '</p>';
+  h += '<div id="chatLog">' + chatLogHTML() + '</div>';
+  h += '<div id="chatCurrent">' + echoBubble(ex.q) +
+    '<div style="margin:2px 0 6px 40px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="chatTtsBtn" class="btn btn-ghost" style="padding:7px 14px;min-height:38px">🔊 Nghe cô hỏi</button><span style="color:var(--muted);font-size:13px">🇻🇳 ' + ex.qVi + '</span></div></div>';
+  h += '<div id="chatMicWrap" style="text-align:center;margin-top:12px"><button class="btn btn-primary" id="chatMicBtn" style="font-size:16px;padding:13px 24px">🎙️ Bấm để trả lời</button>' +
+    '<div id="chatStatus" style="margin-top:8px;color:var(--muted);font-size:13.5px">Nghe cô hỏi rồi bấm nút, trả lời bằng tiếng Anh nhé.</div>' +
+    '<div id="chatFallback" style="display:none;margin-top:10px"><p style="color:var(--muted);font-size:13.5px">Câu mẫu của lượt này: <b>' + ex.sample + '</b><br>Em tự chấm phần trả lời của mình:</p>' +
+    '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn btn-ghost" data-pct="100">😄 Trả lời tốt</button><button class="btn btn-ghost" data-pct="60">🙂 Tạm được</button><button class="btn btn-ghost" data-pct="30">🌱 Chưa trả lời được</button></div></div></div>';
+  h += '<div class="feedback" id="fb"></div><div id="nextSlot"></div>';
+  stage.innerHTML = h;
+  wireChatMic(ex);
+  var tb = document.getElementById("chatTtsBtn");
+  if(tb) tb.addEventListener("click", function(){ speakTTS(ex.q); });
+  setTimeout(function(){ speakTTS(ex.q); }, 350);
+}
+function wireChatMic(ex){ /* cùng khuôn với micro ở bước Nói: xin quyền qua getUserMedia trước, chuyển phiên thu trước, ĐÓNG phiên ngay khi có kết quả, micro hỏng thì mở tự chấm */
+  var micBtn = document.getElementById("chatMicBtn"), status = document.getElementById("chatStatus");
+  if(!micBtn) return;
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, listening = false;
+  function showChatFallback(msg){ var f = document.getElementById("chatFallback"); if(f) f.style.display = ""; if(msg && status) status.textContent = msg; }
+  document.querySelectorAll("#chatFallback [data-pct]").forEach(function(b){
+    b.addEventListener("click", function(){ finishChatAnswer(ex, parseInt(b.getAttribute("data-pct"), 10), "(em tự trả lời)"); });
+  });
+  if(!Rec){ showChatFallback("Máy này không hỗ trợ nói trực tiếp — em xem câu mẫu rồi tự chấm ở dưới nhé."); return; }
+  function startRec(){
+    forceRecordSession();
+    try{
+      rec = new Rec(); rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 1;
+      _activeRec = rec;
+      rec.onstart = function(){ _micActive = true; listening = true; micBtn.classList.add("rec"); micBtn.textContent = "🔴 Đang nghe… bấm để dừng"; status.textContent = "Đang nghe — trả lời câu hỏi của cô ngay bây giờ…"; };
+      rec.onend = function(){ _activeRec = null; _micActive = false; listening = false; micBtn.classList.remove("rec"); if(!state.locked) micBtn.textContent = "🎙️ Trả lời lại"; resetAudioOutput(); };
+      rec.onerror = function(e){ _activeRec = null; _micActive = false; listening = false; micBtn.classList.remove("rec"); micBtn.textContent = "🎙️ Bấm để trả lời"; resetAudioOutput();
+        if(e.error === "not-allowed" || e.error === "service-not-allowed" || e.error === "audio-capture"){ showChatFallback("Micro đang bị chặn. Hãy cho phép micro trên thanh địa chỉ rồi bấm lại — hoặc xem câu mẫu và tự chấm ở dưới."); }
+        else if(!state.locked) status.textContent = "Chưa nghe rõ (lỗi: " + e.error + "). Thử lại, nói to và rõ hơn nhé."; };
+      rec.onresult = function(ev){
+        var said = ev.results[0][0].transcript || "";
+        try{ rec.stop(); }catch(e){}
+        finishChatAnswer(ex, chatPct(ex, said), said);
+      };
+      rec.start();
+    }catch(e){ showChatFallback("Không khởi động được micro trên máy này — em xem câu mẫu rồi tự chấm ở dưới nhé."); }
+  }
+  micBtn.addEventListener("click", function(){
+    if(listening){ try{ rec.stop(); }catch(e){} return; }
+    if(state.locked) return;
+    status.textContent = "Đang mở micro… nếu máy hỏi cho phép micro, hãy bấm Cho phép nhé.";
+    forceRecordSession();
+    if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+      var gp = null;
+      try{ gp = navigator.mediaDevices.getUserMedia({ audio:true }); }catch(e){ gp = null; }
+      if(gp && gp.then){
+        gp.then(function(stream){ try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} startRec(); },
+                function(){ showChatFallback("Micro đang bị chặn. Hãy cho phép micro trên thanh địa chỉ rồi bấm lại — hoặc xem câu mẫu và tự chấm ở dưới."); });
+        return;
+      }
+    }
+    startRec();
   });
 }
 
@@ -2164,7 +2300,7 @@ function fillChkInfo(){
   var el = document.getElementById("chkInfo"); if(!el) return;
   var ses = "máy không cho biết";
   try{ if(navigator.audioSession) ses = navigator.audioSession.type; }catch(e){}
-  el.textContent = "📱 Máy đang dùng: " + navigator.userAgent + " • Chế độ âm thanh: " + ses + " • Bản game: A8";
+  el.textContent = "📱 Máy đang dùng: " + navigator.userAgent + " • Chế độ âm thanh: " + ses + " • Bản game: A9";
 }
 var _cs1 = document.getElementById("chkSnd1"), _cs6 = document.getElementById("chkSnd6");
 if(_cs1) _cs1.addEventListener("click", function(){ fillChkInfo(); playLibraryElement("assets/audio/g01.mp3"); });

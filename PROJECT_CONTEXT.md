@@ -87,6 +87,8 @@ Cập nhật: 2026-12-08. Nguồn duy nhất: repo local + kiểm tra trực ti�
 
 - 2026-12-08: tăng thời gian chờ thu hoạch nông trại theo yêu cầu user (mốc thấp nhất 1 giờ): corn 1 giờ (10 xu) • tomato/sunflower 2 giờ (12 xu) • pumpkin/pineapple 4 giờ (15 xu) • grapes 8 giờ (18 xu). Thêm `fmtDur()` hiển thị giờ/phút ở nút chọn hạt, đếm ngược, lời mascot và dòng giới thiệu farm. Cây đang trồng dở giữ nguyên mốc readyAt cũ. Nhãn bản A8.
 
+- 2026-12-08: thêm Bước 8 💬 Trò chuyện với cô Echo (user duyệt bản kịch bản, không AI ngoài): 3 lượt hỏi/đáp mỗi chặng theo chủ đề unit (CHAT u1–u6). Cô hỏi bằng speechSynthesis (giọng máy của trình duyệt, 🔊 nghe lại được), bé đáp bằng micro — wireChatMic dùng đúng khuôn micro đã ổn định (getUserMedia trước, stop ngay khi có kết quả, _activeRec, hỏng thì tự chấm + câu mẫu). Chấm theo từ khoá (chatPct: đủ need = 100, thiếu 1 = 60, có 1 = 40, không có = 10); hội thoại hiện dạng bong bóng chat (chatLog), điểm tính chung (mAnswered thành 12). Nhãn bản A9. Test 51/51 + 14/14.
+
 ## 12. Next tasks
 - [ ] Học kỳ 2: Unit 7–12 (Television, Sports and Games, Cities of the World, Our Houses in the Future, Our Greener World, Robots) — thêm 36 câu + audio cùng cặp giọng Aria/Helio, mở khóa dần các chặng 7–12 (dữ liệu Unit 7–12 đã có sẵn trong mảng `UNITS`, đang đánh dấu "sắp có").
 - [ ] Nghe thử thực tế trên điện thoại: kiểm tra Sổ câu sai, xuất/nhập tiến trình và chế độ offline sau khi Pages cập nhật.
