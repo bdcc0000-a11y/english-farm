@@ -1553,9 +1553,17 @@ function renderMissionComplete(){
       '<p style="max-width:520px;margin:10px auto;color:var(--muted)">' + (firstTime && hasNext ? "Chặng tiếp theo — <b>" + MISSIONS[next].name + "</b> — đã mở khóa trên bản đồ! 🔓" : "Chơi lại chặng này để nâng sao, hoặc tiến tới chặng tiếp theo.") + '</p>') +
     '<div class="actions" style="justify-content:center">' +
     (hasNext ? '<button class="btn btn-amber" id="nextMissionBtn">➡️ Chặng ' + (next+1) + ': ' + MISSIONS[next].name + '</button>' : '') +
+    '<button class="btn btn-primary" id="farmBtn">🌻 Ra nông trại trồng cây — 🌱 đang có ' + F.seeds + ' hạt giống</button>' +
     '<button class="btn btn-primary" id="replayBtn">🔁 Chơi lại chặng này</button>' +
     '<button class="btn btn-ghost" id="mapBtn">🗺️ Về bản đồ</button></div></div>';
   if(hasNext) document.getElementById("nextMissionBtn").addEventListener("click", function(){ loadMission(next, false); });
+  document.getElementById("farmBtn").addEventListener("click", function(){ /* mở thẳng tab Nông trại (giống bấm tab 🌻 ở mục phụ) rồi cuộn xuống tận nơi */
+    document.querySelectorAll(".xtab").forEach(function(x){ x.classList.toggle("active", x.getAttribute("data-group") === "farm"); });
+    document.querySelectorAll(".xpanel").forEach(function(p){ p.classList.remove("open"); });
+    var fp = document.querySelector('.xpanel[data-group="farm"]');
+    if(fp){ fp.classList.add("open"); renderFarm(); fp.scrollIntoView({behavior:"smooth", block:"start"}); }
+    mascotSay("Ra nông trại nào! 🌻 Em vừa nhận thêm 2 🌱 hạt giống — gieo hạt, tưới nước rồi chờ thu hoạch xu nhé. Học giỏi là nông trại càng xum xuê!");
+  });
   document.getElementById("replayBtn").addEventListener("click", function(){ loadMission(G.missionIdx, false); });
   document.getElementById("mapBtn").addEventListener("click", function(){ document.getElementById("journey").scrollIntoView({behavior:"smooth"}); });
   renderMap(); updateStats();
