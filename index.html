@@ -981,6 +981,37 @@ u12:{ title:"will & can (tương lai & khả năng)", list:[
   {q:"In the future, robots ___ work in hospitals.", opts:["is","are","will"], ans:2, explain:"“In the future” → tương lai: will + động từ nguyên mẫu: will work."},
   {q:"Robots will ___ doctors one day.", opts:["help","helps","helping"], ans:0, explain:"Sau “will” luôn là động từ nguyên mẫu, không thêm -s/-ing: will help."}]}
 };
+/* ---------- ĐỀ THI TỔNG LỚP 6 (Màn 13) — 4 phần trắc nghiệm 4 lựa chọn, phủ cả 12 Unit. Không gắn nhãn học kỳ: đây là đề tổng của cả năm lớp 6. Mỗi phần 6 câu; kèm 2 câu Nghe & Chọn + 1 câu Xếp từ lấy từ ngân hàng câu sẵn có = 27 câu được chấm. Điểm thi = độ chính xác trung bình / 10, hiện ở màn hoàn thành. ---------- */
+var EXAM_SECTIONS = [
+ {key:"lang1", title:"Phần 1 · Phát âm & Từ vựng", list:[
+  {q:"Chọn từ có âm “th” đọc KHÁC các từ còn lại:", opts:["three","thank","this","thumb"], ans:2, explain:"“this” đọc /ð/ (âm rung), còn three / thank / thumb đều đọc /θ/."},
+  {q:"Chọn từ có đuôi “-ed” đọc KHÁC các từ còn lại:", opts:["played","watched","cleaned","lived"], ans:1, explain:"“watched” đọc /t/, còn played / cleaned / lived đều đọc /d/."},
+  {q:"A ___ tells you about the weather on TV.", opts:["cartoon","weather forecast","comedy","game show"], ans:1, explain:"“Weather forecast” = dự báo thời tiết (Unit 7 — Truyền hình)."},
+  {q:"You need a racket to play ___.", opts:["football","chess","badminton","swimming"], ans:2, explain:"“Racket” = cây vợt — dùng để chơi cầu lông: badminton (Unit 8 — Thể thao)."},
+  {q:"We should ___ plastic bottles to protect the Earth.", opts:["throw","waste","recycle","buy"], ans:2, explain:"“Recycle” = tái chế (Unit 11 — Thế giới xanh)."},
+  {q:"A ___ robot can help sick people in a hospital.", opts:["doctor","home","cooking","flying"], ans:0, explain:"“Doctor robot” = người máy bác sĩ (Unit 12 — Người máy)."}]},
+ {key:"lang2", title:"Phần 2 · Ngữ pháp tổng hợp", list:[
+  {q:"She ___ to school by bike every day.", opts:["go","goes","went","going"], ans:1, explain:"“Every day” → hiện tại đơn, chủ ngữ “she” → goes (Unit 1)."},
+  {q:"They ___ football in the park yesterday.", opts:["play","plays","played","playing"], ans:2, explain:"“Yesterday” → quá khứ đơn: played (Unit 8)."},
+  {q:"Ha Long Bay is the ___ beautiful place in Viet Nam.", opts:["more","most","much","many"], ans:1, explain:"So sánh nhất với tính từ dài: the most + tính từ (Unit 5 & 9)."},
+  {q:"We ___ to Paris twice. It is a lovely city!", opts:["has been","is been","have been","be"], ans:2, explain:"Hiện tại hoàn thành với chủ ngữ “we”: have been (Unit 9)."},
+  {q:"If it rains tomorrow, we ___ at home.", opts:["stay","stayed","will stay","stays"], ans:2, explain:"Câu điều kiện loại 1: If + hiện tại đơn, mệnh đề chính dùng will: will stay (Unit 11)."},
+  {q:"Is there ___ milk in the fridge?", opts:["some","any","a","many"], ans:1, explain:"Trong câu hỏi, dùng “any”: Is there any milk…? (Unit 6)."}]},
+ {key:"read", title:"Phần 3 · Đọc hiểu", passage:"Last summer, Lan visited Da Lat with her family. They went there by bus and stayed in a small hotel near Xuan Huong Lake. The weather was cool and sunny every day. In the morning, they walked around the lake and took many photos of the colourful flowers. Lan bought some strawberry jam for her friends. In the evening, they visited the night market and ate hot corn. Lan loved Da Lat because the air was fresh and the people were friendly. She hopes she will come back to this beautiful city one day.", list:[
+  {q:"Where did Lan visit last summer?", opts:["Da Lat","Ha Noi","Da Nang","Hue"], ans:0, explain:"Câu đầu đoạn văn: “Lan visited Da Lat…”"},
+  {q:"How did Lan's family go to Da Lat?", opts:["By plane","By bus","By train","By car"], ans:1, explain:"Đoạn văn: “They went there by bus.”"},
+  {q:"What was the weather like in Da Lat?", opts:["Hot and rainy","Cold and windy","Cool and sunny","Warm and cloudy"], ans:2, explain:"Đoạn văn: “The weather was cool and sunny every day.”"},
+  {q:"What did Lan buy for her friends?", opts:["Flowers","Strawberry jam","Hot corn","Photos"], ans:1, explain:"Đoạn văn: “Lan bought some strawberry jam for her friends.”"},
+  {q:"When did they visit the night market?", opts:["In the morning","At noon","In the evening","At night only"], ans:2, explain:"Đoạn văn: “In the evening, they visited the night market…”"},
+  {q:"Why did Lan love Da Lat?", opts:["Because the food was cheap","Because the air was fresh and the people were friendly","Because the hotel was big","Because she could swim there"], ans:1, explain:"Đoạn văn: “Lan loved Da Lat because the air was fresh and the people were friendly.”"}]},
+ {key:"write", title:"Phần 4 · Viết", list:[
+  {q:"Tìm từ SAI trong câu: “He don't like playing chess.”", opts:["He","don't","like","playing"], ans:1, explain:"Chủ ngữ “He” phải dùng “doesn't”, không dùng “don't”."},
+  {q:"Tìm từ SAI trong câu: “They was at home last night.”", opts:["They","was","at home","last night"], ans:1, explain:"Chủ ngữ “They” (số nhiều) phải dùng “were”, không dùng “was”."},
+  {q:"Chọn câu có nghĩa GIỐNG câu này nhất: “My house is bigger than your house.”", opts:["Your house is smaller than my house.","Your house is bigger than my house.","My house is the biggest.","Your house is as big as my house."], ans:0, explain:"“A to hơn B” = “B nhỏ hơn A”: Your house is smaller than my house."},
+  {q:"Chọn cách nói GIỐNG nghĩa nhất: “Let's go swimming.”", opts:["What about going swimming?","We went swimming yesterday.","Can you swim?","I like swimming very much."], ans:0, explain:"“Let's…” và “What about + V-ing?” đều là câu rủ rê / đề nghị."},
+  {q:"Chọn câu ĐÚNG được xếp từ các từ: robots / will / help / us / in the future", opts:["Robots will help us in the future.","Will robots us help in the future.","Robots help will us in the future.","In the future will robots us help."], ans:0, explain:"Thứ tự đúng: Chủ ngữ + will + động từ + tân ngữ: Robots will help us in the future."},
+  {q:"Chọn câu ĐÚNG:", opts:["If we plant more trees, the air will be fresher.","If we plant more trees, the air is fresher yesterday.","If we will plant more trees, the air be fresher.","If we planted more trees, the air will fresher."], ans:0, explain:"Câu điều kiện loại 1: If + hiện tại đơn, … will + động từ nguyên mẫu (Unit 11)."}]}
+];
 /* ---------- ĐỐI THOẠI VỚI CÔ ECHO (Bước 8) — 3 lượt hỏi/đáp theo unit. Cô hỏi bằng giọng máy của trình duyệt (speechSynthesis), bé đáp bằng micro; chấm theo TỪ KHOÁ bắt được trong câu trả lời (keys = các từ chấp nhận, need = số từ khoá tối thiểu để đạt). Không máy chủ, không AI ngoài — kịch bản cố định, an toàn cho học sinh. ---------- */
 var CHAT = {
  u1:[
@@ -1067,8 +1098,11 @@ var MISSIONS = [
   desc:"Chung tay bảo vệ Trái Đất: tái chế, trồng cây và tiết kiệm điện nước. Ngữ pháp: câu điều kiện loại 1.",
   modes:["listen","tiles","speak","speak","speak","speak"], idxMap:[0,1,2,3,4,5]},
  {topic:"u12", icon:"🤖", place:"Unit 12 • Global Success", name:"Robots — Người máy",
-  desc:"Chặng cuối của lớp 6! Người máy nấu ăn, dọn nhà và giúp bác sĩ. Ngữ pháp: will và can.",
-  modes:["listen","tiles","speak","speak","speak","speak"], idxMap:[0,1,2,3,4,5]}
+  desc:"Người máy nấu ăn, dọn nhà và giúp bác sĩ. Ngữ pháp: will và can.",
+  modes:["listen","tiles","speak","speak","speak","speak"], idxMap:[0,1,2,3,4,5]},
+ {topic:"exam", icon:"🏆", place:"Lớp 6 • Global Success", name:"Đề thi tổng — Lớp 6",
+  desc:"Màn cuối: đề thi tổng của cả năm lớp 6, phủ đủ 12 Unit. Nghe & Chọn, Xếp từ, rồi 4 phần trắc nghiệm: Phát âm & Từ vựng • Ngữ pháp tổng hợp • Đọc hiểu • Viết. Chấm theo thang điểm 10 như bài thi thật.",
+  modes:[], idxMap:[]}
 ];
 
 var ACH = [
@@ -1820,6 +1854,16 @@ function renderMap(){
 
 /* ---------- mission flow ---------- */
 function buildPlan(m){
+  if(m.topic === "exam"){ /* Màn 13 — Đề thi tổng: 2 câu Nghe & Chọn + 1 câu Xếp từ (lấy từ ngân hàng câu sẵn có) + 4 phần trắc nghiệm EXAM_SECTIONS */
+    var pick = function(id){ var f = DATA.filter(function(d){ return d.id===id; }); return f.length ? f[0] : null; };
+    var plan = [
+      { item: pick(86), mode:"listen", step:1, stepLabel:"Nghe & Chọn 1/2", stepShort:"🎧 Nghe 1", stepDesc:"🎧 Nghe & Chọn — câu tổng hợp Unit 9" },
+      { item: pick(101), mode:"listen", step:2, stepLabel:"Nghe & Chọn 2/2", stepShort:"🎧 Nghe 2", stepDesc:"🎧 Nghe & Chọn — câu tổng hợp Unit 12" },
+      { item: pick(96), mode:"tiles", step:3, stepLabel:"Xếp từ", stepShort:"🧩 Xếp từ", stepDesc:"🧩 Nghe & Xếp từ — câu tổng hợp Unit 11" }
+    ];
+    EXAM_SECTIONS.forEach(function(s,k){ plan.push({ item:null, mode:"exam", step:4+k, stepLabel:s.title, stepShort:s.title.split("·")[0].trim(), stepDesc:"🏆 " + s.title, exam:s }); });
+    return plan;
+  }
   var items = DATA.filter(function(d){ return d.topic===m.topic; });
   /* Thang 7 bước cố định trong mỗi chặng: 1 Làm quen (Nghe & Chọn) → 2 Ghi nhớ (Xếp từ) → 3 Phản xạ (Nói) → 4 Câu nói thêm → 5 Câu nói thêm 2 → 6 ⭐ Câu nói khó → 7 🧠 Ôn ngữ pháp (3 câu trắc nghiệm nhanh, không có file tiếng — entry item=null, mang theo GRAMMAR của unit) */
   var plan = STEP_INFO.map(function(s,k){ return { item: items[k] || null, mode: s.mode, step:k+1, stepLabel:s.label, stepShort:s.short, stepDesc:s.desc }; });
@@ -1843,11 +1887,12 @@ function exitToFree(){
 function renderBriefing(){
   var m = MISSIONS[G.missionIdx];
   stopAllPlayback(); /* dừng cả buffer lẫn thẻ <audio> dự phòng */
-  document.getElementById("qMeta").textContent = "🗺️ CHẶNG " + (G.missionIdx+1) + " — " + m.place.toUpperCase();
+  document.getElementById("qMeta").textContent = (m.topic === "exam" ? "🏆 MÀN " : "🗺️ CHẶNG ") + (G.missionIdx+1) + " — " + m.place.toUpperCase();
   document.getElementById("qCount").textContent = "Nhiệm vụ chờ xuất phát";
   document.getElementById("qProg").style.width = "0%";
   document.getElementById("qPlane").style.left = "2%";
-  mascotSay("Chặng " + (G.missionIdx+1) + ": " + m.name + ". Đi đúng 8 bước: Làm quen → Ghi nhớ → Phản xạ → Câu nói thêm → Câu nói thêm 2 → ⭐ Câu nói khó → 🧠 Ôn ngữ pháp → 💬 Trò chuyện với cô Echo. Đạt độ chính xác trung bình từ 85% để ăn 3 ⭐ nhé!");
+  if(m.topic === "exam") mascotSay("Màn " + (G.missionIdx+1) + ": " + m.name + ". Đây là đề thi tổng của cả năm lớp 6: 27 câu — Nghe & Chọn, Xếp từ, Phát âm & Từ vựng, Ngữ pháp tổng hợp, Đọc hiểu và Viết. Làm bình tĩnh từng câu, điểm sẽ tính theo thang 10 như bài thi thật nhé!");
+  else mascotSay("Chặng " + (G.missionIdx+1) + ": " + m.name + ". Đi đúng 8 bước: Làm quen → Ghi nhớ → Phản xạ → Câu nói thêm → Câu nói thêm 2 → ⭐ Câu nói khó → 🧠 Ôn ngữ pháp → 💬 Trò chuyện với cô Echo. Đạt độ chính xác trung bình từ 85% để ăn 3 ⭐ nhé!");
   var best = G.stars[G.missionIdx] || 0;
   stage.innerHTML = '<div class="brief"><div class="bic">' + m.icon + '</div>' +
     '<div class="bplace">Chặng ' + (G.missionIdx+1) + ' • ' + m.place + '</div><h2>' + m.name + '</h2><p>' + m.desc + '</p>' +
@@ -1867,8 +1912,10 @@ function renderMissionComplete(){
   F.seeds += 2; /* nông trại v2: xong chặng +2 hạt giống */
   if(avg >= 100) unlockAch("perfect");
   if(G.missionIdx === 5) unlockAch("tetfinal"); /* huy hiệu Tết gắn với Chặng 6 (Unit 6), không còn là "chặng cuối" từ khi có 12 chặng */
-  var allDone = MISSIONS.every(function(_,i){ return !!G.done[i]; });
+  var allDone = MISSIONS.slice(0,12).every(function(_,i){ return !!G.done[i]; }); /* huy hiệu “Ngôi sao lớp 6” tính theo 12 Unit học — Màn 13 là đề thi tổng, không tính vào điều kiện này */
   if(allDone) unlockAch("world");
+  var isExam = m.topic === "exam";
+  var score10 = (avg/10).toFixed(1).replace(".", ",");
   Q.stages++; renderQuests();
   sfx("win"); confetti();
   document.getElementById("qMeta").textContent = "🏁 HOÀN THÀNH CHẶNG";
@@ -1876,19 +1923,20 @@ function renderMissionComplete(){
   document.getElementById("qProg").style.width = "100%";
   document.getElementById("qPlane").style.left = "98%";
   var isLast = G.missionIdx === MISSIONS.length - 1;
-  mascotSay(allDone && isLast ? "KHÔNG THỂ TIN ĐƯỢC! Em đã học xong cả 12 Unit của lớp 6! Ngôi sao tiếng Anh là đây! 🌟" : "Chặng " + (G.missionIdx+1) + " xong! " + (stars===3 ? "Độ chính xác cao chót vót — em giỏi quá!" : "Qua chặng rồi! Chơi lại, làm chính xác hơn để săn đủ 3 ⭐ nhé."));
+  mascotSay(isExam ? "Đã nộp bài thi tổng lớp 6! Điểm của em: " + score10 + "/10 — " + (avg >= 50 ? "ĐẠT rồi, giỏi lắm! 🎉" : "chưa đạt mốc 5,0 đâu — ôn lại các chặng rồi thi lại nhé, em làm được mà!") : (allDone && isLast ? "KHÔNG THỂ TIN ĐƯỢC! Em đã học xong cả 12 Unit của lớp 6! Ngôi sao tiếng Anh là đây! 🌟" : "Chặng " + (G.missionIdx+1) + " xong! " + (stars===3 ? "Độ chính xác cao chót vót — em giỏi quá!" : "Qua chặng rồi! Chơi lại, làm chính xác hơn để săn đủ 3 ⭐ nhé.")));
   var next = G.missionIdx + 1;
   var hasNext = next < MISSIONS.length;
-  var title = isLast ? "Chặng cuối hoàn thành! 🏆" : "Chặng hoàn thành! 🎉";
+  var title = isExam ? "Đã nộp bài thi tổng! 🏆" : (isLast ? "Chặng cuối hoàn thành! 🏆" : "Chặng hoàn thành! 🎉");
   stage.innerHTML = '<div class="result"><div class="big">' + (isLast ? "🏆" : m.icon) + '</div><h2>' + title + '</h2>' +
     '<div class="stars">' + starStr(stars) + '</div>' +
     '<p style="color:var(--muted)">Đúng <b style="color:var(--ink)">' + G.mCorrect + '/' + G.mAnswered + '</b> câu (' + G.plan.length + ' bước) • Độ chính xác trung bình: <b style="color:var(--ink)">' + avg + '%</b> • Thưởng chặng: <b style="color:var(--ink)">🪙 +' + bonus + ' xu • 🌱 +2 hạt giống</b> • Tổng: <b style="color:var(--ink)">' + state.xp + ' XP</b></p>' +
-    (allDone ? '<p style="max-width:520px;margin:10px auto;color:var(--muted)">Em đã học xong toàn bộ 12 Unit lớp 6! 🏅 Hãy chơi lại các chặng để săn đủ 36 ⭐ và ôn bài mỗi ngày nhé.</p>' :
+    (isExam ? '<p style="font-size:22px;margin:12px auto;max-width:520px">🏆 Điểm thi tổng: <b>' + score10 + ' / 10</b> — ' + (avg >= 50 ? '<b style="color:var(--green)">ĐẠT ✅</b>' : '<b>Chưa đạt (mốc đạt: 5,0) — ôn lại rồi thi lại nhé!</b>') + '</p>' : '') +
+    (allDone && !isExam ? '<p style="max-width:520px;margin:10px auto;color:var(--muted)">Em đã học xong toàn bộ 12 Unit lớp 6! 🏅 Hãy chơi lại các chặng để săn đủ 36 ⭐ và ôn bài mỗi ngày nhé.</p>' :
       '<p style="max-width:520px;margin:10px auto;color:var(--muted)">' + (firstTime && hasNext ? "Chặng tiếp theo — <b>" + MISSIONS[next].name + "</b> — đã mở khóa trên bản đồ! 🔓" : "Chơi lại chặng này để nâng sao, hoặc tiến tới chặng tiếp theo.") + '</p>') +
     '<div class="actions" style="justify-content:center">' +
     (hasNext ? '<button class="btn btn-amber" id="nextMissionBtn">➡️ Chặng ' + (next+1) + ': ' + MISSIONS[next].name + '</button>' : '') +
     '<button class="btn btn-primary" id="farmBtn">🌻 Ra nông trại trồng cây — 🌱 đang có ' + F.seeds + ' hạt giống</button>' +
-    '<button class="btn btn-primary" id="replayBtn">🔁 Học lại</button>' +
+    '<button class="btn btn-primary" id="replayBtn">' + (isExam ? "🔁 Thi lại" : "🔁 Học lại") + '</button>' +
     '<button class="btn btn-ghost" id="mapBtn">🗺️ Về bản đồ</button></div></div>';
   if(hasNext) document.getElementById("nextMissionBtn").addEventListener("click", function(){ loadMission(next, false); });
   document.getElementById("farmBtn").addEventListener("click", function(){ /* mở thẳng tab Nông trại (giống bấm tab 🌻 ở mục phụ) rồi cuộn xuống tận nơi */
@@ -1934,12 +1982,12 @@ function startRound(){
   renderQuestion();
 }
 function header(){
-  var labels = { listen:"🎧 LISTEN & CHOOSE — NGHE & CHỌN", tiles:"🧩 WORD TILES — NGHE & XẾP TỪ", speak:"🎙️ SPEAK & SCORE — NÓI & CHẤM ĐIỂM", grammar:"🧠 GRAMMAR — ÔN NGỮ PHÁP", chat:"💬 CHAT — TRÒ CHUYỆN VỚI CÔ ECHO" };
+  var labels = { listen:"🎧 LISTEN & CHOOSE — NGHE & CHỌN", tiles:"🧩 WORD TILES — NGHE & XẾP TỪ", speak:"🎙️ SPEAK & SCORE — NÓI & CHẤM ĐIỂM", grammar:"🧠 GRAMMAR — ÔN NGỮ PHÁP", chat:"💬 CHAT — TRÒ CHUYỆN VỚI CÔ ECHO", exam:"🏆 FINAL TEST — ĐỀ THI TỔNG LỚP 6" };
   if(G.inMission){
     var m = MISSIONS[G.missionIdx];
     var curStep = G.plan[G.q];
     var stepPrefix = curStep ? (curStep.stepLabel + " — ") : "";
-    document.getElementById("qMeta").textContent = m.icon + " CHẶNG " + (G.missionIdx+1) + " • " + stepPrefix + labels[G.curMode];
+    document.getElementById("qMeta").textContent = m.icon + (m.topic === "exam" ? " MÀN " : " CHẶNG ") + (G.missionIdx+1) + " • " + stepPrefix + labels[G.curMode];
     document.getElementById("qCount").textContent = (curStep ? curStep.stepShort + " • " : "") + "Câu " + (G.q+1) + " / " + G.plan.length;
     var pct = (G.q)/G.plan.length*100;
     document.getElementById("qProg").style.width = pct + "%";
@@ -1955,7 +2003,7 @@ function header(){
 }
 function nextBtnHTML(){
   var last = G.inMission ? (G.q+1 >= G.plan.length) : (state.idx+1 >= state.queue.length);
-  if(G.inMission){ var c = G.plan[G.q]; if(c && c.mode === "grammar" && c.grammar && G.gIdx < c.grammar.list.length - 1) last = false; if(c && c.mode === "chat" && c.chat && G.cIdx < c.chat.length - 1) last = false; } /* bước 7/8 còn tiểu bước phía sau: nút là "Câu tiếp theo", chưa phải kết quả */
+  if(G.inMission){ var c = G.plan[G.q]; if(c && c.mode === "grammar" && c.grammar && G.gIdx < c.grammar.list.length - 1) last = false; if(c && c.mode === "exam" && c.exam && G.gIdx < c.exam.list.length - 1) last = false; if(c && c.mode === "chat" && c.chat && G.cIdx < c.chat.length - 1) last = false; } /* bước 7/8 còn tiểu bước phía sau: nút là "Câu tiếp theo", chưa phải kết quả */
   return '<div class="actions"><button class="btn btn-primary" id="nextBtn">' + (last ? "Xem kết quả 🏁" : "Câu tiếp theo →") + '</button></div>';
 }
 function advance(){
@@ -1964,6 +2012,7 @@ function advance(){
   if(G.inMission){
     var cur = G.plan[G.q];
     if(cur && cur.mode === "grammar" && cur.grammar && G.gIdx < cur.grammar.list.length - 1){ G.gIdx++; renderQuestion(); return; } /* còn câu ngữ pháp trong bước 7: qua câu ngữ pháp kế, chưa qua bước mới */
+    if(cur && cur.mode === "exam" && cur.exam && G.gIdx < cur.exam.list.length - 1){ G.gIdx++; renderQuestion(); return; } /* còn câu trong phần thi này: qua câu kế của đề, chưa qua phần mới */
     if(cur && cur.mode === "chat" && cur.chat && G.cIdx < cur.chat.length - 1){ G.cIdx++; renderQuestion(); return; } /* còn lượt đối thoại trong bước 8: qua lượt kế */
     G.q++; G.gIdx = 0; G.cIdx = 0;
     if(G.q >= G.plan.length){ renderMissionComplete(); scrollToExercise(); return; }
@@ -2040,6 +2089,7 @@ function renderQuestion(){
   if(mode==="listen") renderListen(item);
   else if(mode==="tiles") renderTiles(item);
   else if(mode==="grammar") renderGrammar(cur);
+  else if(mode==="exam") renderExam(cur);
   else if(mode==="chat") renderChat(cur);
   else renderSpeak(item);
   prefetchNextAudio(); /* đang ở câu này thì tải trước luôn file của câu kế tiếp */
@@ -2102,6 +2152,36 @@ function renderGrammar(entry){
       var fb = document.getElementById("fb");
       fb.className = "feedback show " + (ok?"good":"bad");
       fb.innerHTML = (ok ? '<span class="score">🎉 Chính xác! +'+res.gained+' XP</span>' : '<span class="score">Chưa đúng rồi!</span><br>Đáp án đúng: <b>'+gq.opts[gq.ans]+'</b>') + '<div class="tip" style="margin-bottom:0"><b>💡 Giải thích:</b> '+gq.explain+'</div>';
+      document.getElementById("nextSlot").innerHTML = nextBtnHTML(); bindNext(); updateStats();
+    });
+  });
+}
+
+/* ---------- MODE 6: final test (Màn 13 — Đề thi tổng lớp 6: trắc nghiệm 4 lựa chọn theo từng phần, phần Đọc hiểu hiện đoạn văn trên mỗi câu) ---------- */
+function renderExam(entry){
+  var sec = entry.exam;
+  if(!sec || !sec.list || !sec.list.length){ advance(); return; }
+  var eq = sec.list[G.gIdx];
+  var letters = ["A","B","C","D"];
+  var h = '<p class="instruction">' + sec.title + ' — 🏆 Đề thi tổng lớp 6 • Câu ' + (G.gIdx+1) + '/' + sec.list.length + '</p>';
+  if(sec.passage) h += '<div class="tip" style="text-align:left;line-height:1.65"><b>📖 Đọc đoạn văn:</b><br>' + sec.passage + '</div>';
+  h += '<div class="gtarget" style="font-size:21px;font-weight:800;text-align:center;margin:10px 0 16px;line-height:1.5">' + eq.q + '</div>';
+  h += '<div class="options">';
+  eq.opts.forEach(function(o,i){ h += '<button class="opt" data-gi="'+i+'"><span class="letter">'+letters[i]+'</span><span>'+o+'</span></button>'; });
+  h += '</div><div class="feedback" id="fb"></div><div id="nextSlot"></div>';
+  stage.innerHTML = h;
+  var btns = stage.querySelectorAll(".opt");
+  btns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(state.locked) return; state.locked = true;
+      var chosen = parseInt(btn.getAttribute("data-gi"),10);
+      var ok = chosen === eq.ans;
+      btns.forEach(function(x){ x.disabled = true; if(parseInt(x.getAttribute("data-gi"),10)===eq.ans) x.classList.add("correct"); });
+      if(!ok) btn.classList.add("wrong");
+      var res = scoreQuestion(ok?100:0);
+      var fb = document.getElementById("fb");
+      fb.className = "feedback show " + (ok?"good":"bad");
+      fb.innerHTML = (ok ? '<span class="score">🎉 Chính xác! +'+res.gained+' XP</span>' : '<span class="score">Chưa đúng rồi!</span><br>Đáp án đúng: <b>'+eq.opts[eq.ans]+'</b>') + '<div class="tip" style="margin-bottom:0"><b>💡 Giải thích:</b> '+eq.explain+'</div>';
       document.getElementById("nextSlot").innerHTML = nextBtnHTML(); bindNext(); updateStats();
     });
   });
@@ -2563,7 +2643,7 @@ function fillChkInfo(){
   var el = document.getElementById("chkInfo"); if(!el) return;
   var ses = "máy không cho biết";
   try{ if(navigator.audioSession) ses = navigator.audioSession.type; }catch(e){}
-  el.textContent = "📱 Máy đang dùng: " + navigator.userAgent + " • Chế độ âm thanh: " + ses + " • Bản game: A11";
+  el.textContent = "📱 Máy đang dùng: " + navigator.userAgent + " • Chế độ âm thanh: " + ses + " • Bản game: A12";
 }
 var _cs1 = document.getElementById("chkSnd1"), _cs6 = document.getElementById("chkSnd6");
 if(_cs1) _cs1.addEventListener("click", function(){ fillChkInfo(); playLibraryElement("assets/audio/g01.mp3"); });
